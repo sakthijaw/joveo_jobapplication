@@ -1,5 +1,7 @@
 # Engineering Decisions (`SaVi Scout` Backend)
 
+ADR format: each numbered entry states the decision and, where useful, the reason and alternative. Status of every entry is Accepted unless marked otherwise; newer entries supersede older ones where they say so. Frontend decisions live in [`frontend/DECISIONS.md`](../frontend/DECISIONS.md).
+
 1. **Installed Library Versions:** `langgraph==1.3.3`, `langchain-core==1.9.4`, `langchain-nvidia-ai-endpoints==1.5.0`, `langgraph-checkpoint-mongodb==0.5.1`, `langgraph-store-mongodb==0.4.1`, `pymongo==4.20.3`, `fastapi==0.168.0`, `pydantic==2.14.4`, `pydantic-settings==2.16.4`, `numpy==2.4.6`, `rapidfuzz==3.14.7`, `slowapi==0.1.10`, `argon2-cffi==25.1.0`, `pyjwt==2.15.1`, `nh3==0.3.8`.
 2. **MongoDBStore Package & Async Saver:** `langgraph-store-mongodb==0.4.1` provides `MongoDBStore` directly. `langgraph-checkpoint-mongodb==0.5.1` exports `MongoDBSaver` with built-in async methods (`aget_tuple`, `aput`, `aput_writes`, `alist`), so a single `MongoDBSaver` instance serves both sync and async execution cleanly.
 3. **Checkpoint Serialization Allowlist:** Configured `JsonPlusSerializer(allowed_msgpack_modules=[...])` in `agent/graph.py` explicitly listing our `savi.agent.state` Pydantic models to harden deserialization and eliminate LangGraph unregistered-type warnings.
