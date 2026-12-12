@@ -1,0 +1,25 @@
+import { chromium } from '@playwright/test';
+import sharp from 'sharp';
+import { writeFile } from 'node:fs/promises';
+const browser = await chromium.launch({ channel: 'chrome' });
+const page = await browser.newPage();
+const points = await page.evaluate(() => {
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', 'M33.420 7.404 A11.5 11.5 0 1 0 24 25.5');
+  return Array.from({ length: 11 }, (_, i) => { const q = p.getPointAtLength(p.getTotalLength() * i / 10); return [q.x, q.y]; });
+});
+const svg = small => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><mask id="gap"><rect width="48" height="48" fill="white"/><circle cx="32.15" cy="39.8" r="4.5" fill="black"/></mask></defs>${points.filter((_,i)=>!small||(i%2===0&&i<10)).map(([x,y])=>`<circle cx="${x.toFixed(3)}" cy="${y.toFixed(3)}" r="${small?2.8:2.3}" fill="#4338CA"/>`).join('')}<path d="M24 25.5 A11.5 10 0 1 1 12.5 35.5" stroke="#4338CA" stroke-width="4.6" stroke-linecap="round" mask="url(#gap)"/><circle cx="32.15" cy="39.8" r="2.5" fill="#10A37F"/></svg>`;
+await writeFile('public/logo-mark.svg',svg(false));
+await writeFile('public/logo-mark-small.svg',svg(true));
+await writeFile('public/favicon.svg',svg(true));
+await sharp(Buffer.from(svg(true))).resize(32,32).png().toFile('public/favicon-32.png');
+await sharp(Buffer.from(svg(false))).resize(140,140).extend({ top:20,bottom:20,left:20,right:20,background:'#FBFAF8' }).png().toFile('public/apple-touch-icon.png');
+await page.setViewportSize({ width:1200,height:630 });
+const base=process.env.TEST_BASE_URL||'http://127.0.0.1:5174';
+await page.goto(base);
+await page.setContent(`<style>@import url('${base}/fonts/fonts.css');*{box-sizing:border-box}body{margin:0;background:#fbfaf8;color:#111114;font-family:Satoshi,sans-serif}.art{width:1200px;height:630px;padding:85px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 50%,#edebff,transparent 70%)}img{position:absolute;width:540px;right:-30px;top:0}.brand{display:flex;align-items:center;gap:16px;font-size:40px}.brand svg{width:60px;height:60px}.brand strong{font-family:'Cabinet Grotesk';font-weight:800}.brand em,h1 em{font-family:Gambetta;font-weight:400}h1{font:700 66px/1.02 'Cabinet Grotesk';letter-spacing:-3px;max-width:670px;margin:60px 0 30px}p{font-size:15px;color:#4b4b57}</style><div class="art"><img src="${base}/images/silk-sculpture.png"/><div class="brand">${svg(false)}<span><strong>SaVi</strong><em> Scout</em></span></div><h1>Know the talent market <em>before</em> you post the job.</h1><p>Every hiring insight, source-audited.</p></div>`);
+await page.evaluate(()=>document.fonts.ready);
+await page.locator('img').evaluate(img=>img.decode());
+await page.screenshot({ path:'public/og-image.png' });
+await browser.close();
+console.log('Exported vector marks, favicon sizes, touch icon and 1200×630 OG image.');

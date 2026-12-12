@@ -1,28 +1,3 @@
-import {
-  HeroAndLatticeStory,
-  InControlAndPreviewSection,
-  NeverGuessesSection,
-  ProblemSection,
-  SecurityBuiltWithAndCtaSection,
-} from "@/components/landing/LandingSections";
-import { Footer } from "@/components/layout/Footer";
-import { PillNavbar } from "@/components/layout/PillNavbar";
+import { Hero, Guesswork, ProductBento, HowStory, SampleBrief, UseCasesSection, TrustSection, FAQ, FinalCTA } from "@/components/landing/Marketing";
 import { useLenis } from "@/hooks/useLenis";
-
-export default function Landing() {
-  useLenis(true);
-
-  return (
-    <div className="min-h-screen bg-bg">
-      <PillNavbar variant="public" />
-      <main>
-        <HeroAndLatticeStory />
-        <ProblemSection />
-        <NeverGuessesSection />
-        <InControlAndPreviewSection />
-        <SecurityBuiltWithAndCtaSection />
-      </main>
-      <Footer />
-    </div>
-  );
-}
+export default function Landing(){useLenis();return <main id="main-content"><Hero/><Guesswork/><ProductBento/><HowStory/><SampleBrief/><UseCasesSection/><TrustSection/><FAQ/><FinalCTA/></main>;}

@@ -5,9 +5,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"General Sans"', "system-ui", "-apple-system", "sans-serif"],
-        serif: ['"Instrument Serif"', "Georgia", "serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
+        sans: ['"Satoshi"', "system-ui", "-apple-system", "sans-serif"],
+        serif: ['"Gambetta"', "Georgia", "serif"],
+        mono: ['"Geist Mono"', "ui-monospace", "monospace"],
       },
       colors: {
         bg: "var(--bg)",

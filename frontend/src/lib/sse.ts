@@ -1,6 +1,6 @@
 import { USE_MOCKS } from "@/lib/api";
 import { EnvelopeSchema, type Envelope } from "@/lib/schemas";
-import { mockHandlers } from "@/mocks/handlers";
+
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 const BACKOFF_MS = [1000, 2000, 5000, 10000];
@@ -42,7 +42,10 @@ export function connectMissionStream(
 ): () => void {
   if (USE_MOCKS) {
     onStatus?.(true);
-    return mockHandlers.subscribeEvents(runId, getLastSeq(), onEnvelope);
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    void import("@/mocks/handlers").then(({mockHandlers}) => { if (!cancelled) stop = mockHandlers.subscribeEvents(runId, getLastSeq(), onEnvelope); });
+    return () => { cancelled = true; stop?.(); };
   }
 
   let closed = false;

@@ -1,176 +1,28 @@
-import { CountUp } from "@/components/fx/Effects";
-import { AppShell } from "@/components/layout/AppShell";
-import { useAuth } from "@/hooks/useAuth";
-import { useBudget } from "@/hooks/useBudget";
-import { api } from "@/lib/api";
-import { formatRelativeDate, outlookStyle } from "@/lib/format";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Plus, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
-
-function greetingPrefix(): string {
-  const h = new Date().getHours();
-  if (h < 12) return "Good morning";
-  if (h < 17) return "Good afternoon";
-  return "Good evening";
-}
-
-export default function Dashboard() {
-  const { user } = useAuth();
-  const { data: budget } = useBudget();
-  const { data: runsData, isLoading } = useQuery({
-    queryKey: ["runs", "recent"],
-    queryFn: () => api.listRuns(10),
-  });
-  const { data: prefs } = useQuery({
-    queryKey: ["prefs"],
-    queryFn: () => api.getPreferences(),
-  });
-
-  const runs = runsData?.items ?? [];
-  const pct = budget ? Math.round((budget.calls_remaining / Math.max(1, budget.calls_limit)) * 100) : 100;
-
-  return (
-    <AppShell>
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <div>
-          <p className="micro-label text-ink-3 mb-2">WORKSPACE</p>
-          <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-ink">
-            {greetingPrefix()}, {user?.name.split(" ")[0] ?? "Scout"}.
-          </h1>
-        </div>
-        <Link
-          to="/app/new"
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-pill bg-accent text-white text-sm font-medium hover:bg-accent-hover transition-colors shadow-1 self-start"
-        >
-          <Plus className="w-4 h-4" /> New scout
-        </Link>
-      </div>
-
-      {/* Top stats row */}
-      <div className="grid md:grid-cols-2 gap-5 mb-10">
-        <div className="rounded-lg border border-line bg-surface p-6 shadow-1">
-          <div className="flex items-center justify-between mb-2">
-            <span className="micro-label text-ink-3">LIVE DATA BUDGET</span>
-            <span className="font-mono text-xs text-ink-2 uppercase">{budget?.adzuna_mode ?? "fixtures"}</span>
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-semibold text-ink tabular-nums">
-              <CountUp to={budget?.calls_remaining ?? 0} />
-            </span>
-            <span className="text-sm text-ink-3">/ {budget?.calls_limit ?? 25} live calls remaining</span>
-          </div>
-          <div className="mt-4 h-2 rounded-pill bg-surface-2 overflow-hidden">
-            <div className="h-full rounded-pill bg-accent transition-all duration-500" style={{ width: `${pct}%` }} />
-          </div>
-        </div>
-
-        <div className="rounded-lg border border-line bg-surface p-6 shadow-1 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="micro-label text-ink-3">REMEMBERED MEMORY</span>
-              <Link to="/app/settings" className="text-xs font-medium text-accent hover:underline">
-                Manage →
-              </Link>
-            </div>
-            <p className="text-sm text-ink-2">
-              {prefs?.currency || Object.keys(prefs?.role_aliases ?? {}).length > 0 ? (
-                <>
-                  {prefs?.currency && <span className="mr-3">Default currency: <strong>{prefs.currency}</strong></span>}
-                  {Object.entries(prefs?.role_aliases ?? {}).slice(0, 2).map(([k, v]) => (
-                    <span key={k} className="inline-block mr-2 px-2 py-0.5 rounded-pill bg-surface-2 text-xs font-mono">
-                      &apos;{k}&apos; → {v}
-                    </span>
-                  ))}
-                </>
-              ) : (
-                "No saved aliases yet. Preferences you clarify are remembered here."
-              )}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Recent briefs / runs */}
-      <div>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-ink">Recent scouts</h2>
-          <Link to="/app/history" className="text-xs font-mono uppercase tracking-wider text-ink-3 hover:text-ink">
-            View all →
-          </Link>
-        </div>
-
-        {isLoading ? (
-          <div className="grid md:grid-cols-2 gap-4">
-            {[1, 2].map((i) => (
-              <div key={i} className="h-28 rounded-lg bg-surface-2 animate-pulse" />
-            ))}
-          </div>
-        ) : runs.length === 0 ? (
-          <div className="rounded-xl border border-line bg-surface p-10 text-center shadow-1">
-            <div className="w-3 h-3 rounded-full bg-accent mx-auto mb-4" />
-            <p className="text-lg font-medium text-ink mb-2">Your first brief is one question away.</p>
-            <p className="text-sm text-ink-2 mb-6">Try one of these queries to see SAVI in action:</p>
-            <div className="flex flex-wrap justify-center gap-2">
-              <Link
-                to="/app/new?role=Data+Analyst&location=Bangalore"
-                className="px-4 py-2 rounded-pill border border-line bg-surface-2 text-sm text-ink hover:border-accent"
-              >
-                <Sparkles className="w-3.5 h-3.5 inline mr-1.5 text-accent" />
-                Data Analyst · Bangalore
-              </Link>
-              <Link
-                to="/app/new?role=Engineer&location=Texas"
-                className="px-4 py-2 rounded-pill border border-line bg-surface-2 text-sm text-ink hover:border-accent"
-              >
-                <Sparkles className="w-3.5 h-3.5 inline mr-1.5 text-accent" />
-                Engineer · Texas
-              </Link>
-            </div>
-          </div>
-        ) : (
-          <div className="grid md:grid-cols-2 gap-4">
-            {runs.map((run) => {
-              const outSt = outlookStyle(run.outlook);
-              const target =
-                run.status === "completed" && run.brief_id
-                  ? `/app/briefs/${run.run_id}`
-                  : `/app/runs/${run.run_id}`;
-              return (
-                <Link
-                  key={run.run_id}
-                  to={target}
-                  className="group rounded-lg border border-line bg-surface p-5 shadow-1 hover:shadow-2 transition-shadow flex items-center justify-between gap-4"
-                >
-                  <div>
-                    <p className="font-semibold text-ink">
-                      {String(run.request.role || "Role")} · {String(run.request.location || "Market")}
-                    </p>
-                    <div className="flex items-center gap-2.5 mt-2">
-                      {run.outlook ? (
-                        <span
-                          className="px-2.5 py-0.5 rounded-pill text-xs font-medium border"
-                          style={{ color: outSt.color, backgroundColor: outSt.bg, borderColor: outSt.border }}
-                        >
-                          {run.outlook}
-                        </span>
-                      ) : (
-                        <span className="px-2.5 py-0.5 rounded-pill text-xs font-mono bg-surface-2 text-ink-2">
-                          {run.status}
-                        </span>
-                      )}
-                      <span className="text-xs text-ink-3">{formatRelativeDate(run.created_at)}</span>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1 text-sm font-medium text-accent group-hover:translate-x-0.5 transition-transform">
-                    Open <ArrowRight className="w-4 h-4" />
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        )}
-      </div>
-    </AppShell>
-  );
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, Download, MapPin, Search } from "lucide-react";
+import { AppShell } from "@/components/layout/AppShell";
+import { LogoMark, OrbitSpinner } from "@/components/brand/LogoMark";
+import { SalaryBand } from "@/components/landing/Marketing";
+import { useAuth } from "@/hooks/useAuth";
+import { api } from "@/lib/api";
+import { formatMoneySimple, outlookStyle } from "@/lib/format";
+import { CountUp } from "@/components/fx/Effects";
+export default function Dashboard(){const {user}=useAuth(),navigate=useNavigate();const [role,setRole]=useState(""),[city,setCity]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState("");
+  const runs=useQuery({queryKey:["runs"],queryFn:()=>api.listRuns(50)});const prefs=useQuery({queryKey:["prefs"],queryFn:()=>api.getPreferences()});const completed=runs.data?.items.filter(r=>r.status==="completed")||[];const latest=completed[0];const brief=useQuery({queryKey:["brief",latest?.run_id],queryFn:()=>api.getBrief(latest!.run_id),enabled:Boolean(latest)});
+  const rows=runs.data?.items||[],roles=new Set(rows.map(r=>r.request.role)).size,cities=new Set(rows.map(r=>r.request.location)).size;
+  const mix=["Favourable","Competitive","Hard to fill"].map(label=>completed.filter(r=>r.outlook===label).length);const total=completed.length||1;const avg=completed.length?Math.round(completed.reduce((n,r)=>n+Math.max(0,(Date.parse(r.updated_at)-Date.parse(r.created_at))/1000),0)/completed.length):0;
+  const hour=new Date().getHours(),greeting=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
+  const submit=async(e:FormEvent)=>{e.preventDefault();setBusy(true);setError("");try{const run=await api.createRun({role:role.trim(),location:city.trim(),currency:prefs.data?.currency||undefined,seniority:prefs.data?.default_seniority||"any",work_mode:prefs.data?.default_work_mode||"any"});navigate(`/app/runs/${run.run_id}`);}catch(e){setError(e instanceof Error?e.message:"We couldn’t start your scout.");setBusy(false);}};
+  return <AppShell><header className="app-heading"><div><p className="eyebrow">{new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</p><h1>{greeting}, {user?.name.split(" ")[0]}.</h1><p>A clearer starting point for your next hiring conversation.</p></div><Link className="btn btn-quiet" to="/app/briefs">Your brief collection <ArrowUpRight size={16}/></Link></header>
+  {error&&<p className="form-error" role="alert">{error}</p>}<form className="app-command" onSubmit={submit}><label><Search size={19} color="var(--indigo)"/><span className="sr-only">Role</span><input value={role} onChange={e=>setRole(e.target.value)} placeholder="What role are you hiring for?" required minLength={2} maxLength={80}/></label><label><MapPin size={18} color="var(--ink-3)"/><span className="sr-only">Location</span><input value={city} onChange={e=>setCity(e.target.value)} placeholder="Which city?" required minLength={2} maxLength={80}/></label><button className="btn btn-primary" disabled={busy}>{busy?<OrbitSpinner size={16}/>:<>Scout <ArrowUpRight size={16}/></>}</button></form>
+  <div className="chip-row"><span className="text-xs text-ink-3 py-2">{rows.length?"Ask again":"Try asking"}</span>{(rows.length?rows.slice(0,3).map(r=>[String(r.request.role),String(r.request.location)]):[["Data Analyst","Bangalore"],["Engineer","Texas"],["DevOps Engineer","Pune"]]).map(([r,c])=><button className="chip" key={r+c} onClick={()=>{setRole(r);setCity(c);}}>{r} · {c}</button>)}</div>
+  {runs.isLoading?<div className="dashboard-grid" aria-label="Loading dashboard"><div className="skeleton dash-latest h-[340px]"/><div className="skeleton h-[340px]"/><div className="skeleton h-[260px]"/><div className="skeleton dash-recent h-[260px]"/></div>:runs.isError?<div className="silk-card card-pad mt-8"><h2 className="text-2xl">Your briefs are taking a moment.</h2><p className="text-ink-2 mt-3">Check your connection and try again.</p><button className="btn mt-5" onClick={()=>runs.refetch()}>Try again</button></div>:rows.length===0?<div className="empty-state"><LogoMark size={100}/><p className="eyebrow">A fresh start</p><h2>Your first brief is<br/>one question <em className="editorial">away.</em></h2><p>Start with a role and a city. We’ll check the rest with you.</p><Link to="/app/new" className="btn btn-primary">Create your first scout <ArrowRight size={16}/></Link></div>:<div className="dashboard-grid">
+  <article className="silk-card dash-latest" style={{background:"linear-gradient(135deg,#fff,#f3f1fd)"}}><div className="flex justify-between items-center"><h2>Latest brief</h2>{latest&&<span className="status-badge" style={outlookStyle(latest.outlook||"Competitive")}>{latest.outlook}</span>}</div>{latest?<><p className="eyebrow text-ink-3">{String(latest.request.location)}</p><h3>{String(latest.request.role)}</h3>{brief.data?<><p className="big-number text-accent">{brief.data.recommendations.salary_band.display}</p><SalaryBand low={formatMoneySimple(brief.data.recommendations.salary_band.low,brief.data.meta.currency)} mid={formatMoneySimple(brief.data.recommendations.salary_band.mid,brief.data.meta.currency)} high={formatMoneySimple(brief.data.recommendations.salary_band.high,brief.data.meta.currency)}/><div className="chip-row mt-7">{brief.data.recommendations.lead_skills.slice(0,3).map(s=><span className="chip bg-white" key={s.skill}>{s.skill}</span>)}</div><p className="tile-note">{brief.data.recommendations.salary_band.n} disclosed salaries · {brief.data.run_notes.postings.analysed} postings analysed</p></>:<div className="skeleton h-24 my-5"/>}<Link className="btn btn-primary btn-small mt-6" to={`/app/briefs/${latest.run_id}`}>Open brief <ArrowUpRight size={14}/></Link></>:<><p className="text-ink-2 leading-7 my-10">Your first scout is underway. Your latest brief will appear here when it is ready.</p><Link to={`/app/runs/${rows[0].run_id}`} className="btn">Continue your scout <ArrowRight size={15}/></Link></>}</article>
+  <article className="silk-card" style={{background:"linear-gradient(145deg,#fff,#edf7f2)"}}><h2>Your market snapshot</h2><div className="metric-grid"><div><strong><CountUp to={completed.length}/></strong><span>briefs created</span></div><div><strong><CountUp to={roles}/></strong><span>roles scouted</span></div><div><strong><CountUp to={cities}/></strong><span>cities explored</span></div><div><strong>{avg>=60?`${Math.round(avg/60)}m`:`${avg}s`}</strong><span>average time to brief</span></div></div><p className="tile-note">Across your latest {rows.length} scouts · includes time for your input</p></article>
+  <article className="silk-card"><h2>Your outlook mix</h2>{completed.length?<><div className="donut" style={{"--fav-angle":`${mix[0]/total*360}deg`,"--comp-angle":`${(mix[0]+mix[1])/total*360}deg`} as CSSProperties} aria-label={`${mix[0]} favourable, ${mix[1]} competitive, ${mix[2]} hard to fill`}/><div className="space-y-3 mt-6">{["Favourable","Competitive","Hard to fill"].map((s,i)=><div className="flex justify-between text-xs" key={s}><span className="flex items-center gap-2"><i className="dot" style={{background:["var(--mint)","var(--indigo)","var(--hard)"][i]}}/>{s}</span><span className="num">{mix[i]}</span></div>)}</div></>:<p className="text-sm text-ink-2 leading-7">Your market outlooks will appear here after your first brief.</p>}</article>
+  <article className="silk-card dash-recent"><div className="flex justify-between"><h2>Recent briefs & scouts</h2><Link className="text-xs text-accent" to="/app/briefs">View all</Link></div>{rows.slice(0,4).map(r=><div className="recent-row" key={r.run_id}><div className="flex items-center gap-4"><span className="w-1 h-9 rounded-full" style={{background:r.outlook==="Favourable"?"var(--mint)":r.outlook==="Hard to fill"?"var(--hard)":"var(--indigo)"}}/><div><h3>{String(r.request.role)}</h3><small>{String(r.request.location)} · {new Date(r.created_at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})} · {r.status}</small></div></div><div className="flex gap-3"><Link to={r.status==="completed"?`/app/briefs/${r.run_id}`:`/app/runs/${r.run_id}`} aria-label={`Open ${String(r.request.role)}`}><ArrowUpRight size={16}/></Link>{r.status==="completed"&&<a href={api.briefDownloadUrl(r.run_id,"markdown")} download aria-label={`Download ${String(r.request.role)}`}><Download size={15}/></a>}</div></div>)}</article>
+  <article className="silk-card" style={{background:"linear-gradient(135deg,#fff,#fff4e9)"}}><h2>What SaVi remembers</h2><div className="chip-row"><span className="chip">{prefs.data?.currency||"Currency not set"}</span><span className="chip">{prefs.data?.default_country?.toUpperCase()||"Country not set"}</span>{Object.entries(prefs.data?.role_aliases||{}).slice(0,3).map(([from,to])=><span key={from} className="chip">{from} → {to}</span>)}</div><p className="text-xs text-ink-2 leading-6 mt-5">A little context makes your next search easier. You can change or delete it any time.</p><Link to="/app/settings?tab=memory" className="btn btn-quiet mt-4">Manage memory <ArrowUpRight size={15}/></Link></article>
+  </div>}</AppShell>;
 }

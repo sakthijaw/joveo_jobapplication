@@ -13,7 +13,7 @@ export function useLenis(enabled = true) {
     if (!enabled || reduced) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      lerp: 0.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });

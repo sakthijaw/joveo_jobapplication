@@ -14,7 +14,7 @@ import {
   type RunSummary,
   type User,
 } from "@/lib/schemas";
-import { mockHandlers } from "@/mocks/handlers";
+const mock = async () => (await import("@/mocks/handlers")).mockHandlers;
 import { z } from "zod";
 
 export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === "true";
@@ -41,7 +41,7 @@ function getCookie(name: string): string | null {
 let cachedCsrf: string | null = null;
 
 export async function ensureCsrfToken(): Promise<string> {
-  if (USE_MOCKS) return (await mockHandlers.getCsrf()).csrf_token;
+  if (USE_MOCKS) return (await (await mock()).getCsrf()).csrf_token;
   const fromCookie = getCookie("savi_csrf");
   if (fromCookie) {
     cachedCsrf = fromCookie;
@@ -113,13 +113,14 @@ async function requestJson<T>(
 
 export const api = {
   async me(): Promise<User> {
-    if (USE_MOCKS) return (await mockHandlers.me()).user;
-    const data = await requestJson("/api/auth/me", {}, z.object({ user: UserSchema }));
+    if (USE_MOCKS) return (await (await mock()).me()).user;
+    const data = await requestJson("/api/auth/session", {}, z.object({ user: UserSchema.nullable() }));
+    if (!data.user) throw new ApiClientError("UNAUTHENTICATED", "Please log in.", 401);
     return data.user;
   },
 
   async login(email: string, password: string): Promise<User> {
-    if (USE_MOCKS) return (await mockHandlers.login(email)).user;
+    if (USE_MOCKS) return (await (await mock()).login(email)).user;
     const data = await requestJson(
       "/api/auth/login",
       { method: "POST", body: JSON.stringify({ email, password }) },
@@ -129,7 +130,7 @@ export const api = {
   },
 
   async signup(name: string, email: string, password: string): Promise<User> {
-    if (USE_MOCKS) return (await mockHandlers.signup(name, email)).user;
+    if (USE_MOCKS) return (await (await mock()).signup(name, email)).user;
     const data = await requestJson(
       "/api/auth/signup",
       { method: "POST", body: JSON.stringify({ name, email, password }) },
@@ -139,13 +140,13 @@ export const api = {
   },
 
   async demo(): Promise<User> {
-    if (USE_MOCKS) return (await mockHandlers.demo()).user;
+    if (USE_MOCKS) return (await (await mock()).demo()).user;
     const data = await requestJson("/api/auth/demo", { method: "POST" }, z.object({ user: UserSchema }));
     return data.user;
   },
 
   async logout(): Promise<void> {
-    if (USE_MOCKS) return mockHandlers.logout();
+    if (USE_MOCKS) return (await mock()).logout();
     await requestJson("/api/auth/logout", { method: "POST" });
   },
 
@@ -155,17 +156,17 @@ export const api = {
   },
 
   async getBudget(): Promise<BudgetStatus> {
-    if (USE_MOCKS) return mockHandlers.getBudget();
+    if (USE_MOCKS) return (await mock()).getBudget();
     return requestJson("/api/system/budget", {}, BudgetStatusSchema);
   },
 
   async getModels(): Promise<{ main: string | null; worker: string | null; fallback: string | null; verified_at: string | null }> {
-    if (USE_MOCKS) return mockHandlers.getModels();
+    if (USE_MOCKS) return (await mock()).getModels();
     return requestJson("/api/system/models");
   },
 
   async listRuns(limit = 20, cursor?: string): Promise<{ items: RunSummary[]; next_cursor: string | null }> {
-    if (USE_MOCKS) return mockHandlers.listRuns();
+    if (USE_MOCKS) return (await mock()).listRuns();
     const q = new URLSearchParams({ limit: String(limit) });
     if (cursor) q.set("cursor", cursor);
     return requestJson(
@@ -176,12 +177,12 @@ export const api = {
   },
 
   async getRun(runId: string): Promise<RunSummary> {
-    if (USE_MOCKS) return mockHandlers.getRun(runId);
+    if (USE_MOCKS) return (await mock()).getRun(runId);
     return requestJson(`/api/runs/${runId}`, {}, RunSummarySchema);
   },
 
   async createRun(req: HiringRequestInput): Promise<{ run_id: string; status: string }> {
-    if (USE_MOCKS) return mockHandlers.createRun(req);
+    if (USE_MOCKS) return (await mock()).createRun(req);
     return requestJson(
       "/api/runs",
       { method: "POST", body: JSON.stringify({ request: req }) },
@@ -190,22 +191,22 @@ export const api = {
   },
 
   async resumeRun(runId: string, body: Record<string, any>): Promise<{ status: string }> {
-    if (USE_MOCKS) return mockHandlers.resumeRun(runId);
+    if (USE_MOCKS) return (await mock()).resumeRun(runId);
     return requestJson(`/api/runs/${runId}/resume`, { method: "POST", body: JSON.stringify(body) });
   },
 
   async cancelRun(runId: string): Promise<{ status: string }> {
-    if (USE_MOCKS) return mockHandlers.cancelRun(runId);
+    if (USE_MOCKS) return (await mock()).cancelRun(runId);
     return requestJson(`/api/runs/${runId}/cancel`, { method: "POST" });
   },
 
   async getBrief(runId: string): Promise<MarketBrief> {
-    if (USE_MOCKS) return mockHandlers.getBrief(runId);
+    if (USE_MOCKS) return (await mock()).getBrief(runId);
     return requestJson(`/api/briefs/${runId}`, {}, MarketBriefSchema);
   },
 
   async getEvidence(runId: string, insightId: string): Promise<{ insight_id: string; postings: EvidencePosting[] }> {
-    if (USE_MOCKS) return mockHandlers.getEvidence(runId, insightId);
+    if (USE_MOCKS) return (await mock()).getEvidence(runId, insightId);
     return requestJson(
       `/api/briefs/${runId}/evidence/${insightId}`,
       {},
@@ -214,17 +215,17 @@ export const api = {
   },
 
   async getPreferences(): Promise<Preferences> {
-    if (USE_MOCKS) return mockHandlers.getPrefs();
+    if (USE_MOCKS) return (await mock()).getPrefs();
     return requestJson("/api/me/preferences", {}, PreferencesSchema);
   },
 
   async updatePreferences(patch: Partial<Preferences>): Promise<Preferences> {
-    if (USE_MOCKS) return mockHandlers.updatePrefs(patch);
+    if (USE_MOCKS) return (await mock()).updatePrefs(patch);
     return requestJson("/api/me/preferences", { method: "PUT", body: JSON.stringify(patch) }, PreferencesSchema);
   },
 
   async clearPreferences(): Promise<void> {
-    if (USE_MOCKS) return mockHandlers.clearPrefs();
+    if (USE_MOCKS) return (await mock()).clearPrefs();
     await requestJson("/api/me/preferences", { method: "DELETE" });
   },
 

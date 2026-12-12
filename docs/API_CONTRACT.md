@@ -342,3 +342,5 @@ When the backend produces real sample runs, its `events.jsonl` files (same Envel
 `PUT /api/me/preferences` replaces an explicitly supplied `role_aliases` or `location_aliases` map, allowing individual chip removal. Omitted maps remain unchanged. Each map is limited to 100 entries with bounded keys and values. Agent memory writes continue to merge. Added seniority and work mode defaults are persisted and used by New scout. All timestamps remain UTC.
 
 Completion events are published only after the brief and evidence are durably saved. Evidence salaries use the same annualisation, predicted exclusion, FX and outlier rules as the brief; absent/estimated values return null.
+
+GET /api/auth/session returns 200 {user: User | null} using the same signed session checks as /me. The protected /me endpoint retains its 401 contract. This anonymous-safe bootstrap avoids failed requests on public pages.

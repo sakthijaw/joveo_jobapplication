@@ -1,0 +1,3 @@
+Fontshare free commercial fonts: Cabinet Grotesk, Satoshi, Gambetta. Source: https://www.fontshare.com/
+Geist Mono: SIL Open Font License, https://github.com/vercel/geist-font
+Downloaded through the official CSS services. See their license terms.

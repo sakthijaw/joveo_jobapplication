@@ -146,3 +146,14 @@ async def logout(
 @router.get("/me")
 async def me(current_user: dict[str, Any] = Depends(get_current_user)) -> dict[str, Any]:
     return {"user": current_user}
+
+
+@router.get("/session")
+async def optional_session(request: Request) -> dict[str, Any]:
+    """Anonymous-safe bootstrap; the protected /me contract remains unchanged."""
+    try:
+        return {"user": await get_current_user(request)}
+    except APIError as exc:
+        if exc.status_code == 401:
+            return {"user": None}
+        raise
