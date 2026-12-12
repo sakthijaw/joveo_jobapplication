@@ -1,0 +1,8 @@
+title = "SaVi Scout gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Recorded Adzuna API responses: job redirect_url values contain token-like strings issued by Adzuna, not project secrets."
+paths = ['''backend/fixtures/adzuna/.*\.json''']
