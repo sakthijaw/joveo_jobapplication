@@ -128,6 +128,34 @@ Configured via [render.yaml](render.yaml) (`APP_ENV=production` serves `frontend
   python scripts/check_no_secrets.py --all
   ```
 
+### Local release verification (fixtures mode, zero live posting calls)
+
+Run every backend process with `ADZUNA_MODE=fixtures` and a separate validation database. Use `localhost` (not `127.0.0.1`) for the production-style build so secure cookies work.
+
+```powershell
+# 1. Build the real-mode frontend and serve it from FastAPI on one origin
+cd frontend; $env:VITE_USE_MOCKS='false'; npm run build; cd ..
+$env:APP_ENV='production'; $env:ADZUNA_MODE='fixtures'; $env:MONGODB_DB='savi_scout_v2_validation'; $env:FRONTEND_DIST='frontend/dist'
+python -m uvicorn savi.api.main:app --host 127.0.0.1 --port 8002      # open http://localhost:8002
+
+# 2. Mock mode (no backend): separate terminal
+cd frontend; $env:VITE_USE_MOCKS='true'; npm run dev -- --host 127.0.0.1 --port 5175 --strictPort
+
+# 3. Browser and API checks (reports are written to the ignored out/v2/ folder)
+cd frontend; $env:TEST_BASE_URL='http://localhost:8002'
+$env:TEST_LABEL='production'; $env:NO_RESTART='1'; npm run test:e2e   # signup, both clarification flows, downloads
+npm run shoot                                                          # 63 screenshots into docs/screenshots/v2
+npm run quality                                                        # Lighthouse + initial JS size
+npm run test:scene                                                     # frame cadence; add -- --accept only to replace the accepted frame
+node scripts/a11y-keyboard.mjs                                         # keyboard-only pass
+node scripts/motion-modes.mjs                                          # no-WebGL, reduced motion, lazy 3D network check
+node scripts/density.mjs                                               # first-screen and no-scroll checks
+$env:TEST_BASE_URL='http://127.0.0.1:5175'; node scripts/e2e-mock.mjs  # mock-mode journeys
+cd ..; python scripts/api_smoke.py http://localhost:8002               # endpoints, headers, cookies, CORS
+```
+
+Paused-server restart: run `test:e2e` without `NO_RESTART`. It prints `RESTART_READY` and writes `out/v2/<label>-paused.json`; stop only your own uvicorn, restart it with the same database, then write the run id into `out/v2/<label>-restarted.txt`.
+
 ---
 
 ## Security Summary

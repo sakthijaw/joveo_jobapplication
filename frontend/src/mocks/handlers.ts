@@ -107,13 +107,20 @@ function ensureSeededRuns() {
   });
 }
 
+const mockTimers = new Map<string, number>();
+export function activeMockTimerCount() { return mockTimers.size; }
+
 function advanceMockRun(runId: string) {
+  // One timer chain per run: a second call must replace, never add to, the first.
+  const existing = mockTimers.get(runId);
+  if (existing !== undefined) { window.clearTimeout(existing); mockTimers.delete(runId); }
   const st = runsMap.get(runId);
   if (!st || st.waitingInterrupt || st.summary.status === "cancelled" || st.summary.status === "completed") {
     return;
   }
 
   const stepNext = () => {
+    mockTimers.delete(runId);
     const cur = runsMap.get(runId);
     if (!cur || cur.waitingInterrupt || cur.summary.status === "cancelled") return;
     if (cur.cursorIdx >= cur.events.length) {
@@ -147,10 +154,10 @@ function advanceMockRun(runId: string) {
     }
 
     const delay = env.type === "node_progress" || env.type === "fact_added" ? 90 : 180;
-    window.setTimeout(stepNext, delay);
+    mockTimers.set(runId, window.setTimeout(stepNext, delay));
   };
 
-  window.setTimeout(stepNext, 140);
+  mockTimers.set(runId, window.setTimeout(stepNext, 140));
 }
 
 export const mockHandlers = {
@@ -272,6 +279,12 @@ export const mockHandlers = {
     const st = runsMap.get(runId);
     if (!st) throw new Error("RUN_NOT_FOUND");
     const pending = st.summary.pending_interrupt;
+    // The recorded streams repeat the interrupt frame before its `resumed` frame. Drop the repeats so an
+    // approved pause can never re-open itself.
+    const resumedAt = st.events.findIndex((e, i) => i >= st.cursorIdx && e.type === "resumed");
+    if (resumedAt >= 0) {
+      st.events = st.events.filter((e, i) => !(i >= st.cursorIdx && i < resumedAt && e.type === "interrupt")).map((e, i) => ({ ...e, seq: i + 1 }));
+    }
     if (body.kind === "clarify" && pending?.kind === "clarify") {
       const answers = body.answers || [];
       const vague = pending.questions.filter(q => !answers.find((a:any)=>a.question_id === q.question_id)?.answer || ["any","not sure","idk","whatever","anything"].includes(String(answers.find((a:any)=>a.question_id===q.question_id)?.answer).toLowerCase()));

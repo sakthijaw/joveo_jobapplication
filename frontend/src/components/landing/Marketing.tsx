@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Search, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Search, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Wordmark } from "@/components/brand/Wordmark";
@@ -67,7 +67,23 @@ export const useCases = [
   ["03 / Hiring managers","Write the job ad people recognise.","Your wish list has grown longer than the job itself. Find the skills that matter in this market.","Which requirements should lead the ad?","The five skills employers ask for most."],
   ["04 / Talent partners","Explore a new city with open eyes.","The business is considering a new location. Start with a grounded picture of demand and competition.","How different is this market?","Employer activity, fresh demand, a clear outlook."],
 ];
-export function UseCasesSection(){return <Section id="use-cases" a="rose" b="peach"><Reveal effect="side"><div className="section-head"><div><p className="section-kicker eyebrow">05 / Made for the hiring conversation</p><h2 className="h2-title">Different desks.<br/>The same need for <em className="editorial">proof.</em></h2></div><Link to="/use-cases" className="btn btn-quiet">Explore use cases <ArrowUpRight size={16}/></Link></div></Reveal><div className="usecase-track">{useCases.map(([label,title,,question,result])=><article key={label} className="silk-card usecase-card interactive"><p className="eyebrow text-ink-3">{label}</p><h3>{title}</h3><p>{question}</p><div className="usecase-result">{result}<ArrowUpRight size={15} className="mt-4"/></div></article>)}</div></Section>;}
+
+function UseCaseTrack(){
+  const track=useRef<HTMLDivElement>(null);
+  const [edge,setEdge]=useState({start:true,end:true,scrolls:false});
+  useEffect(()=>{
+    const el=track.current;if(!el)return;
+    const measure=()=>setEdge({scrolls:el.scrollWidth>el.clientWidth+4,start:el.scrollLeft<=4,end:el.scrollLeft+el.clientWidth>=el.scrollWidth-4});
+    measure();el.addEventListener("scroll",measure,{passive:true});const ro=new ResizeObserver(measure);ro.observe(el);
+    return()=>{el.removeEventListener("scroll",measure);ro.disconnect();};
+  },[]);
+  const step=(dir:1|-1)=>{const el=track.current;if(!el)return;const card=el.querySelector<HTMLElement>(".usecase-card");const w=(card?.offsetWidth??300)+20;el.scrollBy({left:dir*w,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
+  return <div className="usecase-wrap" data-scrolls={edge.scrolls} data-start={edge.start} data-end={edge.end}>
+    <div className="usecase-track" ref={track} role="region" aria-label="Use cases" tabIndex={0}>{useCases.map(([label,title,,question,result])=><article key={label} className="silk-card usecase-card interactive"><p className="eyebrow text-ink-3">{label}</p><h3>{title}</h3><p>{question}</p><div className="usecase-result">{result}<ArrowUpRight size={15} className="mt-4"/></div></article>)}</div>
+    {edge.scrolls&&<div className="usecase-controls"><button type="button" className="usecase-btn" aria-label="Previous use case" disabled={edge.start} onClick={()=>step(-1)}><ArrowLeft size={16}/></button><button type="button" className="usecase-btn" aria-label="Next use case" disabled={edge.end} onClick={()=>step(1)}><ArrowRight size={16}/></button></div>}
+  </div>;
+}
+export function UseCasesSection(){return <Section id="use-cases" a="rose" b="peach"><Reveal effect="side"><div className="section-head"><div><p className="section-kicker eyebrow">05 / Made for the hiring conversation</p><h2 className="h2-title">Different desks.<br/>The same need for <em className="editorial">proof.</em></h2></div><Link to="/use-cases" className="btn btn-quiet">Explore use cases <ArrowUpRight size={16}/></Link></div></Reveal><UseCaseTrack/></Section>;}
 export const promises = ["Real, live postings. Every search starts with actual jobs.","Every number is checked before you see it.","Thin data is labelled as thin.","You approve every search.","Fair-hiring safe: no age, gender or similar requirements in suggestions.","Your data stays private. Delete your saved preferences any time."];
 export function TrustSection(){return <Section id="trust" a="mint" b="sky"><div className="trust-grid"><Reveal effect="mask"><p className="section-kicker eyebrow">06 / Confidence, earned</p><h2 className="h2-title">Clear evidence.<br/>No hidden <em className="editorial">leaps.</em></h2><p className="trust-small">A hiring decision deserves more than a plausible answer. SaVi shows its sources, marks uncertainty, and puts you in control.</p><Link className="btn btn-quiet mt-6" to="/trust">Our promises, in plain words <ArrowUpRight size={16}/></Link></Reveal><Reveal effect="rise"><div>{promises.map(p=><div className="trust-item" key={p}><Check size={18} strokeWidth={1.5}/><p>{p}</p></div>)}</div></Reveal></div></Section>;}
 export const faqs = [

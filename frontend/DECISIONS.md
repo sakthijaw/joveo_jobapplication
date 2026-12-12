@@ -20,3 +20,14 @@
 15. **Mock recovery:** mock-only account, preferences, events and run cursors persist locally so refresh restores both pauses and collecting state. Real session credentials never enter localStorage.
 
 16. **User density review:** tightened landing section spacing, removed empty bento cells, and constrained the first-screen hero. Login uses compact spacing at shorter viewport heights. On very short phones the decorative hero scene is hidden to keep the question and primary action in view; the interactive scene remains available on larger screens.
+
+17. **Use-cases row:** four cards fit on screens at least 1100px wide. Below that the row keeps native touch scrolling, adds labelled Previous/Next buttons that disable at the ends, an edge fade, and respects reduced motion. No document-level horizontal overflow.
+18. **Authenticated footer:** signed-in visitors see "Open dashboard" instead of "Start free". The link is hidden with `visibility` while authentication loads, so there is no wrong-CTA flash and no layout jump. Login and logout update it without a refresh.
+19. **Mission layout:** between 1024 and 1279px the evidence board wraps beneath the stage instead of squeezing a third column; at 1280px and above it sits beside it. The headline keeps the location together so a leading dot never wraps.
+20. **Density fixes from the full screenshot review:** dashboard "What SaVi remembers" is a compact full-width band instead of a lonely tile; the settings layout uses the full container width; the plan chip remove button has its own padding so its focus ring does not overlap the label; snapshot numerals no longer inherit a label style.
+21. **Reviewer findings fixed:** `aria-pressed` on plan window chips; navbar Escape only acts when a menu is open; duplicate fixture warnings are collapsed; History filters and the New scout heading no longer lose to utility-class layering; counts read "1 posting".
+22. **Further motion:** the owner asked for more animation across the app, a grander intro and a product-specific loading state. This continuation was scoped to verification and defect fixes, so the existing restrained motion was kept and no new effects were added. Dashboard and app-screen motion, plus a richer intro and loader, are proposed as a follow-up for approval after the local review.
+
+## 23. Motion and intro supersede the "no new effects" note (2026-12-12)
+
+Decision: the owner asked for slower, richer motion everywhere, so decision 22 no longer applies. A plain full-page intro (about 4.7 s, once per session) hands over to an animated landing; scroll reveals use transform and opacity only, target inner elements, run at 0.6 to 1 s, and are disabled or reduced under `prefers-reduced-motion`. Two tweens must never target the same element (this left kickers at partial opacity). Inside the app, CSS keyframes handle async-mounted content.

@@ -1,6 +1,7 @@
 import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { INTRO_REVEAL_EVENT } from "@/components/brand/Intro";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -65,6 +66,33 @@ export function useLandingMotion(root: RefObject<HTMLElement | null>) {
         const k = c.small ? 0.5 : 1; // amplitude scale
         const q = <T extends Element = HTMLElement>(sel: string) => gsap.utils.toArray<T>(sel, scope);
 
+        document.documentElement.classList.add("motion-ok");
+
+        // Hero entrance: waits for the intro curtain on first visit, plays straight away on later visits.
+        const heroH1 = scope.querySelector<HTMLElement>(".hero h1");
+        if (heroH1) {
+          const split = splitWords(heroH1);
+          restorers.push(split.restore);
+          const intro = gsap.timeline({ paused: true, defaults: { ease: EASE } });
+          intro
+            .from(".hero .eyebrow", { y: 16, opacity: 0, duration: 0.8 }, 0)
+            .from(split.words, { yPercent: 115, rotate: 3, duration: 1.1, stagger: 0.08 }, 0.1)
+            .from(".hero-sub", { y: 26, opacity: 0, duration: 0.9 }, 0.6)
+            .from(".hero-actions > *", { y: 22, opacity: 0, duration: 0.8, stagger: 0.12, clearProps: "transform" }, 0.8)
+            .from(".command-preview", { y: 22, opacity: 0, duration: 0.9 }, 1.0)
+            .from(".hero-art", { opacity: 0, duration: 1.6, ease: "power2.out" }, 0.2)
+            .from(".hero-sculpture", { scale: 0.9, duration: 1.8, ease: "power2.out" }, 0.2)
+            .from(".floating-proof", { opacity: 0, duration: 1.1 }, 1.1)
+            .from(".hero-bottom", { opacity: 0, duration: 0.9 }, 1.3);
+          if (document.documentElement.classList.contains("intro-active")) {
+            const go = () => { intro.play(); };
+            window.addEventListener(INTRO_REVEAL_EVENT, go, { once: true });
+            restorers.push(() => window.removeEventListener(INTRO_REVEAL_EVENT, go));
+          } else {
+            intro.delay(0.15).play();
+          }
+        }
+
         // 0. reading progress line
         gsap.to(bar, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
 
@@ -111,6 +139,35 @@ export function useLandingMotion(root: RefObject<HTMLElement | null>) {
         ScrollTrigger.batch(q(".trust-item"), { start: "top 92%", once: true, onEnter: (els) => gsap.from(els, { x: 32 * k, opacity: 0, duration: 0.7, ease: EASE, stagger: 0.1, clearProps: "transform" }) });
         ScrollTrigger.batch(q(".faq-list > *"), { start: "top 94%", once: true, onEnter: (els) => gsap.from(els, { y: 22, opacity: 0, duration: 0.6, ease: EASE, stagger: 0.08, clearProps: "transform" }) });
 
+        // 9. kicker lines draw in, supporting paragraphs rise under their headings
+        ScrollTrigger.batch(q(".section .eyebrow, .page-hero .eyebrow"), { start: "top 94%", once: true, onEnter: (els) => gsap.fromTo(els, { x: -16 * k, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: EASE, stagger: 0.1, overwrite: "auto", clearProps: "transform,opacity" }) });
+        ScrollTrigger.batch(q(".section-head p:not(.eyebrow), .editorial-split > div > p:not(.eyebrow), .how-sticky > p:not(.eyebrow), .faq-wrap p:not(.eyebrow)"), { start: "top 92%", once: true, onEnter: (els) => gsap.from(els, { y: 26 * k, opacity: 0, duration: 0.9, ease: EASE, stagger: 0.1, clearProps: "transform" }) });
+
+        // 10. data visuals fill in when their row arrives: bars grow, bands wipe, chips pop
+        const fill = (root: Element, start = "top 80%") => {
+          const st = { trigger: root, start, once: true };
+          const bars = root.querySelectorAll(".skill-bar i");
+          if (bars.length) gsap.from(bars, { scaleX: 0, transformOrigin: "0 50%", duration: 1.2, ease: "power3.out", stagger: 0.1, scrollTrigger: st });
+          const band = root.querySelectorAll(".salary-track, .competition-scale");
+          if (band.length) gsap.from(band, { clipPath: "inset(0 100% 0 0)", duration: 1.3, ease: "power3.inOut", scrollTrigger: st });
+          const big = root.querySelectorAll(".big-number");
+          if (big.length) gsap.from(big, { y: 20, opacity: 0, scale: 0.96, duration: 0.9, ease: EASE, scrollTrigger: st });
+          const chips = root.querySelectorAll(".chip-row .chip, .chip-row > *");
+          if (chips.length) gsap.from(chips, { scale: 0.8, opacity: 0, duration: 0.6, ease: "back.out(1.8)", stagger: 0.07, clearProps: "transform", scrollTrigger: st });
+          const labels = root.querySelectorAll(".range-labels, .tile-note");
+          if (labels.length) gsap.from(labels, { opacity: 0, y: 8, duration: 0.8, delay: 0.4, ease: EASE, scrollTrigger: st });
+        };
+        q(".product-row").forEach((row) => fill(row, "top 78%"));
+        const sb = scope.querySelector(".sample-brief");
+        if (sb) fill(sb, "top 70%");
+
+        // 11. how-it-works: the step nearest the middle of the screen is emphasised
+        q(".how-grid .step").forEach((step) => ScrollTrigger.create({ trigger: step, start: "top 62%", end: "bottom 38%", toggleClass: { targets: step, className: "is-active" } }));
+
+        // 12. footer glides in last
+        const foot = scope.parentElement?.querySelector(".compact-footer");
+        if (foot) gsap.from(foot, { y: 46 * k, opacity: 0, duration: 1, ease: EASE, clearProps: "transform", scrollTrigger: { trigger: foot, start: "top 98%", once: true } });
+
         // 8. closing line drifts up and settles
         const last = scope.querySelector<HTMLElement>("section:last-of-type");
         if (last) gsap.fromTo(last.querySelector(".silk-container") ?? last, { y: 60 * k, scale: 0.96 }, { y: 0, scale: 1, ease: "none", scrollTrigger: { trigger: last, start: "top 100%", end: "center 70%", scrub: 0.8 } });
@@ -126,6 +183,7 @@ export function useLandingMotion(root: RefObject<HTMLElement | null>) {
       window.clearTimeout(t);
       window.removeEventListener("load", refresh);
       mm.revert();
+      document.documentElement.classList.remove("motion-ok");
       restorers.forEach((r) => r());
       bar.remove();
     };

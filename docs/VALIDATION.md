@@ -28,22 +28,26 @@ Zero live posting calls were used in this work. Original ledger was 12/25 used; 
 | 14 | No secrets / PDF in repo history | `python scripts/check_no_secrets.py --all` PASS; `.gitignore` + `.pre-commit-config.yaml` block `.env*` & `*.pdf` | Verified |
 | 15 | Edge cases & security: >200, niche, vague, salary mess, API errors, CSRF/XSS/lockout | `backend/tests/unit/*` + `backend/tests/integration/*` (20/20 passing), `frontend` `vitest` (2/2 passing) | Verified |
 
-## v2 local validation, 2026-12-12 (production build served by FastAPI on one origin, fixtures mode)
+## v2 local validation, 2026-12-12 (final run: production build served by FastAPI on one origin, fixtures mode)
 
-Environment: Windows host, headless Chrome, `APP_ENV=production`, `ADZUNA_MODE=fixtures`, `http://localhost:8002`. Live Adzuna calls used: **0** (budget 0/25 before and after).
+Environment: Windows host, headless Chrome, `APP_ENV=production`, `ADZUNA_MODE=fixtures`, `http://localhost:8002`. Live Adzuna calls used: **0** (budget 0/25 before and after every run). Evidence files are in the git-ignored `out/v2/`.
 
 | Gate | Result |
 | --- | --- |
-| Backend tests, ruff, mypy | 25 passed; clean; clean |
-| Frontend lint, typecheck, tests, build | clean; clean; 5 passed; built |
-| `npm audit` | 0 vulnerabilities |
+| Backend pytest, ruff, mypy | 25 passed; clean; clean with `--ignore-missing-imports` (the venv lacks the `types-PyYAML` stub, so plain `mypy src` reports 1 missing-stub error in `analysis/skills.py`; no code issue) |
+| Frontend lint, typecheck, vitest, build | clean; clean; 7 passed; built |
 | Secret/PDF scan, brief-number audit | passed; both samples passed |
-| Production e2e (`out/v2/e2e-production.json`) | passed: signup, onboarding, both clarification flows, edited plan, paused/running refresh, evidence drawer, JSON and Markdown downloads, memory removal and clearing; 0 errors |
-| Screenshots (63: 21 pages at 1440/1024/390) | 0 console errors, 0 horizontal overflow, 0 banned public copy; reviewed by eye, fixes below |
-| Lighthouse desktop `/` | Performance 96, Accessibility 100, Best Practices 96, CLS 0.032, LCP 1.3 s, TBT 10 ms |
-| Initial landing JS excluding lazy 3D chunk | 206 KB gzip (target 220 KB). The 3D chunk is still modulepreloaded. |
-| Scene (headless Chrome, software renderer) | 113 fps; 102 fps at 4x CPU throttle; no long tasks. Not a physical-device measurement. |
+| API smoke (`scripts/api_smoke.py`) | 32/32 |
+| Production e2e | passed (signup, onboarding, both clarification flows, edited plan, paused/running refresh, evidence drawer, downloads, memory removal/clearing) |
+| Actual paused-server restart (`out/v2/e2e-restart.json`) | passed on the real backend; same run id resumed to completion. Console noise was only connection-reset messages from the deliberately stopped server. |
+| Mock-mode e2e (`e2e-mock.mjs`) | passed, including refresh while paused and while running |
+| Keyboard-only pass (`a11y-keyboard.mjs`) | 34 passed, 0 failed, 0 console issues |
+| No-WebGL and reduced-motion, including live switch (`motion-modes.mjs`) | 24 passed, 0 failed |
+| Screenshots (63: 21 pages at 1440/1024/390) | 0 console errors, 0 horizontal overflow, 0 banned public copy; reviewed by eye |
+| Lighthouse desktop `/` | Performance 99, Accessibility 100, Best Practices 96, CLS 0.032, LCP 0.93 s |
+| Initial landing JS excluding lazy 3D | 208.7 KB gzip (limit 220 KB). The 3D chunk (`SilkRibbon`) is no longer preloaded. |
+| Scene (headless Chrome, software renderer) | 129 fps, p95 6.2 ms; 163 fps raf under throttle; no long tasks. Software-renderer figures, not a physical-device measurement. |
 
-Visual fixes from the screenshot review: singular "1 posting"; skill chip separator; pay histogram bars no longer collide with the axis; dashboard snapshot numerals were inheriting a label style; mobile dashboard Scout button; signup headline overlapping the sculpture; sticky evidence board height cap. Landing page gained scroll-linked motion (`useLandingMotion`): progress line, hero depth layers, word-mask headings, alternating row entrances, scrubbed card depth and batched list reveals. All are disabled under reduced motion.
+Changes in this pass: plain full-page brand intro followed by an animated landing; broader scroll motion (kickers, paragraphs, bars, numbers, chips, footer) and CSS entrance motion inside the app; keyboard fixes (Escape handling, `aria-pressed` chips, focus rings); auth-aware footer link; a scrollable use-cases track with controls; the mock-mode duplicate-interrupt replay fix with a regression test; and a fix for landing kickers being left at partial opacity (they were matched by two tweens at once).
 
-Not yet done: the mock-mode workflows, the actual paused-server restart on this build (an earlier build passed, see `out/v2/restart-result.json`), the keyboard-only and no-WebGL passes, the AUDIT.md row-by-row reconciliation. **v2.0.0 is therefore not tagged.**
+Not measured: performance on a physical Android phone (Partial). Deployment is not authorised and has not been attempted.

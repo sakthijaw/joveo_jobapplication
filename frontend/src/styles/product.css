@@ -25,3 +25,58 @@
 .silk-card.sticky{max-height:calc(100vh - 8rem);overflow-y:auto}
 @media(max-width:800px){.app-command{grid-template-columns:1fr}.app-command label+label{grid-row:auto}.app-command .btn{grid-column:1;grid-row:auto;width:100%;margin-top:6px;justify-content:center}.app-command .btn svg{display:inline-block}}
 @media(max-width:800px){.app-main .app-command{grid-template-columns:1fr}.app-main .app-command label+label{grid-row:auto}.app-main .app-command .btn{grid-column:1;grid-row:auto;width:100%;margin-top:6px;justify-content:center;border-radius:999px}.app-main .app-command .btn svg{display:inline-block}}
+.usecase-wrap{position:relative}
+.usecase-track{outline-offset:4px}
+@media(min-width:1100px){.usecase-track{grid-auto-columns:calc((100% - 60px)/4);overflow-x:visible}}
+.usecase-wrap[data-scrolls=true]:after{content:"";position:absolute;top:0;right:0;bottom:30px;width:56px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--silk-1));opacity:1;transition:opacity .3s}
+.usecase-wrap[data-scrolls=true][data-end=true]:after{opacity:0}
+.usecase-controls{display:flex;gap:10px;justify-content:flex-end;margin-top:-6px}
+.usecase-btn{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;box-shadow:var(--sh-1);transition:transform .25s var(--ease),opacity .25s}
+.usecase-btn:hover:not(:disabled){transform:translateY(-2px)}.usecase-btn:disabled{opacity:.35;cursor:default}
+.app-heading.block{display:block}
+.filter-bar input.field{padding-left:2.75rem}.filter-bar select.field{width:auto;min-width:150px}
+.settings-layout{max-width:none}
+.dashboard-grid>.dash-memory{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.dash-memory h2{margin:0!important}.dash-memory p{margin:0!important;flex:1 1 260px}.dash-memory .chip-row{margin:0}
+@media(max-width:500px){.dashboard-grid>.dash-memory{display:block}.dash-memory h2{margin-bottom:24px!important}}
+
+/* ---------- motion layer (landing, app, intro) ---------- */
+.nav-wrap{transition:transform .4s var(--ease),opacity .9s var(--ease)}
+.intro-active .nav-wrap{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .intro-active .nav-wrap{transform:translate(-50%,-26px)}
+  /* landing */
+  html.motion-ok .how-grid .step{opacity:.5;transform:scale(.985);transition:opacity .6s var(--ease),transform .6s var(--ease),box-shadow .6s var(--ease)}
+  html.motion-ok .how-grid .step.is-active{opacity:1;transform:none;box-shadow:var(--sh-3)}
+  @keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -9px}}
+  .floating-proof{animation:floaty 7s ease-in-out infinite}
+  /* app: elements rise as they mount, so late-loading data animates too */
+  @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes slideIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+  @keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+  @keyframes wipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes drawLine{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .app-main .app-heading,.app-main .eyebrow{animation:rise .8s var(--ease) both}
+  .app-main .app-command{animation:rise .8s .12s var(--ease) both}
+  .app-main .chip-row>.chip{animation:popIn .55s var(--ease) both}
+  .app-main .chip-row>.chip:nth-child(2){animation-delay:.08s}.app-main .chip-row>.chip:nth-child(3){animation-delay:.16s}.app-main .chip-row>.chip:nth-child(4){animation-delay:.24s}.app-main .chip-row>.chip:nth-child(n+5){animation-delay:.32s}
+  .dashboard-grid>*{animation:rise .85s var(--ease) both}
+  .dashboard-grid>*:nth-child(1){animation-delay:.2s}.dashboard-grid>*:nth-child(2){animation-delay:.3s}.dashboard-grid>*:nth-child(3){animation-delay:.4s}.dashboard-grid>*:nth-child(4){animation-delay:.5s}.dashboard-grid>*:nth-child(5){animation-delay:.6s}.dashboard-grid>*:nth-child(n+6){animation-delay:.7s}
+  .dashboard-grid .salary-track,.app-main .salary-track{animation:wipeIn 1.3s .6s var(--ease-silk,ease) both}
+  .recent-row{animation:slideIn .7s var(--ease) both}
+  .recent-row:nth-of-type(2){animation-delay:.1s}.recent-row:nth-of-type(3){animation-delay:.2s}.recent-row:nth-of-type(n+4){animation-delay:.3s}
+  .brief-list>*{animation:rise .75s var(--ease) both}
+  .brief-list>*:nth-child(2){animation-delay:.08s}.brief-list>*:nth-child(3){animation-delay:.16s}.brief-list>*:nth-child(4){animation-delay:.24s}.brief-list>*:nth-child(5){animation-delay:.32s}.brief-list>*:nth-child(n+6){animation-delay:.4s}
+  .brief-article .brief-summary,.brief-article h1{animation:rise .9s var(--ease) both}
+  .brief-insight-row{animation:slideIn .8s var(--ease) both}
+  .brief-insight-row:nth-child(2){animation-delay:.1s}.brief-insight-row:nth-child(3){animation-delay:.2s}.brief-insight-row:nth-child(4){animation-delay:.3s}.brief-insight-row:nth-child(n+5){animation-delay:.4s}
+  .brief-article .silk-card{animation:rise .9s var(--ease) both}
+  .settings-panel{animation:rise .6s var(--ease) both}
+  .settings-nav>*{animation:slideIn .6s var(--ease) both}
+  .settings-nav>*:nth-child(2){animation-delay:.06s}.settings-nav>*:nth-child(3){animation-delay:.12s}.settings-nav>*:nth-child(4){animation-delay:.18s}.settings-nav>*:nth-child(5){animation-delay:.24s}
+  /* mission: stations draw in, evidence pins drop onto the board as facts arrive */
+  .rail-station{animation:slideIn .6s var(--ease) both}
+  .rail-station:nth-child(2){animation-delay:.07s}.rail-station:nth-child(3){animation-delay:.14s}.rail-station:nth-child(4){animation-delay:.21s}.rail-station:nth-child(n+5){animation-delay:.28s}
+  aside[aria-label="Evidence board"] article{animation:popIn .6s var(--ease) both}
+  .empty-state,.auth-form,.onboarding-card{animation:rise .8s var(--ease) both}
+}

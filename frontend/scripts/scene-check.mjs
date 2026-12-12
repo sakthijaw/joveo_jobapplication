@@ -14,8 +14,9 @@ const result=await page.evaluate(async()=>{
   return {renderer:canvas.getContext('webgl2')?.getParameter(0x1F01),fps:Math.round(1000/(intervals.reduce((a,b)=>a+b,0)/intervals.length)),p95_ms:intervals.sort((a,b)=>a-b)[Math.floor(intervals.length*.95)],image:canvas.toDataURL('image/png')};
 });
 await writeFile('../out/v2/silk-live.png',Buffer.from(result.image.split(',')[1],'base64'));
-await sharp('../out/v2/silk-live.png').webp({quality:90}).toFile('public/images/silk-scene-frame.webp');
-await writeFile('public/images/silk-scene-frame.png',Buffer.from(result.image.split(',')[1],'base64'));
+await sharp('../out/v2/silk-live.png').webp({quality:90}).toFile('../out/v2/silk-scene-candidate.webp');
+// Accepted public assets are replaced only by an explicit, reviewed action: npm run test:scene -- --accept
+if(process.argv.includes('--accept')){await writeFile('public/images/silk-scene-frame.png',Buffer.from(result.image.split(',')[1],'base64'));await sharp('../out/v2/silk-live.png').webp({quality:90}).toFile('public/images/silk-scene-frame.webp');}
 const cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
 const throttled=await page.evaluate(async()=>{const intervals=[],longTasks=[];const o=new PerformanceObserver(list=>longTasks.push(...list.getEntries().map(e=>e.duration)));o.observe({type:'longtask',buffered:false});let prev=performance.now();await new Promise(resolve=>{const end=prev+5000;const frame=t=>{intervals.push(t-prev);prev=t;if(t<end)requestAnimationFrame(frame);else resolve();};requestAnimationFrame(frame);});o.disconnect();return {raf_fps:Math.round(1000/(intervals.reduce((a,b)=>a+b,0)/intervals.length)),long_tasks_ms:longTasks};});
 delete result.image;const report={...result,throttled,errors,environment:'Headless Chrome on this Windows host; software renderer may differ from hardware devices',timestamp:new Date().toISOString()};

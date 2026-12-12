@@ -17,3 +17,11 @@ Pending final production build and browser performance checks. Do not infer devi
 ## Implemented renderer checkpoint
 
 `SilkRibbon.tsx` uses one segmented plane with physical-material vertex displacement along a Catmull-Rom path, a single GPU Points stream, and a mint physical pearl. A local lightformer environment supplies highlights. Pointer damping is camera-only; visibility and document-hidden state pause the frame loop. Performance decline lowers DPR/particle count and then iridescence. The actual alpha frame is exported to `silk-scene-frame.png/.webp`. Preliminary development RAF cadence was approximately 124 fps, 87 at 4× CPU slowdown, with no recorded post-init long tasks in that run; this is not final production or physical Android certification. Re-run the prepared scene script and visually review the result before release.
+
+## v2 final measurements (2026-12-12)
+
+- The three.js code lives in the lazy `SilkRibbon` chunk. The `vendor-three` manual chunk was removed because shared helpers landed in it and forced a modulepreload; `index.html` now preloads only the React and motion vendors. Initial JS is 208.7 KB gzip excluding the 3D chunk.
+- Scene check (headless Chrome, software WebGL renderer): 129 fps, p95 frame 6.2 ms, 163 fps under throttle, no long tasks, no console errors.
+- Caveat: these are software-renderer numbers from one Windows host. Physical Android performance has not been measured and remains Partial. The ribbon looks slightly grey in the software renderer.
+- `scene-check.mjs` writes its candidate to `out/v2/` and replaces the accepted `silk-scene-frame.*` assets only with `--accept`.
+- With no WebGL or with reduced motion, the static frame is shown (covered by `motion-modes.mjs`).

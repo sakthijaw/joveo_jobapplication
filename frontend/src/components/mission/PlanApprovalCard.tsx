@@ -73,7 +73,7 @@ export function PlanApprovalCard({
                   aria-label={`Remove ${v}`}
                   disabled={variants.length === 1}
                   onClick={() => setVariants(variants.filter((x) => x !== v))}
-                  className="hover:text-ink"
+                  className="hover:text-ink rounded-full p-1 -mr-1 ml-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -143,6 +143,7 @@ export function PlanApprovalCard({
                 key={d}
                 type="button"
                 onClick={() => setDays(d)}
+                aria-pressed={days === d}
                 className={`px-2.5 py-1 rounded-pill text-xs font-mono border ${
                   days === d ? "bg-accent text-white border-accent" : "bg-surface-2 text-ink-2 border-line"
                 }`}

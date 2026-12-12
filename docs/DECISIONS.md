@@ -22,3 +22,14 @@
 
 17. **Continuation checkpoint:** the user requested a complete Claude Code MD prompt due remaining usage. `docs/CLAUDE_CODE_HANDOFF.md` embeds the original v2 master prompt, portable original sources, measured evidence and every unfinished release gate. No v2.0.0 tag or deployment is claimed.
 18. **Canonical pauses:** suppress graph-emitted interrupt events in the API runner until the graph checkpoint and paused run status are durable; publish one canonical event afterwards. Regression test verifies ordering.
+
+19. **Mock stream integrity:** the recorded mock event streams repeat each interrupt frame before its `resumed` frame. On resume the mock now drops repeated interrupt frames up to the matching `resumed` event and renumbers, so an approved pause cannot reopen. Exactly one timer chain exists per run. Both are covered by `frontend/src/mocks/handlers.test.ts`.
+20. **Truly lazy 3D:** the forced `vendor-three` manual chunk was removed. It attracted shared helpers, so nearly every chunk imported it and `index.html` preloaded it. Rollup now keeps three.js inside the dynamically imported `SilkRibbon` chunk. Verified in the browser network waterfall (`out/v2/motion-modes.json`): not preloaded, not fetched without WebGL, fetched after first render with WebGL.
+21. **Benchmarks never overwrite accepted assets:** `scene-check.mjs` writes a candidate under ignored `out/v2/`. Replacing `silk-scene-frame.*` requires `npm run test:scene -- --accept` after visual review.
+22. **Committed verification harnesses:** `scripts/api_smoke.py`, `frontend/scripts/{e2e-mock,a11y-keyboard,motion-modes,density}.mjs`. The mock harness asserts zero `/api` requests so it cannot silently test real mode. Keyboard checks use only the keyboard.
+23. **Restart protocol:** stop only the uvicorn process this session started (PID checked against its command line), restart with the same database and fixtures mode, write the run id marker, and let the e2e reload and resume. Verified by counting persisted events for the run (one start, three pauses and resumes, one completion).
+24. **Release rule:** `v2.0.0` is created only when every local gate passes. Physical mid-range Android performance was not measurable on this host, so it is recorded as Partial, not Done. Deployment remains deferred until the user approves the local build.
+
+## 25. Slower scroll and intro motion replaces the earlier restraint note (2026-12-12)
+
+Why: the owner asked for animation on every scroll and in the dashboard, paced slowly but not too slowly. How: a plain full-page intro, then scroll-triggered reveals on the landing page and CSS entrance motion in the app. Limits: transform and opacity only, reduced-motion respected, Lighthouse Performance 99 and CLS 0.032 held. Details in `frontend/DECISIONS.md` 23.
