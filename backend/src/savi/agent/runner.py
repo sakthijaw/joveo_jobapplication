@@ -14,6 +14,7 @@ from savi.config import COUNTRY_DEFAULT_CURRENCY, get_settings
 from savi.db.briefs_repo import save_brief_doc
 from savi.db.events_repo import append_run_event, get_last_seq
 from savi.db.runs_repo import create_run_doc, get_run_doc, update_run_doc
+from savi.llm.budget import RunCallBudget, active_budget
 from savi.llm.models import get_model_info
 from savi.logging import get_logger
 
@@ -186,6 +187,9 @@ class RunManager:
     ) -> None:
         settings = get_settings()
         graph = self.get_graph()
+        existing_run = await get_run_doc(run_id)
+        call_budget = RunCallBudget(used=int((existing_run or {}).get("llm_calls_used", 0)))
+        budget_token = active_budget.set(call_budget)
         config: dict[str, Any] = {"configurable": {"thread_id": thread_id, "user_id": user_id}}
         if llm_overrides:
             config["configurable"]["llm_overrides"] = llm_overrides
@@ -217,7 +221,7 @@ class RunManager:
                 intr_payload = interrupts[0].value
                 await update_run_doc(
                     run_id,
-                    {"status": "paused", "pending_interrupt": intr_payload},
+                    {"status": "paused", "pending_interrupt": intr_payload, "llm_calls_used": call_budget.used},
                 )
                 return
 
@@ -310,6 +314,7 @@ class RunManager:
                 )
                 self._publish(run_id, None)
         finally:
+            active_budget.reset(budget_token)
             self._tasks.pop(run_id, None)
 
 

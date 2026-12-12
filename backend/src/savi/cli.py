@@ -20,6 +20,7 @@ from savi.agent.graph import build_graph
 from savi.config import REPO_ROOT
 from savi.db.indexes import ensure_indexes
 from savi.db.mongo import close_mongo, get_async_db
+from savi.llm.budget import RunCallBudget, active_budget
 from savi.llm.check_models import verify_models
 from savi.logging import configure_logging
 
@@ -42,6 +43,7 @@ async def run_cli_flow(
 ) -> dict[str, Any]:
     """Execute one full SAVI run via CLI, writing outputs and returning final state."""
     configure_logging("WARNING")
+    budget_token = active_budget.set(RunCallBudget())
     await ensure_indexes(get_async_db())
     try:
         verify_models(run_tool_probe=False)
@@ -170,6 +172,7 @@ async def run_cli_flow(
         )
     )
     await close_mongo()
+    active_budget.reset(budget_token)
     return {"run_id": run_id, "out_dir": str(target_dir), "brief": brief, "events_count": len(events_out)}
 
 

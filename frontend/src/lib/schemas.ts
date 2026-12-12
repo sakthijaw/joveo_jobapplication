@@ -58,7 +58,7 @@ export type InterruptPayload = z.infer<typeof InterruptPayloadSchema>;
 export const RunSummarySchema = z.object({
   run_id: z.string(),
   status: z.enum(["running", "paused", "completed", "failed", "cancelled"]),
-  request: z.record(z.any()),
+  request: z.record(z.string(), z.any()),
   pending_interrupt: InterruptPayloadSchema.nullable(),
   current_node: z.string().nullable(),
   created_at: z.string(),
@@ -142,7 +142,7 @@ export const MarketBriefSchema = z.object({
     label: z.enum(["Favourable", "Competitive", "Hard to fill"]),
     reason: z.string(),
     score: z.number(),
-    signals: z.record(z.number()),
+    signals: z.record(z.string(), z.number()),
     fact_ids: z.array(z.string()),
   }),
   run_notes: z.object({
@@ -195,8 +195,8 @@ export const PreferencesSchema = z.object({
   default_country: z.string().nullable(),
   default_seniority: z.enum(["intern", "junior", "mid", "senior", "lead", "any"]).default("any"),
   default_work_mode: z.enum(["onsite", "hybrid", "remote", "any"]).default("any"),
-  role_aliases: z.record(z.string()),
-  location_aliases: z.record(z.string()),
+  role_aliases: z.record(z.string(), z.string()),
+  location_aliases: z.record(z.string(), z.string()),
   updated_at: z.string().nullable(),
 });
 export type Preferences = z.infer<typeof PreferencesSchema>;
@@ -215,7 +215,7 @@ export const EnvelopeSchema = z.object({
   run_id: z.string(),
   ts: z.string(),
   node: z.string().nullable(),
-  data: z.record(z.any()),
+  data: z.record(z.string(), z.any()),
 });
 export type Envelope = z.infer<typeof EnvelopeSchema>;
 
@@ -223,6 +223,6 @@ export const APIErrorEnvelopeSchema = z.object({
   error: z.object({
     code: z.string(),
     message: z.string(),
-    details: z.record(z.any()).optional(),
+    details: z.record(z.string(), z.any()).optional(),
   }),
 });

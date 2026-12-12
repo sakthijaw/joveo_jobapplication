@@ -6,7 +6,9 @@ import operator
 from typing import Annotated, Any, Literal, TypedDict
 
 from langgraph.graph.message import add_messages
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from savi.config import SUPPORTED_ADZUNA_COUNTRIES
 
 
 class HiringRequest(BaseModel):
@@ -45,14 +47,22 @@ class QA(BaseModel):
 class SearchPlan(BaseModel):
     """Approved job search execution plan."""
 
-    title_variants: list[str] = Field(min_length=1, max_length=6)  # 1-6 target job titles
-    exclude_keywords: list[str] = Field(default_factory=list, max_length=10)  # words to filter out
-    location: str = ""  # Adzuna "where" location parameter
+    model_config = ConfigDict(extra="forbid")
+    title_variants: list[Annotated[str, Field(min_length=2, max_length=60)]] = Field(min_length=1, max_length=6)
+    exclude_keywords: list[Annotated[str, Field(max_length=60)]] = Field(default_factory=list, max_length=10)
+    location: str = Field(default="", max_length=80)
     country: str  # Adzuna two-letter country code
     max_days_old: Literal[7, 14, 30, 60, 90] = 30  # recency window in days
     target_postings: int = Field(ge=30, le=300, default=120)  # target postings count
     max_pages_per_title: int = Field(ge=1, le=5, default=2)  # pagination cap per title
     rationale: str  # short explanation of search plan
+
+    @field_validator("country")
+    @classmethod
+    def supported_country(cls, value: str) -> str:
+        if value not in SUPPORTED_ADZUNA_COUNTRIES:
+            raise ValueError("Choose a supported country")
+        return value
 
 
 class Posting(BaseModel):

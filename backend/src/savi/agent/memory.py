@@ -95,3 +95,4 @@ async def clear_preferences(store: BaseStore | None, user_id: str) -> None:
         await store.adelete(prefs_namespace(user_id), PREFS_KEY)
     except Exception as exc:
         log.warning("store_clear_prefs_failed", user_id=user_id, error=str(exc))
+        raise

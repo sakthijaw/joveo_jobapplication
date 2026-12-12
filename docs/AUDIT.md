@@ -149,3 +149,13 @@ Initial executed baseline: backend 20 tests pass from backend directory; collect
 | Both mocks and real fixture flows, refresh, paused server restart and clear memory | 07 §B13.5 | Missing | Pending implementation and measured validation | Pending |
 | Public rendered banned-copy check | 07 §B13.6 | Missing | Pending implementation and measured validation | Pending |
 | Updated audit/validation, push and v2.0.0 tag; deploy held for user confirmation | 07 §B13.7 | Missing | Pending implementation and measured validation | Pending |
+
+## Executed Part A validation
+
+- `python -m pytest backend/tests -q`: 24 passed; root collection repaired. Ruff and mypy clean.
+- Both CLI fixture flows completed against real Mongo and model services: `out/r_103b5f5c8a` and `out/r_633a9fac8a`. Initial vague-answer discovery was fixed and verified in the browser afterwards.
+- `frontend/scripts/baseline.mjs`: real signup, clear/ambiguous searches, second vague clarification round, edited plan, paused/running refresh, evidence, both downloads, memory deletion. PASS with no page errors. Evidence: `out/v2/baseline.json`.
+- `frontend/scripts/restart-check.mjs`: paused run `r_a7738e17484e`, killed backend process, started new process, reloaded browser and resumed the identical run from Mongo checkpoint. PASS: `out/v2/restart-result.json`.
+- `scripts/audit_brief_numbers.py`: both committed samples PASS. Secret/PDF full-history scanner PASS.
+- npm dependencies upgraded to patched compatible versions; npm audit reports zero vulnerabilities. Frontend lint, typecheck, two reducer tests and build pass.
+- Audit fixes: `f703c83`; follow-up cost/validation/dependency hardening in next commit. Remaining v2 visual/quality rows belong to Part B and remain open until measured. Deployment is deferred by user instruction.

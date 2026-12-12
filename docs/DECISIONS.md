@@ -16,3 +16,6 @@
 
 13. **Audit fixes:** vague answers never satisfy the clarity gate; bounded second round remains. Each HTTP retry reserves and records budget separately, and only pre-connect failures release reservations. Windows CLI output uses UTF-8. Python mypy baseline is clean.
 14. **Preference contract:** explicit alias maps replace on API PUT (enabling removal); agent recall updates merge. Persist seniority/work-mode defaults. Use isolated `savi_scout_v2_validation` DB for browser validation.
+
+15. **Shared model budget:** a context-local budget object is shared by parallel Send workers; every actual attempt reserves a call, including transport retries. API pause persists its count across process restart.
+16. **Patched frontend dependencies:** upgrade compatible Vite 7 / React plugin 5 / Vitest 4, Router 7 and Zod 4; adapt schema records to the installed API. `npm audit` now reports zero vulnerabilities. Node 22.12+ is required.

@@ -13,7 +13,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from savi.api.errors import APIError
 from savi.config import get_settings
 
-limiter = Limiter(key_func=get_remote_address)
+limiter = Limiter(key_func=get_remote_address, default_limits=["120/minute"])
 
 
 def _csp_header() -> str:

@@ -12,6 +12,7 @@ from pydantic import BaseModel, ValidationError
 from tenacity import AsyncRetrying, retry_if_exception, stop_after_attempt, wait_exponential_jitter
 
 from savi.config import get_settings
+from savi.llm.budget import consume_call
 from savi.llm.models import ModelRole, get_llm, get_model_name
 from savi.logging import get_logger
 
@@ -77,6 +78,7 @@ async def _call_once_with_retry(
         reraise=True,
     ):
         with attempt:
+            consume_call()
             result = await structured_llm.ainvoke(messages)
             if result is None:
                 raise OutputParserException("Model returned None for structured output")

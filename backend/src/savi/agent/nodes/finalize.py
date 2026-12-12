@@ -18,6 +18,7 @@ from savi.agent.state import Fact, SaviState
 from savi.analysis.fx import format_money
 from savi.brief.factslots import render_slots
 from savi.brief.render_markdown import render_brief_markdown
+from savi.llm.budget import active_budget
 from savi.llm.models import get_model_info
 
 _CONF_RANK = {"Low": 0, "Medium": 1, "High": 2}
@@ -114,6 +115,7 @@ async def finalize_node(
     model_info = get_model_info()
     duration_ms = int((time.time() - (state.get("started_at_ts") or time.time())) * 1000)
     brief_id = f"b_{uuid.uuid4().hex[:12]}"
+    call_budget = active_budget.get()
 
     market_brief: dict[str, Any] = {
         "brief_id": brief_id,
@@ -182,7 +184,7 @@ async def finalize_node(
                 "cached": cached_calls,
                 "fixture": fixture_calls,
             },
-            "llm_calls": int(state.get("llm_calls", 0)),
+            "llm_calls": call_budget.used if call_budget is not None else int(state.get("llm_calls", 0)),
             "verification_attempts": int(state.get("write_attempts", 1)),
             "fallback_used": bool(state.get("use_fallback_model", False)),
             "warnings": list(dict.fromkeys(state.get("warnings") or [])),

@@ -14,6 +14,7 @@ EDITABLE_FIELDS: list[str] = [
     "title_variants",
     "exclude_keywords",
     "location",
+    "country",
     "max_days_old",
     "target_postings",
     "max_pages_per_title",

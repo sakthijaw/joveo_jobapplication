@@ -20,6 +20,7 @@ from savi.agent.events import (
 from savi.agent.nodes.helpers import load_prompt
 from savi.agent.state import Posting, SaviState
 from savi.config import get_settings
+from savi.llm.budget import consume_call
 from savi.llm.models import get_llm
 from savi.logging import get_logger
 from savi.tools.search_jobs import execute_search_jobs, search_jobs
@@ -68,6 +69,7 @@ async def fetch_agent_node(state: SaviState, config: RunnableConfig) -> dict[str
     llm_with_tools = base_llm.bind_tools([search_jobs])
 
     try:
+        consume_call()
         ai_msg = await llm_with_tools.ainvoke(prompt_messages)
         llm_calls += 1
     except Exception as exc:
@@ -156,7 +158,15 @@ async def tools_node(state: SaviState) -> dict[str, Any]:
             continue
 
         raw_args = dict(tc.get("args") or {})
+        plan = state["plan"]
+        tool_calls_used += 1
         try:
+            if (raw_args.get("what") not in plan.title_variants
+                or raw_args.get("country") != plan.country
+                or raw_args.get("where", "") != plan.location
+                or raw_args.get("max_days_old", 30) != plan.max_days_old
+                or int(raw_args.get("page", 1)) > min(plan.max_pages_per_title, settings.MAX_PAGES_PER_TITLE)):
+                raise ValueError("Search must follow the approved titles, location, country, window and page limit")
             outcome = await execute_search_jobs(
                 raw_args,
                 run_id=run_id,
@@ -174,7 +184,6 @@ async def tools_node(state: SaviState) -> dict[str, Any]:
             )
             continue
 
-        tool_calls_used += 1
         consecutive_failures = outcome.consecutive_live_failures
         circuit_open = outcome.circuit_open
 
