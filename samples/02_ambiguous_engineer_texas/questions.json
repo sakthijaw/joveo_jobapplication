@@ -1,0 +1,15 @@
+{
+  "questions": [
+    {
+      "question": "Which kind of Engineer do you mean?",
+      "answer": "Software Engineer",
+      "round": 1
+    },
+    {
+      "question": "Do you want the whole of Texas, or a specific city?",
+      "answer": "Austin",
+      "round": 1
+    }
+  ],
+  "note": "Clarified role and city on Pause 1, then approved SearchPlan on Pause 2."
+}

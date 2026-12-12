@@ -1,0 +1,47 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	intake(intake)
+	clarity_gate(clarity_gate)
+	clarify(clarify)
+	plan(plan)
+	approve_plan(approve_plan)
+	fetch_agent(fetch_agent)
+	tools(tools)
+	clean(clean)
+	broaden(broaden)
+	dispatch(dispatch)
+	extract_batch(extract_batch)
+	compute_facts(compute_facts)
+	write_brief(write_brief)
+	verify_brief(verify_brief)
+	finalize(finalize)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> intake;
+	approve_plan --> fetch_agent;
+	broaden --> fetch_agent;
+	clarify --> clarity_gate;
+	clarity_gate -.-> clarify;
+	clarity_gate -.-> plan;
+	clean -.-> broaden;
+	clean -.-> dispatch;
+	compute_facts --> write_brief;
+	dispatch -.-> compute_facts;
+	dispatch -.-> extract_batch;
+	extract_batch --> compute_facts;
+	fetch_agent -.-> clean;
+	fetch_agent -.-> tools;
+	intake --> clarity_gate;
+	plan --> approve_plan;
+	tools --> fetch_agent;
+	verify_brief -.-> finalize;
+	verify_brief -.-> write_brief;
+	write_brief --> verify_brief;
+	finalize --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

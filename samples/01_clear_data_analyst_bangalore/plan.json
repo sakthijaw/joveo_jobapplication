@@ -1,0 +1,23 @@
+{
+  "title_variants": [
+    "Data Analyst",
+    "Business Data Analyst",
+    "Marketing Data Analyst",
+    "Operations Data Analyst",
+    "Junior Data Analyst"
+  ],
+  "exclude_keywords": [
+    "data entry",
+    "operator",
+    "data scientist",
+    "data engineer",
+    "BI developer",
+    "reporting analyst"
+  ],
+  "location": "Bangalore",
+  "country": "in",
+  "max_days_old": 30,
+  "target_postings": 120,
+  "max_pages_per_title": 1,
+  "rationale": "Data Analyst is a common role in Bangalore, so the default target of 120 postings across five title variants requires one page of results per title."
+}

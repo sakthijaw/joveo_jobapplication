@@ -1,0 +1,25 @@
+{
+  "title_variants": [
+    "Software Engineer",
+    "Software Developer",
+    "Full Stack Engineer",
+    "Backend Engineer",
+    "Frontend Engineer"
+  ],
+  "exclude_keywords": [
+    "data entry",
+    "operator",
+    "technical support",
+    "help desk",
+    "QA tester",
+    "quality assurance",
+    "intern",
+    "internship"
+  ],
+  "location": "Austin",
+  "country": "us",
+  "max_days_old": 30,
+  "target_postings": 120,
+  "max_pages_per_title": 1,
+  "rationale": "Software Engineer is a very common role with high posting volume, so one page per title variant should capture the target sample within the 30-day window."
+}

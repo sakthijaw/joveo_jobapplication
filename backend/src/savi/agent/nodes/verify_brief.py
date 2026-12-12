@@ -64,18 +64,26 @@ def run_verification_checks(
         }
     )
 
-    # 2. no_raw_digits
+    # 2. no_raw_digits (and no dangling `{` / `}` outside `{F#}` slots)
     all_texts = [draft.summary, draft.job_title, draft.title_rationale, draft.outlook_reason] + [
         i.statement for i in draft.insights
     ]
     stray = []
+    stray_braces = False
     for txt in all_texts:
         stray.extend(find_stray_digits(txt, allowed_phrases=allowed_phrases))
+        stripped_slots = re.sub(r"\{F\d+\}", "", txt)
+        if "{" in stripped_slots or "}" in stripped_slots:
+            stray_braces = True
     checks.append(
         {
             "name": "no_raw_digits",
-            "passed": len(stray) == 0,
-            "detail": f"Found stray digits: {stray[:5]}" if stray else None,
+            "passed": len(stray) == 0 and not stray_braces,
+            "detail": (
+                f"Found stray digits: {stray[:5]}"
+                if stray
+                else ("Found unclosed or malformed {F#} brace" if stray_braces else None)
+            ),
         }
     )
 
