@@ -3,27 +3,42 @@ services:
     name: savi-scout
     runtime: python
     plan: free
+    region: singapore
     buildCommand: |
-      pip install -e ./backend
-      if [ -d frontend ]; then cd frontend && npm ci && npm run build; fi
-    startCommand: uvicorn savi.api.main:app --host 0.0.0.0 --port $PORT
+      cd frontend && npm ci && npm run build && cd .. &&
+      pip install --upgrade pip && pip install -e backend
+    startCommand: uvicorn savi.api.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
     healthCheckPath: /api/health
     envVars:
       - key: APP_ENV
         value: production
       - key: COOKIE_SECURE
         value: "true"
+      - key: PYTHON_VERSION
+        value: "3.11.4"
+      - key: NODE_VERSION
+        value: "24"
+      - key: FRONTEND_DIST
+        value: frontend/dist
       - key: ADZUNA_MODE
         value: live
       - key: ADZUNA_CALL_BUDGET
         value: "25"
       - key: MONGODB_URI
         sync: false
+      - key: MONGODB_DB
+        value: savi_scout
       - key: NVIDIA_API_KEY
         sync: false
       - key: ADZUNA_APP_ID
         sync: false
       - key: ADZUNA_APP_KEY
         sync: false
+      - key: NIM_MAIN_MODEL
+        value: nvidia/nemotron-3.5-super-vl-120b-a12b
+      - key: NIM_WORKER_MODEL
+        value: nvidia/nemotron-3.5-lightning-30b-a3b
+      - key: NIM_FALLBACK_MODEL
+        value: nvidia/nemotron-3-ultra-550b-a55b
       - key: JWT_SECRET
         generateValue: true

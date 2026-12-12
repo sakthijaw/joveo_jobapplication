@@ -84,8 +84,28 @@ cd backend
 ```
 Health check: `GET http://localhost:8000/api/health`
 
+### Frontend (Development & Build)
+```bash
+cd frontend
+npm install
+# Mock mode (no backend required): VITE_USE_MOCKS=true npm run dev
+npm run dev      # http://localhost:5173 (proxies /api -> http://localhost:8000)
+npm run build    # outputs frontend/dist served by FastAPI in production
+```
+
 ### Production Combined Build (Render)
-Configured via `render.yaml` (`APP_ENV=production` serves `frontend/dist` from FastAPI on the same origin).
+Configured via [render.yaml](render.yaml) (`APP_ENV=production` serves `frontend/dist` from FastAPI on the same origin with `--proxy-headers`).
+
+#### Deploy Steps on Render + MongoDB Atlas
+1. **MongoDB Atlas → Network Access:** Add `0.0.0.0/0` (Render free-tier services have dynamic outbound IPs) and confirm a dedicated database user with `readWrite` on `savi_scout` only.
+2. **Render → New Blueprint:** Connect this GitHub repository; Render reads `render.yaml`. Fill the `sync: false` secrets (`MONGODB_URI`, `NVIDIA_API_KEY`, `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`) in the Render dashboard.
+3. Verify `https://<service>.onrender.com/api/health` returns `{"status":"ok","db":"ok"}`.
+
+### Demo / Interview-Day Checklist
+- Open the live site 2 minutes early (Render free tier sleeps after inactivity; first wake takes ~30–60 s).
+- Check `/api/system/budget` before running live queries; cached queries (`Data Analyst · Bangalore`, `Software Engineer · Austin`) consume 0 live calls.
+- Local backup CLI: `python -m savi.cli run --role "<role>" --location "<location>" --mode live`.
+- Key files to walk through: `docs/graph.mmd`, `backend/src/savi/agent/state.py`, `clarify.py` & `approve_plan.py` (`interrupt()`), `routing.py`, `write_brief.py` + `verify_brief.py`, and the UI Evidence Drawer.
 
 ---
 
@@ -99,9 +119,12 @@ Configured via `render.yaml` (`APP_ENV=production` serves `frontend/dist` from F
   cd backend
   .venv/Scripts/python.exe -m pytest -q
   .venv/Scripts/ruff.exe check src tests
+  cd ../frontend
+  npm run lint && npm run typecheck && npm run test && npm run build
   ```
-- **Secret & PDF Scan (run before every push):**
+- **Audit Sample Brief Numbers & Secret Scan:**
   ```bash
+  python scripts/audit_brief_numbers.py
   python scripts/check_no_secrets.py --all
   ```
 

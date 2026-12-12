@@ -73,6 +73,7 @@ class Settings(BaseSettings):
     APP_ENV: Literal["development", "production"] = "development"
     APP_BASE_URL: str = "http://localhost:5173"
     API_BASE_URL: str = "http://localhost:8000"
+    FRONTEND_DIST: str = "frontend/dist"
     LOG_LEVEL: str = "INFO"
 
     # ---------- Security ----------

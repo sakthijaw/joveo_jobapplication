@@ -1,0 +1,582 @@
+{
+  "brief_id": "b_b6b9da1902fb",
+  "run_id": "r_d3004dc40b",
+  "schema_version": "1.0",
+  "meta": {
+    "role": "Data Analyst",
+    "location": "Bangalore",
+    "country": "in",
+    "currency": "INR",
+    "period": "year",
+    "generated_at": "2026-12-12T10:24:10.263891+00:00",
+    "data_window": {
+      "from": "2026-11-12",
+      "to": "2026-12-12"
+    },
+    "models": {
+      "main": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "worker": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "fallback": "nvidia/nemotron-3-ultra-550b-a55b",
+      "used_fallback": true
+    },
+    "adzuna_source": "fixture",
+    "version": "1.0.0"
+  },
+  "summary": "Current hiring activity for Data Analyst in Bangalore reflects 25 relevant postings, with 19 (76%) posted recently. Overall market conditions are assessed as Competitive at 62/100.",
+  "insights": [
+    {
+      "id": "I1",
+      "dimension": "demand",
+      "statement": "Active market demand covers 25 relevant openings, including 19 (76%) recent listings.",
+      "fact_ids": [
+        "F1",
+        "F2"
+      ],
+      "posting_count": 25,
+      "confidence": "Medium",
+      "confidence_reason": "deduplicated and title-relevance filtered postings",
+      "evidence_posting_ids": [
+        "5963066900",
+        "5964774530",
+        "5972370915",
+        "5972408749",
+        "5972595057",
+        "5979238099",
+        "5982438950",
+        "5983333533",
+        "5983734064",
+        "5984919007",
+        "5986177203",
+        "5986479610",
+        "5987462482",
+        "5989783492",
+        "5990723811",
+        "5991319463",
+        "5993356835",
+        "5993508417",
+        "5993596793",
+        "5995666089",
+        "5996252513",
+        "5996767200",
+        "5997996462",
+        "6000804540",
+        "6000805227"
+      ]
+    },
+    {
+      "id": "I2",
+      "dimension": "compensation",
+      "statement": "Disclosed pay across 8% of postings centers on ₹17.0L annually, spanning ₹15.8L to ₹18.2L. Sample is limited and directional only.",
+      "fact_ids": [
+        "F6",
+        "F8",
+        "F9",
+        "F10"
+      ],
+      "posting_count": 2,
+      "confidence": "Low",
+      "confidence_reason": "share of relevant postings with non-predicted salary",
+      "evidence_posting_ids": [
+        "5993596793",
+        "5997996462"
+      ]
+    },
+    {
+      "id": "I3",
+      "dimension": "skills",
+      "statement": "Employers most frequently specify SQL at 24% across analysed descriptions.",
+      "fact_ids": [
+        "F12"
+      ],
+      "posting_count": 6,
+      "confidence": "Medium",
+      "confidence_reason": "unique postings mentioning SQL / 25 analysed postings",
+      "evidence_posting_ids": [
+        "5983734064",
+        "5984919007",
+        "5986479610",
+        "5993596793",
+        "5996767200",
+        "6000805227"
+      ]
+    },
+    {
+      "id": "I4",
+      "dimension": "employers",
+      "statement": "Leading hiring volume comes from Euromonitor (2) among active employers.",
+      "fact_ids": [
+        "F3"
+      ],
+      "posting_count": 2,
+      "confidence": "Medium",
+      "confidence_reason": "normalised employer posting count rank #1",
+      "evidence_posting_ids": [
+        "5986177203",
+        "5993356835"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "title_rationale": "Aligns directly with employer demand across 25 active listings.",
+    "salary_band": {
+      "low": 1575000.0,
+      "mid": 1700000.0,
+      "high": 1825000.0,
+      "currency": "INR",
+      "period": "year",
+      "display": "₹15.8L – ₹18.2L",
+      "basis": "P25–P75 of 2 disclosed annualised salaries",
+      "n": 2,
+      "fact_ids": [
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F11"
+      ]
+    },
+    "lead_skills": [
+      {
+        "skill": "SQL",
+        "share_pct": 24.0,
+        "n": 6,
+        "fact_id": "F12"
+      },
+      {
+        "skill": "Data Analytics",
+        "share_pct": 12.0,
+        "n": 3,
+        "fact_id": "F13"
+      },
+      {
+        "skill": "Data Modeling",
+        "share_pct": 12.0,
+        "n": 3,
+        "fact_id": "F14"
+      },
+      {
+        "skill": "Dashboards",
+        "share_pct": 8.0,
+        "n": 2,
+        "fact_id": "F15"
+      },
+      {
+        "skill": "Data Analysis",
+        "share_pct": 8.0,
+        "n": 2,
+        "fact_id": "F16"
+      }
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "Market outlook is Competitive at 62/100 based on volume and employer competition.",
+    "score": 61.7,
+    "signals": {
+      "volume": 52.4,
+      "freshness": 76.0,
+      "employer_spread": 100.0,
+      "repost_rate": 16.0
+    },
+    "fact_ids": [
+      "F1",
+      "F17"
+    ]
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "assumptions": [
+      "2 salaries had no stated period; inferred by magnitude."
+    ],
+    "plan": {
+      "title_variants": [
+        "Data Analyst",
+        "Business Data Analyst",
+        "Marketing Data Analyst",
+        "Operations Data Analyst",
+        "Junior Data Analyst"
+      ],
+      "exclude_keywords": [
+        "data entry",
+        "operator",
+        "data scientist",
+        "data engineer",
+        "BI developer",
+        "reporting analyst"
+      ],
+      "location": "Bangalore",
+      "country": "in",
+      "max_days_old": 30,
+      "target_postings": 120,
+      "max_pages_per_title": 1,
+      "rationale": "Data Analyst is a common role in Bangalore, so the default target of 120 postings across five title variants requires one page of results per title."
+    },
+    "postings": {
+      "fetched": 250,
+      "unique": 49,
+      "relevant": 47,
+      "analysed": 25,
+      "with_disclosed_salary": 2,
+      "with_predicted_salary": 0
+    },
+    "retries": [],
+    "api_calls": {
+      "live": 0,
+      "cached": 0,
+      "fixture": 5
+    },
+    "llm_calls": 12,
+    "verification_attempts": 4,
+    "fallback_used": true,
+    "warnings": [
+      "FIXTURE_SUBSTITUTED",
+      "BRIEF_TEMPLATE_FALLBACK"
+    ],
+    "fairness_removed": [],
+    "duration_ms": 133752
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "label": "Relevant active postings",
+      "value": 25.0,
+      "display": "25",
+      "unit": "postings",
+      "n": 25,
+      "method": "deduplicated and title-relevance filtered postings",
+      "posting_ids": [
+        "5983734064",
+        "5989783492",
+        "5972370915",
+        "5982438950",
+        "5963066900",
+        "5964774530",
+        "6000805227",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5986177203",
+        "5990723811",
+        "5987462482",
+        "5983333533",
+        "5993508417",
+        "5993596793",
+        "5972595057",
+        "5986479610",
+        "5993356835",
+        "5984919007"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "id": "F2",
+      "label": "Postings from last 14 days",
+      "value": 19.0,
+      "display": "19 (76%)",
+      "unit": "postings",
+      "n": 19,
+      "method": "postings created within 14 days of newest capture",
+      "posting_ids": [
+        "5989783492",
+        "6000805227",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5990723811",
+        "5993508417",
+        "5993596793",
+        "5993356835",
+        "5983734064",
+        "5982438950",
+        "5986177203",
+        "5987462482",
+        "5983333533",
+        "5986479610",
+        "5984919007"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "id": "F3",
+      "label": "Top employer #1 (Euromonitor)",
+      "value": 2.0,
+      "display": "Euromonitor (2)",
+      "unit": "postings",
+      "n": 2,
+      "method": "normalised employer posting count rank #1",
+      "posting_ids": [
+        "5986177203",
+        "5993356835"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "id": "F4",
+      "label": "Top employer #2 (Smiths Detection)",
+      "value": 2.0,
+      "display": "Smiths Detection (2)",
+      "unit": "postings",
+      "n": 2,
+      "method": "normalised employer posting count rank #2",
+      "posting_ids": [
+        "5983734064",
+        "5996767200"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "id": "F5",
+      "label": "Top employer #3 (3M)",
+      "value": 1.0,
+      "display": "3M (1)",
+      "unit": "postings",
+      "n": 1,
+      "method": "normalised employer posting count rank #3",
+      "posting_ids": [
+        "5972595057"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "id": "F6",
+      "label": "Disclosed-salary share",
+      "value": 8.0,
+      "display": "8%",
+      "unit": "%",
+      "n": 2,
+      "method": "share of relevant postings with non-predicted salary",
+      "posting_ids": [
+        "5997996462",
+        "5993596793"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "id": "F7",
+      "label": "Estimated (predicted) salary count",
+      "value": 0.0,
+      "display": "0",
+      "unit": "postings",
+      "n": 0,
+      "method": "Adzuna-predicted salaries excluded from pay statistics",
+      "posting_ids": [],
+      "confidence": "Medium"
+    },
+    {
+      "id": "F8",
+      "label": "Median annual pay",
+      "value": 1700000.0,
+      "display": "₹17.0L",
+      "unit": "INR/year",
+      "n": 2,
+      "method": "median of 2 disclosed, non-predicted annualised salaries",
+      "posting_ids": [
+        "5997996462",
+        "5993596793"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "id": "F9",
+      "label": "25th percentile annual pay (P25)",
+      "value": 1575000.0,
+      "display": "₹15.8L",
+      "unit": "INR/year",
+      "n": 2,
+      "method": "NumPy linear P25 of disclosed annualised salaries",
+      "posting_ids": [
+        "5997996462",
+        "5993596793"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "id": "F10",
+      "label": "75th percentile annual pay (P75)",
+      "value": 1825000.0,
+      "display": "₹18.2L",
+      "unit": "INR/year",
+      "n": 2,
+      "method": "NumPy linear P75 of disclosed annualised salaries",
+      "posting_ids": [
+        "5997996462",
+        "5993596793"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "id": "F11",
+      "label": "Salary spread (IQR / median)",
+      "value": 0.147,
+      "display": "0.15",
+      "unit": "ratio",
+      "n": 2,
+      "method": "(P75 - P25) / median of disclosed salaries",
+      "posting_ids": [
+        "5997996462",
+        "5993596793"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "id": "F12",
+      "label": "Skill share: SQL",
+      "value": 24.0,
+      "display": "24%",
+      "unit": "%",
+      "n": 6,
+      "method": "unique postings mentioning SQL / 25 analysed postings",
+      "posting_ids": [
+        "5983734064",
+        "5984919007",
+        "5986479610",
+        "5993596793",
+        "5996767200",
+        "6000805227"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "id": "F13",
+      "label": "Skill share: Data Analytics",
+      "value": 12.0,
+      "display": "12%",
+      "unit": "%",
+      "n": 3,
+      "method": "unique postings mentioning Data Analytics / 25 analysed postings",
+      "posting_ids": [
+        "5986177203",
+        "5993356835",
+        "6000805227"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "id": "F14",
+      "label": "Skill share: Data Modeling",
+      "value": 12.0,
+      "display": "12%",
+      "unit": "%",
+      "n": 3,
+      "method": "unique postings mentioning Data Modeling / 25 analysed postings",
+      "posting_ids": [
+        "5983333533",
+        "5986479610",
+        "5996767200"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "id": "F15",
+      "label": "Skill share: Dashboards",
+      "value": 8.0,
+      "display": "8%",
+      "unit": "%",
+      "n": 2,
+      "method": "unique postings mentioning Dashboards / 25 analysed postings",
+      "posting_ids": [
+        "5983333533",
+        "5997996462"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "id": "F16",
+      "label": "Skill share: Data Analysis",
+      "value": 8.0,
+      "display": "8%",
+      "unit": "%",
+      "n": 2,
+      "method": "unique postings mentioning Data Analysis / 25 analysed postings",
+      "posting_ids": [
+        "5991319463",
+        "5997996462"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "id": "F17",
+      "label": "Hiring outlook score",
+      "value": 61.7,
+      "display": "62/100",
+      "unit": "score",
+      "n": 25,
+      "method": "0.35*volume + 0.20*freshness + 0.25*employer_spread + 0.20*repost_rate",
+      "posting_ids": [
+        "5983734064",
+        "5989783492",
+        "5972370915",
+        "5982438950",
+        "5963066900",
+        "5964774530",
+        "6000805227",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5986177203",
+        "5990723811",
+        "5987462482",
+        "5983333533",
+        "5993508417",
+        "5993596793",
+        "5972595057",
+        "5986479610",
+        "5993356835",
+        "5984919007"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "id": "F18",
+      "label": "Posting capture window",
+      "value": "2026-11-12 to 2026-12-12",
+      "display": "2026-11-12 to 2026-12-12",
+      "unit": "date_range",
+      "n": 25,
+      "method": "earliest to newest posting creation date in dataset",
+      "posting_ids": [
+        "5983734064",
+        "5989783492",
+        "5972370915",
+        "5982438950",
+        "5963066900",
+        "5964774530",
+        "6000805227",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5986177203",
+        "5990723811",
+        "5987462482",
+        "5983333533",
+        "5993508417",
+        "5993596793",
+        "5972595057",
+        "5986479610",
+        "5993356835",
+        "5984919007"
+      ],
+      "confidence": "Medium"
+    }
+  ]
+}

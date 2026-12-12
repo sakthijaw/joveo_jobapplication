@@ -17,6 +17,7 @@ from savi.api.routes_prefs import router as prefs_router
 from savi.api.routes_runs import router as runs_router
 from savi.api.routes_system import router as system_router
 from savi.api.security import SecurityHeadersMiddleware, limiter
+from savi.auth.repo import get_or_create_demo_user
 from savi.config import REPO_ROOT, get_settings
 from savi.db.indexes import ensure_indexes
 from savi.db.mongo import close_mongo, get_async_db
@@ -35,6 +36,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     try:
         db = get_async_db()
         await ensure_indexes(db)
+        await get_or_create_demo_user()
     except Exception as exc:
         log.warning("startup_mongo_init_failed", error=str(exc))
 
@@ -80,7 +82,8 @@ def create_app() -> FastAPI:
     app.include_router(prefs_router)
 
     # Serve built frontend SPA in production when present
-    dist_dir = REPO_ROOT / "frontend" / "dist"
+    dist_cfg = REPO_ROOT / settings.FRONTEND_DIST
+    dist_dir = dist_cfg if dist_cfg.is_dir() else REPO_ROOT / "frontend" / "dist"
     if settings.APP_ENV == "production" and dist_dir.is_dir():
         from fastapi.responses import FileResponse
         from fastapi.staticfiles import StaticFiles

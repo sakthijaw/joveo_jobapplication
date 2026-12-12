@@ -113,7 +113,16 @@ def test_signup_duplicate_login_lockout_and_ownership(api_client: TestClient) ->
         assert own.status_code == 403
         assert own.json()["error"]["code"] == "FORBIDDEN"
 
-        # 4. Login lockout after 5 bad passwords -> 423 ACCOUNT_LOCKED
+        # 4. XSS role input rejected with 422 VALIDATION_ERROR
+        r_xss = api_client.post(
+            "/api/runs",
+            json={"request": {"role": "<img src=x onerror=alert(1)> Analyst", "location": "Bangalore"}},
+            headers=headers,
+        )
+        assert r_xss.status_code == 422
+        assert r_xss.json()["error"]["code"] == "VALIDATION_ERROR"
+
+        # 5. Login lockout after 5 bad passwords -> 423 ACCOUNT_LOCKED
         for i in range(5):
             r_bad = api_client.post(
                 "/api/auth/login",
