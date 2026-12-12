@@ -33,6 +33,8 @@ let currentUser: User | null = DEFAULT_USER;
 let mockPrefs: Preferences = {
   currency: "INR",
   default_country: "in",
+  default_seniority: "any",
+  default_work_mode: "any",
   role_aliases: { engineer: "Software Engineer" },
   location_aliases: { texas: "Austin" },
   updated_at: new Date().toISOString(),
@@ -321,6 +323,8 @@ export const mockHandlers = {
     mockPrefs = {
       currency: null,
       default_country: null,
+      default_seniority: "any",
+      default_work_mode: "any",
       role_aliases: {},
       location_aliases: {},
       updated_at: null,

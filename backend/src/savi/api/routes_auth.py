@@ -76,7 +76,7 @@ async def get_csrf(response: Response) -> dict[str, str]:
 async def signup(request: Request, response: Response, body: SignupBody) -> dict[str, Any]:
     pw_err = validate_password_strength(body.password)
     if pw_err:
-        raise APIError("VALIDATION_ERROR", pw_err, status_code=status.HTTP_422_UNPROCESSABLE_ENTITY)
+        raise APIError("VALIDATION_ERROR", pw_err, status_code=status.HTTP_422_UNPROCESSABLE_CONTENT)
 
     try:
         user_doc = await create_user(body.name, str(body.email), body.password, is_demo=False)

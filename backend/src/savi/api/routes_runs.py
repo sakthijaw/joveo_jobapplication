@@ -14,6 +14,7 @@ from savi.api.deps import get_current_user, get_owned_run, require_csrf
 from savi.api.errors import APIError
 from savi.api.security import limiter
 from savi.api.sse import stream_run_events
+from savi.auth.tokens import decode_session_token
 from savi.config import get_settings
 from savi.db.audit_repo import record_audit
 from savi.db.runs_repo import count_user_runs_today, list_user_runs, to_run_summary
@@ -24,7 +25,10 @@ _ALLOWED_TEXT_RE = re.compile(r"^[A-Za-z0-9\s,.\-/&()+#'']+$")
 
 
 def _user_rate_key(request: Request) -> str:
-    return request.cookies.get("savi_session", request.client.host if request.client else "anon")[:32]
+    claims = decode_session_token(request.cookies.get("savi_session", ""))
+    if claims:
+        return f"user:{claims['sub']}"
+    return request.client.host if request.client else "anon"
 
 
 class HiringRequestInput(BaseModel):
@@ -167,7 +171,7 @@ async def resume_run(
         raise APIError(
             "VALIDATION_ERROR",
             f"Run is paused for '{pending_kind}', not '{body.kind}'.",
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
         )
 
     await run_manager.resume_run(run_doc=run_doc, resume_payload=body.model_dump())

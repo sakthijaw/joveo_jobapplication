@@ -9,7 +9,8 @@ from typing import Any
 
 from langgraph.types import Command
 
-from savi.config import get_settings
+from savi.analysis.salary import analyse_salaries
+from savi.config import COUNTRY_DEFAULT_CURRENCY, get_settings
 from savi.db.briefs_repo import save_brief_doc
 from savi.db.events_repo import append_run_event, get_last_seq
 from savi.db.runs_repo import create_run_doc, get_run_doc, update_run_doc
@@ -199,6 +200,9 @@ class RunManager:
                     etype = str(payload.get("type") or "node_progress")
                     node = payload.get("node")
                     data = dict(payload.get("data") or {})
+                    # Only announce completion after durable brief/evidence writes below.
+                    if etype == "run_completed":
+                        continue
                     # Deduplicate interrupt event emission: runner handles canonical pause status below
                     if etype == "node_started" and node:
                         await update_run_doc(run_id, {"current_node": node})
@@ -223,12 +227,16 @@ class RunManager:
             if isinstance(brief, dict) and brief.get("brief_id"):
                 meta_cur = ((brief.get("meta") or {}).get("currency")) or "USD"
                 evidence_map: dict[str, dict[str, Any]] = {}
+                source_cur = COUNTRY_DEFAULT_CURRENCY.get((brief.get("meta") or {}).get("country", "us"), "USD")
+                annual = analyse_salaries(
+                    list(values.get("postings") or []),
+                    {e.posting_id: e for e in values.get("extractions") or []},
+                    source_cur,
+                    meta_cur,
+                )
+                annual_by_id = {r.posting_id: r.annual_amount for r in annual.annual_values}
                 for p in values.get("postings") or []:
-                    sal_val = None
-                    if p.salary_min is not None and p.salary_max is not None:
-                        sal_val = round((p.salary_min + p.salary_max) / 2.0, 2)
-                    elif p.salary_min is not None or p.salary_max is not None:
-                        sal_val = float(p.salary_min if p.salary_min is not None else p.salary_max)
+                    sal_val = annual_by_id.get(p.posting_id)
                     evidence_map[p.posting_id] = {
                         "posting_id": p.posting_id,
                         "title": p.title,
@@ -257,6 +265,11 @@ class RunManager:
                         "outlook": outlook_label,
                         "brief_id": brief["brief_id"],
                     },
+                )
+                await self._emit_envelope(
+                    run_id, "run_completed", "finalize",
+                    {"brief_id": brief["brief_id"], "outlook": outlook_label,
+                     "duration_ms": brief["run_notes"]["duration_ms"]}, seq_counter,
                 )
             else:
                 await update_run_doc(run_id, {"status": "failed"})

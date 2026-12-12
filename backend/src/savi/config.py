@@ -137,4 +137,4 @@ class Settings(BaseSettings):
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     """Return cached Settings instance."""
-    return Settings()
+    return Settings()  # type: ignore[call-arg]  # BaseSettings reads required values from environment

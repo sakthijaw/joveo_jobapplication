@@ -249,6 +249,15 @@ async def execute_search_jobs(
             ("ADZUNA_BUDGET_LOW", f"Adzuna live trial budget low ({remaining} calls remaining of {limit}).")
         )
 
+    retry_slot_available = True
+
+    async def before_retry(status_code: int) -> None:
+        nonlocal retry_slot_available
+        await record_live_call(query_key=query_key, status_code=status_code, run_id=run_id)
+        retry_slot_available, _, _ = await reserve_live_call()
+        if not retry_slot_available:
+            raise RuntimeError("Adzuna budget exhausted before retry")
+
     try:
         payload, status_code, effective_rpp = await fetch_adzuna_page(
             country=args.country,
@@ -257,6 +266,7 @@ async def execute_search_jobs(
             page=args.page,
             results_per_page=rpp,
             max_days_old=args.max_days_old,
+            before_retry=before_retry,
         )
     except AdzunaNetworkError as exc:
         await release_live_reservation()
@@ -268,7 +278,8 @@ async def execute_search_jobs(
     except Exception as exc:
         # HTTP response was received (4xx/5xx) so the call counts against Adzuna quota
         status = getattr(exc, "status_code", 500)
-        await record_live_call(query_key=query_key, status_code=status, run_id=run_id)
+        if retry_slot_available:
+            await record_live_call(query_key=query_key, status_code=status, run_id=run_id)
         consecutive_live_failures += 1
         trip = consecutive_live_failures >= 3
         log.warning("adzuna_live_http_error", status=status, error=str(exc), failures=consecutive_live_failures)

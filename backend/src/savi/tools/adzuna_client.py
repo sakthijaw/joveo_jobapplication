@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import re
+from collections.abc import Awaitable, Callable
 from typing import Any
 
 import httpx
@@ -108,6 +109,7 @@ async def fetch_adzuna_page(
     page: int,
     results_per_page: int = 50,
     max_days_old: int = 30,
+    before_retry: Callable[[int], Awaitable[None]] | None = None,
 ) -> tuple[dict[str, Any], int, int]:
     """Fetch a single search page from the Adzuna Jobs API.
 
@@ -132,16 +134,16 @@ async def fetch_adzuna_page(
         async with httpx.AsyncClient(timeout=15.0) as client:
             try:
                 resp = await client.get(url, params=params)
-            except httpx.HTTPError as exc:
+            except (httpx.ConnectError, httpx.ConnectTimeout) as exc:
                 raise AdzunaNetworkError(str(exc)) from exc
 
         if resp.status_code == 429 or resp.status_code >= 500:
             ra = resp.headers.get("Retry-After")
             ra_s = float(ra) if ra and ra.isdigit() else None
-            raise AdzunaRetryableHTTPError(resp.status_code, resp.text[:200], retry_after_s=ra_s)
+            raise AdzunaRetryableHTTPError(resp.status_code, "Provider temporarily unavailable", retry_after_s=ra_s)
 
         if resp.status_code >= 400:
-            raise AdzunaClientError(resp.status_code, resp.text[:300])
+            raise AdzunaClientError(resp.status_code, "Provider rejected the search")
 
         return resp.json(), resp.status_code
 
@@ -160,13 +162,19 @@ async def fetch_adzuna_page(
                     data, code = await _single_request(effective_rpp)
                     return data, code, effective_rpp
                 except AdzunaRetryableHTTPError as exc:
+                    if before_retry and attempt.retry_state.attempt_number < 3:
+                        await before_retry(exc.status_code)
                     if exc.retry_after_s and exc.retry_after_s <= 10:
                         await asyncio.sleep(exc.retry_after_s)
                     raise
     except AdzunaClientError as exc:
         if exc.status_code == 400 and effective_rpp > 20:
             log.warning("adzuna_rpp_fallback_20", requested=effective_rpp, status=exc.status_code)
+            if before_retry:
+                await before_retry(exc.status_code)
             effective_rpp = 20
             data, code = await _single_request(effective_rpp)
             return data, code, effective_rpp
         raise
+
+    raise AdzunaClientError(500, "Provider returned no response")

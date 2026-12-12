@@ -56,7 +56,7 @@ export async function ensureCsrfToken(): Promise<string> {
 async function requestJson<T>(
   path: string,
   options: RequestInit = {},
-  schema?: z.ZodType<T>,
+  schema?: z.ZodType<T, z.ZodTypeDef, any>,
 ): Promise<T> {
   const method = (options.method || "GET").toUpperCase();
   const headers: Record<string, string> = {

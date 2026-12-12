@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import sys
 
 from savi.config import get_settings
 from savi.db.indexes import ensure_indexes

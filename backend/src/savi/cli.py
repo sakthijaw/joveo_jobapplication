@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import sys
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
@@ -21,6 +22,9 @@ from savi.db.indexes import ensure_indexes
 from savi.db.mongo import close_mongo, get_async_db
 from savi.llm.check_models import verify_models
 from savi.logging import configure_logging
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 console = Console()
 

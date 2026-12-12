@@ -193,6 +193,8 @@ export type EvidencePosting = z.infer<typeof EvidencePostingSchema>;
 export const PreferencesSchema = z.object({
   currency: z.string().nullable(),
   default_country: z.string().nullable(),
+  default_seniority: z.enum(["intern", "junior", "mid", "senior", "lead", "any"]).default("any"),
+  default_work_mode: z.enum(["onsite", "hybrid", "remote", "any"]).default("any"),
   role_aliases: z.record(z.string()),
   location_aliases: z.record(z.string()),
   updated_at: z.string().nullable(),

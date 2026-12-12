@@ -43,7 +43,7 @@ def _build_questions(state: SaviState) -> list[dict[str, Any]]:
                 "question_id": "q_role",
                 "text": f"Which kind of {req.role_raw} do you mean?",
                 "why": f"'{req.role_raw}' can refer to several distinct hiring markets.",
-                "options": base_opts[:5],
+                "options": base_opts[:3 if state.get("clarify_rounds", 0) else 5],
                 "allow_free_text": True,
             }
         )

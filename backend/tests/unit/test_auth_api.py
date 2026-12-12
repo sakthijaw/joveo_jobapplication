@@ -18,6 +18,7 @@ def api_client() -> TestClient:
     # Bypass startup Mongo/NIM probes during offline unit test
     with (
         patch("savi.api.main.ensure_indexes", new=AsyncMock()),
+        patch("savi.api.main.get_or_create_demo_user", new=AsyncMock()),
         patch("savi.api.main.verify_models", return_value={}),
         patch("savi.api.main.close_mongo", new=AsyncMock()),
     ):

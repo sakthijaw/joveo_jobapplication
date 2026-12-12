@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from slowapi.middleware import SlowAPIMiddleware
 
@@ -94,7 +94,11 @@ def create_app() -> FastAPI:
 
         @app.get("/{full_path:path}")
         async def spa_fallback(full_path: str) -> FileResponse:
-            candidate = dist_dir / full_path
+            if full_path == "api" or full_path.startswith("api/"):
+                raise HTTPException(status_code=404, detail="API endpoint not found")
+            candidate = (dist_dir / full_path).resolve()
+            if not candidate.is_relative_to(dist_dir.resolve()):
+                raise HTTPException(status_code=404, detail="File not found")
             if full_path and candidate.is_file():
                 return FileResponse(str(candidate))
             return FileResponse(str(dist_dir / "index.html"))

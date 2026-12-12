@@ -13,6 +13,7 @@ from savi.agent.events import emit, emit_node_completed, emit_node_started
 from savi.agent.nodes.helpers import load_prompt
 from savi.agent.state import Fact, SaviState
 from savi.brief.schemas import BriefDraft, DraftInsight
+from savi.llm.models import ModelRole
 from savi.llm.structured import invoke_structured
 from savi.logging import get_logger
 
@@ -183,7 +184,7 @@ async def write_brief_node(state: SaviState, config: RunnableConfig) -> dict[str
             c for c in (verification.get("checks") or []) if not c.get("passed")
         ]
 
-    role_to_use = "fallback" if use_fallback else "main"
+    role_to_use: ModelRole = "fallback" if use_fallback else "main"
     if use_fallback and attempts == 3:
         emit(
             "fallback_used",

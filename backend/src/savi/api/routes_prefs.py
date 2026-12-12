@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Request, status
 from pydantic import BaseModel, ConfigDict, Field
@@ -20,8 +20,10 @@ class PreferencesPatchBody(BaseModel):
 
     currency: str | None = Field(default=None, min_length=3, max_length=3)
     default_country: str | None = Field(default=None, min_length=2, max_length=2)
-    role_aliases: dict[str, str] | None = None
-    location_aliases: dict[str, str] | None = None
+    default_seniority: Literal["intern", "junior", "mid", "senior", "lead", "any"] = "any"
+    default_work_mode: Literal["onsite", "hybrid", "remote", "any"] = "any"
+    role_aliases: dict[Annotated[str, Field(min_length=1, max_length=80)], Annotated[str, Field(max_length=120)]] | None = Field(default=None, max_length=100)
+    location_aliases: dict[Annotated[str, Field(min_length=1, max_length=80)], Annotated[str, Field(max_length=120)]] | None = Field(default=None, max_length=100)
 
 
 def _get_store() -> Any:
@@ -43,7 +45,7 @@ async def update_preferences(
         updates["currency"] = updates["currency"].upper()
     if updates.get("default_country"):
         updates["default_country"] = updates["default_country"].lower()
-    return await save_preferences(_get_store(), current_user["id"], updates)
+    return await save_preferences(_get_store(), current_user["id"], updates, replace_aliases=True)
 
 
 @router.delete("/preferences", status_code=status.HTTP_204_NO_CONTENT, dependencies=[Depends(require_csrf)])

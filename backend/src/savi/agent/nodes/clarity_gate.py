@@ -6,6 +6,7 @@ import time
 from typing import Any
 
 from savi.agent.events import emit, emit_node_completed, emit_node_started, emit_warning
+from savi.agent.nodes.clarify import VAGUE_ANSWERS
 from savi.agent.state import ClarityResult, SaviState
 from savi.config import SUPPORTED_ADZUNA_COUNTRIES, get_settings
 
@@ -58,9 +59,13 @@ async def clarity_gate_node(state: SaviState) -> dict[str, Any]:
 
     role_norm = req.role.strip().lower()
     role_raw_norm = req.role_raw.strip().lower()
-    already_clarified_role = any(q.question_id == "q_role" for q in qa_log)
-    already_clarified_loc = any(q.question_id == "q_location" for q in qa_log)
-    already_clarified_country = any(q.question_id == "q_country" for q in qa_log)
+    latest_answers = {q.question_id: q.answer.strip().lower() for q in qa_log}
+    def answered(qid: str) -> bool:
+        return latest_answers.get(qid, "") not in VAGUE_ANSWERS | {"(no answer)"}
+
+    already_clarified_role = answered("q_role") and role_norm not in GENERIC_ROLES and req.role_confidence >= 0.7
+    already_clarified_loc = answered("q_location")
+    already_clarified_country = answered("q_country") and req.country in SUPPORTED_ADZUNA_COUNTRIES
 
     # 1. Role ambiguity
     recalled_role = (prefs.get("role_aliases") or {}).get(role_raw_norm)

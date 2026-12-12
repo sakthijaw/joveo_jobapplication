@@ -24,6 +24,8 @@ def default_preferences() -> dict[str, Any]:
     return {
         "currency": None,
         "default_country": None,
+        "default_seniority": "any",
+        "default_work_mode": "any",
         "role_aliases": {},
         "location_aliases": {},
         "updated_at": None,
@@ -41,6 +43,8 @@ async def load_preferences(store: BaseStore | None, user_id: str) -> dict[str, A
             return {
                 "currency": item.value.get("currency"),
                 "default_country": item.value.get("default_country"),
+                "default_seniority": item.value.get("default_seniority", "any"),
+                "default_work_mode": item.value.get("default_work_mode", "any"),
                 "role_aliases": dict(item.value.get("role_aliases") or {}),
                 "location_aliases": dict(item.value.get("location_aliases") or {}),
                 "updated_at": item.value.get("updated_at"),
@@ -54,6 +58,8 @@ async def save_preferences(
     store: BaseStore | None,
     user_id: str,
     updates: dict[str, Any],
+    *,
+    replace_aliases: bool = False,
 ) -> dict[str, Any]:
     """Merge and persist user preferences into Store."""
     current = await load_preferences(store, user_id)
@@ -61,13 +67,16 @@ async def save_preferences(
         current["currency"] = updates["currency"]
     if "default_country" in updates:
         current["default_country"] = updates["default_country"]
+    for key in ("default_seniority", "default_work_mode"):
+        if key in updates:
+            current[key] = updates[key]
     if "role_aliases" in updates and isinstance(updates["role_aliases"], dict):
-        merged_roles = dict(current["role_aliases"])
+        merged_roles = {} if replace_aliases else dict(current["role_aliases"])
         for k, v in updates["role_aliases"].items():
             merged_roles[str(k).strip().lower()] = str(v).strip()
         current["role_aliases"] = merged_roles
     if "location_aliases" in updates and isinstance(updates["location_aliases"], dict):
-        merged_locs = dict(current["location_aliases"])
+        merged_locs = {} if replace_aliases else dict(current["location_aliases"])
         for k, v in updates["location_aliases"].items():
             merged_locs[str(k).strip().lower()] = str(v).strip()
         current["location_aliases"] = merged_locs

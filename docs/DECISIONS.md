@@ -10,3 +10,9 @@
 8. **HTTPX Secret Log Protection:** `httpx` and `httpcore` loggers are pinned to `WARNING` in `savi/logging.py` so query strings containing `app_key` are never logged at `INFO`.
 9. **Evidence Snapshot on Briefs:** `runner.py` stores a compact `evidence_postings` map alongside each saved `MarketBrief` in MongoDB so `/api/briefs/{run_id}/evidence/{insight_id}` serves full `EvidencePosting` records immediately without replaying checkpoints.
 10. **Cross-Platform Secret Scanner:** Added `scripts/check_no_secrets.py` alongside `scripts/check_no_secrets.sh` so pre-commit and Windows PowerShell enforce secret/PDF blocking uniformly.
+
+11. **v2 execution order:** audit and fix before redesign; all local validation uses fixtures/cache with zero live calls. Preserve existing work; deployment awaits explicit approval after local review.
+12. **Durable completion:** runner delays the completion SSE event until brief, evidence and run status are saved; evidence uses the same annualisation/FX as facts. Rate limits derive the signed subject, never a JWT prefix.
+
+13. **Audit fixes:** vague answers never satisfy the clarity gate; bounded second round remains. Each HTTP retry reserves and records budget separately, and only pre-connect failures release reservations. Windows CLI output uses UTF-8. Python mypy baseline is clean.
+14. **Preference contract:** explicit alias maps replace on API PUT (enabling removal); agent recall updates merge. Persist seniority/work-mode defaults. Use isolated `savi_scout_v2_validation` DB for browser validation.

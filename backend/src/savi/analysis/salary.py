@@ -92,7 +92,7 @@ def analyse_salaries(
         if p.salary_min is not None and p.salary_max is not None:
             raw_val = (p.salary_min + p.salary_max) / 2.0
         else:
-            raw_val = float(p.salary_min if p.salary_min is not None else p.salary_max)
+            raw_val = float(p.salary_min if p.salary_min is not None else (p.salary_max or 0.0))
 
         if raw_val <= 0:
             continue

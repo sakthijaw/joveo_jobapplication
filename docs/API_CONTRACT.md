@@ -150,6 +150,8 @@ type EvidencePosting = {
 ```ts
 type Preferences = {
   currency: string | null;               // e.g. "INR"
+  default_seniority: "intern" | "junior" | "mid" | "senior" | "lead" | "any";
+  default_work_mode: "onsite" | "hybrid" | "remote" | "any";
   default_country: string | null;        // e.g. "in"
   role_aliases: Record<string, string>;  // { "engineer": "Software Engineer" }
   location_aliases: Record<string, string>; // { "texas": "Austin, TX" }
@@ -334,3 +336,9 @@ The frontend must ship a mock layer (`VITE_USE_MOCKS=true`) that implements ever
 - `mocks/run_ambiguous.jsonl` → "Engineer, Texas": clarify pause (2 questions), plan pause, one broaden retry, completes.
 
 When the backend produces real sample runs, its `events.jsonl` files (same Envelope format) can replace these mocks one-to-one.
+
+## v2 preference semantics
+
+`PUT /api/me/preferences` replaces an explicitly supplied `role_aliases` or `location_aliases` map, allowing individual chip removal. Omitted maps remain unchanged. Each map is limited to 100 entries with bounded keys and values. Agent memory writes continue to merge. Added seniority and work mode defaults are persisted and used by New scout. All timestamps remain UTC.
+
+Completion events are published only after the brief and evidence are durably saved. Evidence salaries use the same annualisation, predicted exclusion, FX and outlier rules as the brief; absent/estimated values return null.
