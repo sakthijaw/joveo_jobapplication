@@ -1,56 +1,8 @@
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis, ReferenceLine } from "recharts";
 import type { MarketBrief } from "@/lib/schemas";
-import {
-  Bar,
-  BarChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-
-export default function BriefCharts({ brief }: { brief: MarketBrief }) {
-  const skillsData = brief.recommendations.lead_skills.map((sk) => ({
-    name: sk.skill,
-    share: sk.share_pct,
-    n: sk.n,
-  }));
-
-  const signalData = Object.entries(brief.hiring_outlook.signals).map(([k, v]) => ({
-    signal: k.replace("_", " "),
-    score: Math.round(v),
-  }));
-
-  return (
-    <div className="grid md:grid-cols-2 gap-6">
-      <div className="rounded-xl border border-line bg-surface p-6 shadow-1">
-        <p className="micro-label text-ink-3 mb-1">TOP SKILLS SHARE (%)</p>
-        <h3 className="text-base font-semibold text-ink mb-4">Lead skills across analysed postings</h3>
-        <div className="h-60 w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={skillsData} layout="vertical" margin={{ left: 10, right: 20 }}>
-              <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11, fill: "#8A8A96" }} />
-              <YAxis type="category" dataKey="name" width={110} tick={{ fontSize: 11, fill: "#0E0E12" }} />
-              <Tooltip />
-              <Bar dataKey="share" fill="#4338CA" radius={[0, 6, 6, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      <div className="rounded-xl border border-line bg-surface p-6 shadow-1">
-        <p className="micro-label text-ink-3 mb-1">OUTLOOK SIGNALS (0–100)</p>
-        <h3 className="text-base font-semibold text-ink mb-4">Demand-side competition drivers</h3>
-        <div className="h-60 w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={signalData} margin={{ left: 0, right: 16 }}>
-              <XAxis dataKey="signal" tick={{ fontSize: 11, fill: "#0E0E12" }} />
-              <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: "#8A8A96" }} />
-              <Tooltip />
-              <Bar dataKey="score" fill="#4338CA" radius={[6, 6, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-    </div>
-  );
+import { formatMoneySimple } from "@/lib/format";
+export default function BriefCharts({brief}:{brief:MarketBrief}){const salary=brief.recommendations.salary_band;const hist=brief.charts?.salary_histogram.map(b=>({...b,mid:(b.bucket_min+b.bucket_max)/2}))||[];const employers=brief.charts?.top_employers||[];const recency=Object.entries(brief.charts?.recency||{}).map(([key,n])=>({label:({"0_7":"0–7 days","8_14":"8–14 days","15_30":"15–30 days","31_plus":"31+ days"} as Record<string,string>)[key]||key,n}));const skills=brief.recommendations.lead_skills;
+  return <div className="grid md:grid-cols-2 gap-6"><section className="silk-card p-6 md:p-8"><p className="eyebrow text-ink-3 mb-3">Employer-disclosed annual pay</p><h2 className="text-2xl font-bold mb-6">The pay distribution</h2>{hist.length?<div className="h-[260px] w-full" role="img" aria-label={`Salary histogram from ${salary.n} disclosed annual salaries. Median ${formatMoneySimple(salary.mid,salary.currency)}`}><ResponsiveContainer width="100%" height="100%" minWidth={0}><BarChart data={hist} margin={{top:18,right:10,left:0,bottom:12}}><XAxis type="number" dataKey="mid" domain={["dataMin","dataMax"]} tick={{fontSize:10,fill:"#6f6f7b"}} axisLine={false} tickLine={false} tickFormatter={n=>formatMoneySimple(Number(n),salary.currency).replace("/yr","")}/><YAxis allowDecimals={false} tick={{fontSize:10,fill:"#6f6f7b"}} width={25} axisLine={false} tickLine={false}/><Tooltip labelFormatter={n=>formatMoneySimple(Number(n),salary.currency)} contentStyle={{borderRadius:12,border:"1px solid #ece9e3",fontSize:12}}/><Bar dataKey="count" name="Postings" fill="#4338CA" radius={[6,6,0,0]} isAnimationActive={false}/><ReferenceLine x={salary.mid} stroke="#10A37F" strokeWidth={2} label={{value:"Median",fontSize:10,fill:"#087d61",position:"top"}}/></BarChart></ResponsiveContainer></div>:<p className="text-sm text-ink-2 leading-7 py-12">This saved brief does not include distribution detail. The checked salary range is shown above.</p>}<p className="tile-note">Estimated pay is excluded. {salary.n} disclosed salaries.</p></section>
+  <section className="silk-card p-6 md:p-8"><p className="eyebrow text-ink-3 mb-3">What employers ask for</p><h2 className="text-2xl font-bold mb-6">Lead skills</h2><div className="h-[260px] w-full" role="img" aria-label={skills.map(s=>`${s.skill}: ${s.share_pct}%`).join(", ")}><ResponsiveContainer width="100%" height="100%" minWidth={0}><BarChart data={skills} layout="vertical" margin={{top:8,right:16,left:0,bottom:4}}><XAxis type="number" domain={[0,100]} tick={{fontSize:10,fill:"#6f6f7b"}} axisLine={false} tickLine={false}/><YAxis type="category" dataKey="skill" width={100} tick={{fontSize:11,fill:"#4b4b57"}} axisLine={false} tickLine={false}/><Tooltip contentStyle={{borderRadius:12,border:"1px solid #ece9e3",fontSize:12}}/><Bar dataKey="share_pct" name="Share (%)" fill="#4338CA" radius={[0,6,6,0]} isAnimationActive={false}/></BarChart></ResponsiveContainer></div><p className="tile-note">Counted once per posting · {brief.run_notes.postings.analysed} analysed</p></section>
+  <section className="silk-card p-6 md:p-8"><p className="eyebrow text-ink-3 mb-3">Who’s looking for the same skills</p><h2 className="text-2xl font-bold mb-6">Leading employers</h2>{employers.length?employers.slice(0,8).map(e=><div className="flex justify-between text-sm py-3 border-b border-line" key={e.name}><span>{e.name}</span><span className="num text-xs text-accent">{e.n} postings</span></div>):<p className="text-sm text-ink-2 leading-7">Employer evidence is available through the insight posting counts above.</p>}</section><section className="silk-card p-6 md:p-8"><p className="eyebrow text-ink-3 mb-3">How recent the demand is</p><h2 className="text-2xl font-bold mb-6">Posting age</h2>{recency.length?recency.map(r=><div className="skill-row" key={r.label}><div><span>{r.label}</span><span className="num">{r.n} postings</span></div><div className="skill-bar"><i style={{width:`${r.n/Math.max(1,brief.run_notes.postings.analysed)*100}%`}}/></div></div>):<p className="text-sm text-ink-2 leading-7">Detailed age groups were not saved in this brief. The checked recency insights are shown above.</p>}</section></div>;
 }

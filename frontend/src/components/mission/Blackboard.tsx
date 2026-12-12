@@ -1,90 +1,9 @@
-import { confidenceStyle } from "@/lib/format";
+import { useRef, useState } from "react";
+import { X } from "lucide-react";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import type { MissionState } from "@/state/missionReducer";
-import { ChevronDown } from "lucide-react";
-import { useState } from "react";
-
-export function Blackboard({ mission }: { mission: MissionState }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const sections = [
-    { label: "Request", ready: Boolean(mission.requestParsed) },
-    { label: "Q&A", ready: mission.qaLog.length > 0 },
-    { label: "Plan", ready: Boolean(mission.plan) },
-    { label: "Postings", ready: mission.postingsStats.raw > 0 },
-    { label: "Facts", ready: mission.facts.length > 0 },
-    { label: "Brief", ready: mission.status === "completed" },
-  ];
-
-  const inner = (
-    <div className="space-y-4">
-      <div className="flex flex-wrap gap-1.5">
-        {sections.map((s) => (
-          <span
-            key={s.label}
-            className={`px-2 py-0.5 rounded-pill font-mono text-[10px] border ${
-              s.ready
-                ? "bg-accent-tint border-accent/25 text-accent"
-                : "bg-surface-2 border-line text-ink-3"
-            }`}
-          >
-            {s.label}
-          </span>
-        ))}
-      </div>
-
-      {mission.facts.length === 0 ? (
-        <p className="text-xs text-ink-3 py-4">
-          Verified facts (`F1…Fn`) will pin here as SAVI finishes crunching postings.
-        </p>
-      ) : (
-        <div className="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
-          {mission.facts.map((f) => {
-            const cs = confidenceStyle(f.confidence);
-            return (
-              <div key={f.id} className="rounded-md border border-line bg-bg p-3 text-xs">
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="font-mono font-medium text-accent">{f.id}</span>
-                  <span
-                    className="px-2 py-0.5 rounded-pill text-[10px] font-medium"
-                    style={{ color: cs.color, backgroundColor: cs.bg }}
-                  >
-                    {f.confidence}
-                  </span>
-                </div>
-                <p className="text-ink-2">{f.label}</p>
-                <div className="flex items-baseline justify-between mt-1">
-                  <span className="text-sm font-semibold text-ink tabular-nums">{f.display}</span>
-                  <span className="font-mono text-[10px] text-ink-3">n={f.n}</span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-
-  return (
-    <aside aria-label="Evidence Blackboard" className="w-full lg:w-[320px] shrink-0">
-      <div className="hidden lg:block rounded-xl border border-line bg-surface p-5 shadow-1 sticky top-24">
-        <div className="flex items-center justify-between mb-3">
-          <p className="micro-label text-ink-3">EVIDENCE BLACKBOARD</p>
-          <span className="font-mono text-xs text-ink-2">{mission.facts.length} facts</span>
-        </div>
-        {inner}
-      </div>
-
-      <div className="lg:hidden rounded-xl border border-line bg-surface p-4 shadow-1">
-        <button
-          type="button"
-          onClick={() => setMobileOpen((o) => !o)}
-          className="w-full flex items-center justify-between text-sm font-medium text-ink"
-        >
-          <span>Evidence · {mission.facts.length} facts</span>
-          <ChevronDown className={`w-4 h-4 transition-transform ${mobileOpen ? "rotate-180" : ""}`} />
-        </button>
-        {mobileOpen && <div className="mt-4">{inner}</div>}
-      </div>
-    </aside>
-  );
+import { confidenceStyle } from "@/lib/format";
+export function Blackboard({mission}:{mission:MissionState}){const [open,setOpen]=useState(false);const ref=useRef<HTMLDivElement>(null);useFocusTrap(ref,open,()=>setOpen(false));
+  const content=<><div className="flex justify-between items-center mb-5"><h2 className="eyebrow text-ink-3">Your evidence board</h2><span className="num text-[10px] text-accent">{mission.facts.length} facts</span></div><div className="chip-row mb-6">{[["Request",Boolean(mission.requestParsed)],["Plan",Boolean(mission.plan)],["Postings",mission.postingsStats.raw>0],["Facts",mission.facts.length>0],["Brief",mission.status==="completed"]].map(([label,ready])=><span className="text-[9px] chip !px-2 !py-1" style={{color:ready?"var(--indigo)":"var(--ink-3)"}} key={String(label)}>{label}</span>)}</div>{mission.facts.length===0?<p className="text-xs leading-7 text-ink-3 py-8">Checked numbers will pin here as SaVi reads the postings.</p>:<div className="space-y-3 max-h-[560px] overflow-y-auto">{mission.facts.map(f=>{const c=confidenceStyle(f.confidence);return <article className="silk-card shadow-none p-4" key={f.id} title={f.method}><div className="flex justify-between mb-2"><span className="num text-[10px] text-accent">{f.id}</span><span className="text-[9px] rounded-full px-2 py-1" style={{color:c.color,background:c.bg}}>{f.confidence}</span></div><p className="text-xs text-ink-2 leading-6">{f.label}</p><p className="text-2xl font-bold mt-2">{f.display}</p><p className="num text-[9px] text-ink-3 mt-2">{f.n} postings</p></article>;})}</div>}</>;
+  return <aside className="w-full lg:w-[280px] shrink-0" aria-label="Evidence board"><div className="hidden lg:block silk-card p-5 sticky top-24">{content}</div><div className="lg:hidden"><button className="btn btn-small fixed bottom-5 right-5 z-40 shadow-3" onClick={()=>setOpen(true)}>Evidence · {mission.facts.length} facts</button>{open&&<div className="modal-backdrop !items-end" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false);}}><div ref={ref} className="silk-card p-6 w-full max-h-[85vh] overflow-auto" role="dialog" aria-modal="true" aria-label="Evidence board"><button className="mb-4 p-2 ml-auto block" onClick={()=>setOpen(false)} aria-label="Close evidence board"><X size={18}/></button>{content}</div></div>}</div></aside>;
 }

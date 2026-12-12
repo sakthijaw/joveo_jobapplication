@@ -9,6 +9,7 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from slowapi.errors import RateLimitExceeded
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 
 class APIError(Exception):
@@ -34,6 +35,10 @@ def error_payload(code: str, message: str, details: dict[str, Any] | None = None
 
 def register_exception_handlers(app: FastAPI) -> None:
     """Register uniform JSON error handlers on the FastAPI app."""
+
+    @app.exception_handler(StarletteHTTPException)
+    async def _http_error_handler(_: Request, exc: StarletteHTTPException) -> JSONResponse:
+        return JSONResponse(status_code=exc.status_code, content=error_payload("NOT_FOUND" if exc.status_code == 404 else "HTTP_ERROR", str(exc.detail)))
 
     @app.exception_handler(APIError)
     async def _api_error_handler(_: Request, exc: APIError) -> JSONResponse:

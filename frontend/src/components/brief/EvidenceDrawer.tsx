@@ -1,102 +1,10 @@
-import { api } from "@/lib/api";
-import { formatMoneySimple, formatRelativeDate } from "@/lib/format";
+import { useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ExternalLink, X } from "lucide-react";
-import { useEffect } from "react";
-
-export function EvidenceDrawer({
-  runId,
-  insightId,
-  onClose,
-}: {
-  runId: string;
-  insightId: string | null;
-  onClose: () => void;
-}) {
-  const { data, isLoading } = useQuery({
-    queryKey: ["evidence", runId, insightId],
-    queryFn: () => api.getEvidence(runId, insightId!),
-    enabled: Boolean(insightId),
-  });
-
-  useEffect(() => {
-    if (!insightId) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [insightId, onClose]);
-
-  if (!insightId) return null;
-
-  return (
-    <div className="no-print fixed inset-0 z-50 flex justify-end bg-black/25 backdrop-blur-[2px]">
-      <div
-        role="dialog"
-        aria-label={`Source postings for insight ${insightId}`}
-        className="w-full max-w-lg bg-surface h-full border-l border-line shadow-3 flex flex-col"
-      >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-line">
-          <div>
-            <p className="micro-label text-accent">SOURCE AUDIT · {insightId}</p>
-            <h2 className="text-lg font-semibold text-ink">Supporting job postings</h2>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close evidence drawer"
-            className="p-2 rounded-pill hover:bg-surface-2 text-ink-2"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        <div className="flex-1 overflow-y-auto p-6 space-y-3">
-          {isLoading ? (
-            <div className="space-y-3">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="h-24 rounded-lg bg-surface-2 animate-pulse" />
-              ))}
-            </div>
-          ) : (data?.postings ?? []).length === 0 ? (
-            <p className="text-sm text-ink-3">No postings attached to this insight.</p>
-          ) : (
-            (data?.postings ?? []).map((p) => (
-              <div key={p.posting_id} className="rounded-lg border border-line bg-bg p-4 text-sm">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="font-semibold text-ink">{p.title}</p>
-                    <p className="text-xs text-ink-2 mt-0.5">
-                      {p.company} · {p.location}
-                    </p>
-                  </div>
-                  {p.url && (
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      aria-label={`Open ${p.title} on Adzuna`}
-                      className="p-1.5 rounded border border-line bg-surface text-accent hover:bg-accent-tint shrink-0"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
-
-                <div className="flex items-center justify-between mt-3 pt-2 border-t border-line text-xs">
-                  <span className="font-mono text-ink-2">
-                    {p.salary_is_predicted
-                      ? "Estimated by Adzuna (excluded)"
-                      : formatMoneySimple(p.salary_annual, p.currency)}
-                  </span>
-                  <span className="text-ink-3">{formatRelativeDate(p.created)}</span>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-      </div>
-    </div>
-  );
+import { useFocusTrap } from "@/hooks/useFocusTrap";
+import { api } from "@/lib/api";
+import { formatMoneySimple, formatRelativeDate } from "@/lib/format";
+function safeLink(url:string){try{const u=new URL(url);return ["https:","http:"].includes(u.protocol)?u.href:undefined;}catch{return undefined;}}
+export function EvidenceDrawer({runId,insightId,onClose}:{runId:string;insightId:string|null;onClose:()=>void}){const ref=useRef<HTMLDivElement>(null);useFocusTrap(ref,Boolean(insightId),onClose);const query=useQuery({queryKey:["evidence",runId,insightId],queryFn:()=>api.getEvidence(runId,insightId!),enabled:Boolean(insightId)});if(!insightId)return null;
+  return <div className="no-print fixed inset-0 z-[90] flex justify-end bg-black/20 backdrop-blur-[3px]" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}><div ref={ref} role="dialog" aria-modal="true" aria-labelledby="evidence-title" className="w-full max-w-[560px] h-full bg-surface flex flex-col shadow-3 border-l border-line"><header className="p-6 md:p-8 border-b border-line flex justify-between items-start gap-4"><div><p className="eyebrow text-accent mb-3">The evidence behind this insight · {insightId}</p><h2 id="evidence-title" className="text-3xl">Every number starts <em className="editorial">somewhere.</em></h2><p className="text-xs text-ink-2 mt-4 leading-6">Inspect the postings, employers and dates behind this claim.</p></div><button className="p-2 rounded-full hover:bg-surface-2 shrink-0" aria-label="Close evidence drawer" onClick={onClose}><X size={20}/></button></header><div className="flex-1 overflow-auto p-6 md:p-8 space-y-4">{query.isLoading?<>{[1,2,3].map(i=><div className="skeleton h-32" key={i}/>)}</>:query.isError?<div><p className="text-sm text-danger">The source postings couldn’t load.</p><button className="btn mt-4" onClick={()=>query.refetch()}>Try again</button></div>:!query.data?.postings.length?<p className="text-sm text-ink-2">No individual postings are attached to this insight.</p>:query.data.postings.map(p=><article className="silk-card p-5 shadow-none" key={p.posting_id}><div className="flex justify-between items-start gap-4"><div><h3 className="text-lg font-bold leading-snug">{p.title}</h3><p className="text-xs text-ink-2 leading-6 mt-2">{p.company}<br/>{p.location}</p></div>{safeLink(p.url)&&<a href={safeLink(p.url)} target="_blank" rel="noopener noreferrer nofollow" className="p-2 rounded-full border border-line text-accent shrink-0" aria-label={`Open posting: ${p.title}`}><ExternalLink size={15}/></a>}</div><div className="flex flex-wrap gap-3 justify-between pt-4 mt-4 border-t border-line text-[11px]"><span className="num text-ink-2">{p.salary_is_predicted?"Estimated pay · excluded":formatMoneySimple(p.salary_annual,p.currency)}</span><time className="text-ink-3">{formatRelativeDate(p.created)}</time></div></article>)}</div><footer className="p-5 border-t border-line text-[10px] text-ink-3 num">{query.data?.postings.length||0} supporting postings · Employer-disclosed pay only</footer></div></div>;
 }

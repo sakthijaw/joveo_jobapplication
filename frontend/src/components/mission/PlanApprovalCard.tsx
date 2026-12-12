@@ -1,6 +1,7 @@
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import type { SearchPlan } from "@/lib/schemas";
 import { Check, Loader2, Plus, X } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export function PlanApprovalCard({
   plan,
@@ -13,6 +14,9 @@ export function PlanApprovalCard({
   onApprove: () => void;
   onEdit: (updated: Partial<SearchPlan>) => void;
 }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(cardRef, true);
+  const [country,setCountry] = useState(plan.country);
   const [variants, setVariants] = useState<string[]>(plan.title_variants);
   const [newVariant, setNewVariant] = useState("");
   const [excludes, setExcludes] = useState<string>(plan.exclude_keywords.join(", "));
@@ -25,6 +29,7 @@ export function PlanApprovalCard({
     JSON.stringify(variants) !== JSON.stringify(plan.title_variants) ||
     excludes !== plan.exclude_keywords.join(", ") ||
     location !== plan.location ||
+    country !== plan.country ||
     days !== plan.max_days_old ||
     target !== plan.target_postings ||
     pages !== plan.max_pages_per_title;
@@ -38,8 +43,9 @@ export function PlanApprovalCard({
 
   return (
     <div
+      ref={cardRef}
       aria-live="polite"
-      className="relative overflow-hidden rounded-xl border border-line bg-surface p-6 md:p-7 shadow-2 space-y-5"
+      className="relative overflow-hidden rounded-xl border border-line bg-pause-tint p-6 md:p-7 shadow-2 space-y-5"
     >
       <div aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-1 bg-pause" />
 
@@ -65,6 +71,7 @@ export function PlanApprovalCard({
                 <button
                   type="button"
                   aria-label={`Remove ${v}`}
+                  disabled={variants.length === 1}
                   onClick={() => setVariants(variants.filter((x) => x !== v))}
                   className="hover:text-ink"
                 >
@@ -86,6 +93,8 @@ export function PlanApprovalCard({
                   addVariant();
                 }
               }}
+              maxLength={60}
+              aria-label="Add title variant"
               placeholder="Add title variant (e.g. Backend Developer)"
               className="flex-1 rounded-md border border-line bg-surface-2 px-3 py-1.5 text-sm text-ink"
             />
@@ -105,6 +114,8 @@ export function PlanApprovalCard({
           <label className="block text-xs font-medium text-ink-2 mb-1">Location</label>
           <input
             type="text"
+            aria-label="Search location"
+            maxLength={80}
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             className="w-full rounded-md border border-line bg-surface-2 px-3 py-2 text-sm text-ink"
@@ -114,6 +125,7 @@ export function PlanApprovalCard({
           <label className="block text-xs font-medium text-ink-2 mb-1">Exclude keywords</label>
           <input
             type="text"
+            aria-label="Exclude keywords"
             value={excludes}
             onChange={(e) => setExcludes(e.target.value)}
             className="w-full rounded-md border border-line bg-surface-2 px-3 py-2 text-sm text-ink"
@@ -121,6 +133,7 @@ export function PlanApprovalCard({
         </div>
       </div>
 
+      <label className="block text-xs font-medium text-ink-2">Country<select aria-label="Search country" value={country} onChange={e=>setCountry(e.target.value)} className="field mt-2">{[["in","India"],["us","United States"],["gb","United Kingdom"],["ca","Canada"],["au","Australia"],["sg","Singapore"],["at","Austria"],["be","Belgium"],["br","Brazil"],["ch","Switzerland"],["de","Germany"],["es","Spain"],["fr","France"],["it","Italy"],["mx","Mexico"],["nl","Netherlands"],["nz","New Zealand"],["pl","Poland"],["za","South Africa"]].map(([code,label])=><option key={code} value={code}>{label}</option>)}</select></label>
       <div className="grid sm:grid-cols-3 gap-4">
         <div>
           <span className="block text-xs font-medium text-ink-2 mb-1.5">Window (days)</span>
@@ -145,6 +158,7 @@ export function PlanApprovalCard({
             Target postings: <strong className="font-mono">{target}</strong>
           </label>
           <input
+            aria-label="Target postings"
             type="range"
             min={30}
             max={300}
@@ -160,6 +174,7 @@ export function PlanApprovalCard({
             Pages / title: <strong className="font-mono">{pages}</strong>
           </label>
           <input
+            aria-label="Pages per title"
             type="range"
             min={1}
             max={5}
@@ -187,6 +202,7 @@ export function PlanApprovalCard({
                     .filter(Boolean)
                     .slice(0, 10),
                   location: location.trim(),
+                  country,
                   max_days_old: days,
                   target_postings: target,
                   max_pages_per_title: pages,

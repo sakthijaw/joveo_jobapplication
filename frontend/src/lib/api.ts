@@ -191,7 +191,7 @@ export const api = {
   },
 
   async resumeRun(runId: string, body: Record<string, any>): Promise<{ status: string }> {
-    if (USE_MOCKS) return (await mock()).resumeRun(runId);
+    if (USE_MOCKS) return (await mock()).resumeRun(runId, body);
     return requestJson(`/api/runs/${runId}/resume`, { method: "POST", body: JSON.stringify(body) });
   },
 
@@ -227,6 +227,22 @@ export const api = {
   async clearPreferences(): Promise<void> {
     if (USE_MOCKS) return (await mock()).clearPrefs();
     await requestJson("/api/me/preferences", { method: "DELETE" });
+  },
+
+  async downloadBrief(runId: string, format: "json" | "markdown"): Promise<void> {
+    let blob: Blob;
+    if (USE_MOCKS) {
+      const b = await (await mock()).getBrief(runId);
+      const text = format === "json" ? JSON.stringify(b, null, 2) : `# ${b.meta.role} — ${b.meta.location}\n\n${b.summary}\n\n## Insights\n\n${b.insights.map(i=>`- ${i.statement} (${i.confidence}; ${i.posting_count} postings)`).join("\n")}\n\n## Recommendations\n\n${b.recommendations.salary_band.display}\n${b.recommendations.lead_skills.map(s=>`${s.skill}: ${s.share_pct}%`).join("\n")}\n\n## Outlook\n\n${b.hiring_outlook.label}: ${b.hiring_outlook.reason}\n\n## Run notes\n\n${JSON.stringify(b.run_notes,null,2)}\n`;
+      blob = new Blob([text], {type:format === "json"?"application/json":"text/markdown"});
+    } else {
+      const response = await fetch(`${API_BASE}/api/briefs/${encodeURIComponent(runId)}/${format}`, {credentials:"include"});
+      if (!response.ok) throw new ApiClientError("DOWNLOAD_FAILED", "The download couldn’t be prepared. Please try again.", response.status);
+      blob = await response.blob();
+    }
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href=url; a.download=`savi-brief-${runId}.${format === "json"?"json":"md"}`;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   },
 
   briefDownloadUrl(runId: string, format: "json" | "markdown"): string {

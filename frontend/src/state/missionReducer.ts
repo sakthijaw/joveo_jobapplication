@@ -150,6 +150,14 @@ function updateStationsForActive(stations: StationInfo[], activeId: number, stat
 }
 
 export function missionReducer(state: MissionState, env: Envelope): MissionState {
+  if (env.type === "snapshot") {
+    if (state.lastSeq > 0) return state;
+    const summary = env.data.summary;
+    const station = summary.current_node ? (NODE_TO_STATION[summary.current_node] ?? 1) : 1;
+    return { ...state, status:summary.status, currentNode:summary.current_node, requestParsed:summary.request,
+      pendingInterrupt:summary.pending_interrupt, activeStation:station, briefId:summary.brief_id,
+      stations:updateStationsForActive(state.stations, station, summary.status === "paused" ? "paused" : summary.status === "completed" ? "done" : "active") };
+  }
   if (env.seq <= state.lastSeq) return state;
 
   const events = state.events.length > 500 ? [...state.events.slice(-400), env] : [...state.events, env];

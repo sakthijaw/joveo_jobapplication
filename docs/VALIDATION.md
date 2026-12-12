@@ -1,3 +1,13 @@
+# v2 continuation checkpoint — final release gates still pending
+
+This is not a fully validated v2 release. See `CLAUDE_CODE_HANDOFF.md` for complete continuation instructions and remaining checks. The original v1 matrix below is historical evidence, not proof that the final redesigned build passed its final browser, screenshot or Lighthouse gates. No v2.0.0 release tag or deployment has been completed at this checkpoint.
+
+Executed at the final checkpoint: 25 backend tests pass in the clean locked environment, including durable-pause event ordering; frontend lint/typecheck/build and 5 tests pass, including mock timer/template regressions. Ruff and mypy pass. Earlier real fixture UI and actual paused-process restart passed. Targeted final login overflow was 0px at 1440×768, 390×844 and 390×667; the missing Trust heading was visually confirmed fixed. Full final counts/gates must be updated after the checkpoint checks finish.
+
+Zero live posting calls were used in this work. Original ledger was 12/25 used; local validation uses fixtures and an isolated database.
+
+---
+
 # SaVi Scout: Requirements Validation Matrix
 
 | # | Requirement | Evidence | Status |

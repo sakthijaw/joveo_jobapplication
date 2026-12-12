@@ -205,7 +205,7 @@ class RunManager:
                     node = payload.get("node")
                     data = dict(payload.get("data") or {})
                     # Only announce completion after durable brief/evidence writes below.
-                    if etype == "run_completed":
+                    if etype in {"run_completed", "interrupt"}:
                         continue
                     # Deduplicate interrupt event emission: runner handles canonical pause status below
                     if etype == "node_started" and node:
@@ -223,6 +223,7 @@ class RunManager:
                     run_id,
                     {"status": "paused", "pending_interrupt": intr_payload, "llm_calls_used": call_budget.used},
                 )
+                await self._emit_envelope(run_id, "interrupt", "clarify" if intr_payload.get("kind") == "clarify" else "approve_plan", intr_payload, seq_counter)
                 return
 
             values = snapshot.values or {}

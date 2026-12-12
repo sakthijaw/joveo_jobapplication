@@ -1,101 +1,12 @@
-import { AppShell } from "@/components/layout/AppShell";
-import { api } from "@/lib/api";
-import { formatRelativeDate, outlookStyle } from "@/lib/format";
-import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-
-export default function History() {
-  const [filter, setFilter] = useState<string>("all");
-  const { data, isLoading } = useQuery({
-    queryKey: ["runs", "history"],
-    queryFn: () => api.listRuns(40),
-  });
-
-  const items = (data?.items ?? []).filter((r) => filter === "all" || r.status === filter);
-
-  return (
-    <AppShell>
-      <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-        <div>
-          <p className="micro-label text-ink-3 mb-2">HISTORY</p>
-          <h1 className="text-3xl font-semibold text-ink">All scout runs</h1>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {["all", "completed", "paused", "running", "failed", "cancelled"].map((st) => (
-            <button
-              key={st}
-              type="button"
-              onClick={() => setFilter(st)}
-              className={`px-3 py-1 rounded-pill text-xs font-mono uppercase border ${
-                filter === st ? "bg-accent text-white border-accent" : "bg-surface text-ink-2 border-line"
-              }`}
-            >
-              {st}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="rounded-xl border border-line bg-surface shadow-1 overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-line bg-surface-2/60 text-xs font-mono uppercase text-ink-3">
-            <tr>
-              <th className="py-3 px-4">Role & Location</th>
-              <th className="py-3 px-4">Status</th>
-              <th className="py-3 px-4">Outlook</th>
-              <th className="py-3 px-4">Created</th>
-              <th className="py-3 px-4 text-right">Action</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
-            {isLoading ? (
-              <tr>
-                <td colSpan={5} className="py-8 text-center text-ink-3">Loading runs...</td>
-              </tr>
-            ) : items.length === 0 ? (
-              <tr>
-                <td colSpan={5} className="py-8 text-center text-ink-3">No runs match this filter.</td>
-              </tr>
-            ) : (
-              items.map((run) => {
-                const out = outlookStyle(run.outlook);
-                return (
-                  <tr key={run.run_id} className="hover:bg-surface-2/40">
-                    <td className="py-3.5 px-4 font-medium text-ink">
-                      {String(run.request.role || "Role")} · {String(run.request.location || "Market")}
-                    </td>
-                    <td className="py-3.5 px-4 font-mono text-xs text-ink-2">{run.status}</td>
-                    <td className="py-3.5 px-4">
-                      {run.outlook ? (
-                        <span
-                          className="px-2.5 py-0.5 rounded-pill text-xs font-medium border"
-                          style={{ color: out.color, backgroundColor: out.bg, borderColor: out.border }}
-                        >
-                          {run.outlook}
-                        </span>
-                      ) : (
-                        <span className="text-ink-3">—</span>
-                      )}
-                    </td>
-                    <td className="py-3.5 px-4 text-ink-2">{formatRelativeDate(run.created_at)}</td>
-                    <td className="py-3.5 px-4 text-right space-x-3">
-                      <Link to={`/app/runs/${run.run_id}`} className="text-xs font-mono text-ink-2 hover:text-ink">
-                        Mission
-                      </Link>
-                      {run.brief_id && (
-                        <Link to={`/app/briefs/${run.run_id}`} className="text-xs font-medium text-accent hover:underline">
-                          Brief →
-                        </Link>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })
-            )}
-          </tbody>
-        </table>
-      </div>
-    </AppShell>
-  );
+import { ArrowUpRight, Download, Search } from "lucide-react";
+import { AppShell } from "@/components/layout/AppShell";
+import { LogoMark } from "@/components/brand/LogoMark";
+import { api } from "@/lib/api";
+import { outlookStyle } from "@/lib/format";
+export default function History(){const [downloadError,setDownloadError]=useState("");const [query,setQuery]=useState(""),[outlook,setOutlook]=useState("all"),[date,setDate]=useState("all"),[status,setStatus]=useState("all");const runs=useInfiniteQuery({queryKey:["history"],queryFn:({pageParam})=>api.listRuns(20,pageParam),initialPageParam:undefined as string|undefined,getNextPageParam:last=>last.next_cursor||undefined});const items=runs.data?.pages.flatMap(p=>p.items)||[];const filtered=items.filter(r=>`${r.request.role} ${r.request.location}`.toLowerCase().includes(query.toLowerCase())&&(outlook==="all"||r.outlook===outlook)&&(status==="all"||r.status===status)&&(date==="all"||Date.now()-Date.parse(r.created_at)<Number(date)*86400000));
+  return <AppShell><header className="app-heading"><div><p className="eyebrow">Your evidence library</p><h1>Good research,<br/><em className="editorial">kept close.</em></h1><p>Return to a brief. Continue a scout. Bring the evidence into your next conversation.</p></div><Link className="btn btn-primary" to="/app/new">New scout <ArrowUpRight size={16}/></Link></header>{downloadError&&<p role="alert" className="form-error">{downloadError}</p>}<div className="filter-bar"><label className="relative flex-1"><span className="sr-only">Search briefs</span><Search size={16} className="absolute left-4 top-4 text-ink-3"/><input className="field pl-11" placeholder="Search a role or city" value={query} onChange={e=>setQuery(e.target.value)}/></label><select className="field w-auto" aria-label="Filter by outlook" value={outlook} onChange={e=>setOutlook(e.target.value)}><option value="all">All outlooks</option>{["Favourable","Competitive","Hard to fill"].map(s=><option key={s}>{s}</option>)}</select><select className="field w-auto" aria-label="Filter by date" value={date} onChange={e=>setDate(e.target.value)}><option value="all">Any time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select><select className="field w-auto" aria-label="Filter by status" value={status} onChange={e=>setStatus(e.target.value)}><option value="all">All scouts</option>{["completed","paused","running","failed","cancelled"].map(s=><option key={s}>{s}</option>)}</select></div>
+  {runs.isLoading?<div className="brief-list" aria-label="Loading briefs">{[1,2,3].map(i=><div className="skeleton h-[280px]" key={i}/>)}</div>:runs.isError?<div className="silk-card card-pad"><h2 className="text-xl">Your library couldn’t load.</h2><button className="btn mt-5" onClick={()=>runs.refetch()}>Try again</button></div>:filtered.length===0?<div className="empty-state"><LogoMark size={80}/><h2>{items.length?"No matching briefs.":"Your next question starts your collection."}</h2><p>{items.length?"Try another role, city or filter.":"Create a scout, and your brief will be ready to return to here."}</p><Link to="/app/new" className="btn btn-primary">Start a scout <ArrowUpRight size={15}/></Link></div>:<div className="brief-list">{filtered.map(r=>{const style=outlookStyle(r.outlook);return <article className="silk-card brief-list-card interactive" style={{borderTopColor:style.color}} key={r.run_id}><div className="flex justify-between items-center gap-3"><span className="eyebrow text-ink-3">{new Date(r.created_at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}</span><span className="status-badge" style={{color:style.color,background:style.bg}}>{r.outlook||r.status}</span></div><h2>{String(r.request.role)}</h2><p>{String(r.request.location)}</p><div className="flex items-center justify-between gap-3"><Link className="btn btn-small" to={r.status==="completed"?`/app/briefs/${r.run_id}`:`/app/runs/${r.run_id}`}>{r.status==="completed"?"Open brief":r.status==="paused"?"Continue scout":"View scout"}<ArrowUpRight size={14}/></Link>{r.status==="completed"&&<button onClick={()=>api.downloadBrief(r.run_id,"markdown").catch(()=>setDownloadError("The download couldn’t be prepared. Please try again."))} aria-label={`Download ${String(r.request.role)}`}><Download size={16}/></button>}</div></article>;})}</div>}{runs.hasNextPage&&<div className="text-center mt-10"><button className="btn" disabled={runs.isFetchingNextPage} onClick={()=>runs.fetchNextPage()}>{runs.isFetchingNextPage?"Loading…":"Load more scouts"}</button></div>}</AppShell>;
 }

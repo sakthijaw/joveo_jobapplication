@@ -1,7 +1,7 @@
 {
   "name": "savi-scout-frontend",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,11 @@
     "preview": "vite preview",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "shoot": "tsx scripts/shoot.ts",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:scene": "node scripts/scene-check.mjs",
+    "quality": "node scripts/quality.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.114.3",

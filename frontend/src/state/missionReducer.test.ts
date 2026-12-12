@@ -34,3 +34,14 @@ describe("missionReducer replay", () => {
     expect(finalState.verification?.passed).toBe(true);
   });
 });
+
+
+it("hydrates a paused snapshot without consuming the first persisted sequence", () => {
+  const initial = createInitialMissionState("r_snapshot");
+  const hydrated = missionReducer(initial, {seq:0,type:"snapshot",run_id:"r_snapshot",ts:"",node:"approve_plan",data:{summary:{status:"paused",current_node:"approve_plan",request:{role:"Data Analyst"},pending_interrupt:{kind:"plan"},brief_id:null}}});
+  expect(hydrated.lastSeq).toBe(0);
+  expect(hydrated.status).toBe("paused");
+  const replayed = missionReducer(hydrated, {seq:1,type:"run_started",run_id:"r_snapshot",ts:"",node:null,data:{}});
+  expect(replayed.lastSeq).toBe(1);
+  expect(missionReducer(replayed,{seq:0,type:"snapshot",run_id:"r_snapshot",ts:"",node:null,data:{summary:{status:"paused"}}})).toBe(replayed);
+});

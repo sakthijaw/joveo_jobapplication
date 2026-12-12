@@ -14,3 +14,9 @@
 
 11. **Onboarding and welcome:** signup routes to a three-step optional introduction; currency and country save through the real preferences contract. Every successful login shows a skippable welcome for at most 1.5 seconds (300ms reduced motion). Auth changes clear cached account queries. An anonymous-safe session endpoint prevents expected 401 console errors on public pages.
 12. **Dashboard metrics:** derived from the latest 50 real run summaries; the scope is shown. Average time includes time spent at user pauses. Empty/loading/error states use real state rather than seeded success figures.
+
+13. **Working screens:** New scout uses persisted search defaults; settings has five panels, alias removal and a focus-trapped clear-memory confirmation. Mission hides model/event details behind Details and uses deterministic replay; snapshot hydration does not consume an SSE sequence. The evidence drawer traps/restores focus and permits only HTTP(S) posting URLs.
+14. **Brief charts and exports:** final rendered output is Pydantic-validated. Optional charts retain Python-computed salary histogram, employers and recency. Old briefs show unavailable detail honestly. JSON/Markdown downloads work in both real and mock mode; A4 print has dedicated styling.
+15. **Mock recovery:** mock-only account, preferences, events and run cursors persist locally so refresh restores both pauses and collecting state. Real session credentials never enter localStorage.
+
+16. **User density review:** tightened landing section spacing, removed empty bento cells, and constrained the first-screen hero. Login uses compact spacing at shorter viewport heights. On very short phones the decorative hero scene is hidden to keep the question and primary action in view; the interactive scene remains available on larger screens.

@@ -15,7 +15,7 @@ export function Section({ children, id, a, b, className = "" }: { children: Reac
 export function Reveal({ children, effect = "rise", className = "" }: { children: ReactNode; effect?: "rise" | "mask" | "side" | "scale"; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  useEffect(() => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisible(true); o.disconnect(); } }, { threshold: .08, rootMargin: "0px 0px 50px" }); if (ref.current) o.observe(ref.current); return () => o.disconnect(); }, []);
+  useEffect(() => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisible(true); o.disconnect(); } }, { threshold: .08, rootMargin: "0px 0px 50px" }); if (ref.current) o.observe(ref.current.parentElement || ref.current); return () => o.disconnect(); }, []);
   return <div ref={ref} data-effect={effect} className={`reveal ${visible ? "" : "pending"} ${className}`}>{children}</div>;
 }
 export function Parallax({ children, className = "", amount = 50, rotate = 0 }: { children: ReactNode; className?: string; amount?: number; rotate?: number }) {

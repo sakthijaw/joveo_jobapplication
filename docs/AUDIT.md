@@ -159,3 +159,9 @@ Initial executed baseline: backend 20 tests pass from backend directory; collect
 - `scripts/audit_brief_numbers.py`: both committed samples PASS. Secret/PDF full-history scanner PASS.
 - npm dependencies upgraded to patched compatible versions; npm audit reports zero vulnerabilities. Frontend lint, typecheck, two reducer tests and build pass.
 - Audit fixes: `f703c83`; follow-up cost/validation/dependency hardening in next commit. Remaining v2 visual/quality rows belong to Part B and remain open until measured. Deployment is deferred by user instruction.
+
+## Final continuation checkpoint
+
+The implementation progressed through the full v2 screens and scene, but final release gates are unfinished. See CLAUDE_CODE_HANDOFF.md. Existing table statuses are the baseline audit and require reconciliation against the final code and new measurements. Latest user review replaced the bento with vertical editorial rows, tightened spacing/login, and fixed clipped-reveal observer deadlock. Independent findings corrected: durable interrupt timing, isolated mock templates/timers, and backend-derived salary confidence. Do not mark all rows Done or create v2.0.0 until final gates pass.
+
+Checkpoint verification after the final fixes: backend 25 passed; frontend 5 passed; Ruff, mypy, ESLint, typecheck and production build pass. Targeted screenshot regressions are saved as `docs/screenshots/v2/checkpoint-*.png`. Full final E2E/production/Lighthouse/screenshot sweep remains pending in the continuation prompt.

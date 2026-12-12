@@ -10,17 +10,17 @@ export function JourneyRail({
   technical: boolean;
 }) {
   return (
-    <aside aria-label="Agent progress rail" className="w-full lg:w-[260px] shrink-0">
+    <aside aria-label="Agent progress rail" className="w-full lg:w-[220px] shrink-0">
       {/* Desktop vertical rail */}
       <div className="hidden lg:block rounded-xl border border-line bg-surface p-5 shadow-1 sticky top-24">
-        <p className="micro-label text-ink-3 mb-4">JOURNEY RAIL</p>
-        <ol className="space-y-3">
+        <p className="micro-label text-ink-3 mb-4">YOUR JOURNEY</p>
+        <ol className="space-y-0">
           {stations.map((st) => {
             const isDone = st.status === "done";
             const isActive = st.status === "active";
             const isPaused = st.status === "paused";
             return (
-              <li key={st.id} className="flex items-start gap-3">
+              <li key={st.id} className="rail-station flex items-start gap-3 relative py-3" data-done={isDone}>
                 <span
                   className={cn(
                     "mt-0.5 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-mono shrink-0 border transition-colors",

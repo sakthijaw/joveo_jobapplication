@@ -1,7 +1,8 @@
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import type { ClarifyQuestion } from "@/lib/schemas";
 import { cn } from "@/lib/format";
 import { AlertCircle, Loader2 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 
 export function QuestionCard({
   round,
@@ -16,10 +17,12 @@ export function QuestionCard({
   submitting: boolean;
   onSubmit: (answers: { question_id: string; answer: string }[]) => void;
 }) {
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusTrap(formRef, true);
   const [answers, setAnswers] = useState<Record<string, string>>(() => {
     const init: Record<string, string> = {};
     for (const q of questions) {
-      init[q.question_id] = q.options[0] ?? "";
+      init[q.question_id] = "";
     }
     return init;
   });
@@ -35,9 +38,10 @@ export function QuestionCard({
 
   return (
     <form
+      ref={formRef}
       onSubmit={handleSubmit}
       aria-live="polite"
-      className="relative overflow-hidden rounded-xl border border-line bg-surface p-6 md:p-7 shadow-2"
+      className="relative overflow-hidden rounded-xl border border-line bg-pause-tint p-6 md:p-7 shadow-2"
     >
       {/* Amber 4px inset left stripe */}
       <div aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-1 bg-pause" />
@@ -67,6 +71,7 @@ export function QuestionCard({
                     <button
                       key={opt}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setAnswers((prev) => ({ ...prev, [q.question_id]: cleanOpt }))}
                       className={cn(
                         "px-3.5 py-2 rounded-pill text-xs font-medium border transition-colors",
@@ -83,6 +88,7 @@ export function QuestionCard({
 
               {q.allow_free_text && (
                 <input
+                  aria-label={q.text}
                   type="text"
                   maxLength={120}
                   value={val}
@@ -99,7 +105,7 @@ export function QuestionCard({
       <div className="mt-6 pt-4 border-t border-line flex justify-end">
         <button
           type="submit"
-          disabled={submitting}
+          disabled={submitting || questions.some(q => !answers[q.question_id]?.trim())}
           className="px-6 py-2.5 rounded-pill bg-accent text-white text-sm font-medium hover:bg-accent-hover disabled:opacity-60 inline-flex items-center gap-2 transition-colors"
         >
           {submitting && <Loader2 className="w-4 h-4 animate-spin" />}

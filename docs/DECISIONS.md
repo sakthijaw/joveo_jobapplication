@@ -19,3 +19,6 @@
 
 15. **Shared model budget:** a context-local budget object is shared by parallel Send workers; every actual attempt reserves a call, including transport retries. API pause persists its count across process restart.
 16. **Patched frontend dependencies:** upgrade compatible Vite 7 / React plugin 5 / Vitest 4, Router 7 and Zod 4; adapt schema records to the installed API. `npm audit` now reports zero vulnerabilities. Node 22.12+ is required.
+
+17. **Continuation checkpoint:** the user requested a complete Claude Code MD prompt due remaining usage. `docs/CLAUDE_CODE_HANDOFF.md` embeds the original v2 master prompt, portable original sources, measured evidence and every unfinished release gate. No v2.0.0 tag or deployment is claimed.
+18. **Canonical pauses:** suppress graph-emitted interrupt events in the API runner until the graph checkpoint and paused run status are durable; publish one canonical event afterwards. Regression test verifies ordering.

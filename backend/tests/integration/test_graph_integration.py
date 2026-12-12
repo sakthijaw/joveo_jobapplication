@@ -54,6 +54,8 @@ async def test_clear_request_only_plan_interrupt(fake_llm_overrides: dict[str, A
     state = (await graph.aget_state(config)).values
     brief = state["brief"]
     assert brief is not None
+    from savi.brief.schemas import MarketBrief
+    assert MarketBrief.model_validate(brief).charts["salary_histogram"]
     assert brief["run_notes"]["postings"]["relevant"] >= 30
     assert any(e["type"] == "run_completed" for e in events1 + events2)
 

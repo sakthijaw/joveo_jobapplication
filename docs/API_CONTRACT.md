@@ -344,3 +344,7 @@ When the backend produces real sample runs, its `events.jsonl` files (same Envel
 Completion events are published only after the brief and evidence are durably saved. Evidence salaries use the same annualisation, predicted exclusion, FX and outlier rules as the brief; absent/estimated values return null.
 
 GET /api/auth/session returns 200 {user: User | null} using the same signed session checks as /me. The protected /me endpoint retains its 401 contract. This anonymous-safe bootstrap avoids failed requests on public pages.
+
+## v2 brief chart extension
+
+MarketBrief may include `charts: {salary_histogram: {bucket_min:number,bucket_max:number,count:number}[], top_employers:{name:string,n:number}[], recency:Record<string,number>}`. Recency keys are `0_7`, `8_14`, `15_30`, `31_plus`. All chart values are computed by the existing Python analysis from the same filtered postings as the facts. Older briefs may omit this field; the UI shows an honest unavailable state rather than invented chart values. The final rendered MarketBrief is now validated by Pydantic as well as its draft.

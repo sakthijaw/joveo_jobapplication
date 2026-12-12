@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "savi-scout"
-version = "1.0.0"
+version = "2.0.0"
 description = "SaVi Scout: Skills And Vacancy Intelligence backend (LangGraph + NVIDIA NIM + Adzuna + MongoDB)"
 requires-python = ">=3.11"
 dependencies = [

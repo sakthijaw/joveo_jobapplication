@@ -33,6 +33,8 @@ def test_csrf_required_on_mutations(api_client: TestClient) -> None:
 
 
 def test_signup_duplicate_login_lockout_and_ownership(api_client: TestClient) -> None:
+    anonymous = api_client.get("/api/auth/session")
+    assert anonymous.status_code == 200 and anonymous.json() == {"user": None}
     csrf_res = api_client.get("/api/auth/csrf")
     assert csrf_res.status_code == 200
     csrf = csrf_res.json()["csrf_token"]
@@ -113,6 +115,10 @@ def test_signup_duplicate_login_lockout_and_ownership(api_client: TestClient) ->
         own = api_client.get("/api/runs/r_other")
         assert own.status_code == 403
         assert own.json()["error"]["code"] == "FORBIDDEN"
+        for path in ["/api/briefs/r_other", "/api/briefs/r_other/json", "/api/briefs/r_other/markdown", "/api/briefs/r_other/evidence/I1"]:
+            assert api_client.get(path).status_code == 403
+        assert api_client.post("/api/runs/r_other/resume", json={"kind":"plan","action":"approve"}, headers=headers).status_code == 403
+        assert api_client.post("/api/runs/r_other/cancel", headers=headers).status_code == 403
 
         # 4. XSS role input rejected with 422 VALIDATION_ERROR
         r_xss = api_client.post(

@@ -1,175 +1,25 @@
+import { useRef, useState } from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Check, LogOut, ShieldCheck, SlidersHorizontal, Trash2, User, X, Bookmark } from "lucide-react";
+import { motion } from "motion/react";
 import { AppShell } from "@/components/layout/AppShell";
 import { useAuth } from "@/hooks/useAuth";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { api } from "@/lib/api";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Trash2 } from "lucide-react";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-
-export default function Settings() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-  const qc = useQueryClient();
-  const [confirmClear, setConfirmClear] = useState(false);
-
-  const { data: prefs } = useQuery({
-    queryKey: ["prefs"],
-    queryFn: () => api.getPreferences(),
-  });
-
-  const updateMut = useMutation({
-    mutationFn: (patch: any) => api.updatePreferences(patch),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["prefs"] }),
-  });
-
-  const clearMut = useMutation({
-    mutationFn: () => api.clearPreferences(),
-    onSuccess: () => {
-      setConfirmClear(false);
-      qc.invalidateQueries({ queryKey: ["prefs"] });
-    },
-  });
-
-  const handleLogout = async () => {
-    await logout();
-    navigate("/");
-  };
-
-  return (
-    <AppShell>
-      <div className="max-w-2xl mx-auto space-y-8">
-        <div>
-          <p className="micro-label text-ink-3 mb-2">SETTINGS & MEMORY</p>
-          <h1 className="text-3xl font-semibold text-ink">Preferences</h1>
-        </div>
-
-        {/* Profile */}
-        <div className="rounded-lg border border-line bg-surface p-6 shadow-1">
-          <h2 className="text-base font-semibold text-ink mb-4">Profile</h2>
-          <div className="grid sm:grid-cols-2 gap-4 text-sm">
-            <div>
-              <p className="text-xs text-ink-3">Name</p>
-              <p className="font-medium text-ink mt-0.5">{user?.name}</p>
-            </div>
-            <div>
-              <p className="text-xs text-ink-3">Email</p>
-              <p className="font-medium text-ink mt-0.5">{user?.email}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Memory */}
-        <div className="rounded-lg border border-line bg-surface p-6 shadow-1 space-y-5">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-base font-semibold text-ink">SAVI Long-Term Memory (MongoDBStore)</h2>
-              <p className="text-xs text-ink-2 mt-0.5">
-                Recalled automatically on future scout requests.
-              </p>
-            </div>
-            <select
-              aria-label="Default currency"
-              value={prefs?.currency ?? ""}
-              onChange={(e) => updateMut.mutate({ currency: e.target.value || null })}
-              className="rounded-md border border-line bg-surface-2 px-3 py-1.5 text-sm text-ink"
-            >
-              <option value="">Currency: Auto</option>
-              <option value="INR">INR</option>
-              <option value="USD">USD</option>
-              <option value="GBP">GBP</option>
-              <option value="EUR">EUR</option>
-            </select>
-          </div>
-
-          <div className="space-y-3 text-sm">
-            <div>
-              <p className="micro-label text-ink-3 mb-1.5">REMEMBERED ROLE ALIASES</p>
-              {Object.keys(prefs?.role_aliases ?? {}).length === 0 ? (
-                <p className="text-xs text-ink-3">None recorded yet.</p>
-              ) : (
-                <div className="flex flex-wrap gap-2">
-                  {Object.entries(prefs?.role_aliases ?? {}).map(([k, v]) => (
-                    <span
-                      key={k}
-                      className="inline-flex items-center gap-2 px-3 py-1 rounded-pill border border-line bg-surface-2 text-xs font-mono"
-                    >
-                      {k} → {v}
-                      <button
-                        type="button"
-                        aria-label={`Remove alias ${k}`}
-                        onClick={() => {
-                          const next = { ...(prefs?.role_aliases ?? {}) };
-                          delete next[k];
-                          updateMut.mutate({ role_aliases: next });
-                        }}
-                        className="text-ink-3 hover:text-danger"
-                      >
-                        ×
-                      </button>
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div>
-              <p className="micro-label text-ink-3 mb-1.5">REMEMBERED LOCATION ALIASES</p>
-              {Object.keys(prefs?.location_aliases ?? {}).length === 0 ? (
-                <p className="text-xs text-ink-3">None recorded yet.</p>
-              ) : (
-                <div className="flex flex-wrap gap-2">
-                  {Object.entries(prefs?.location_aliases ?? {}).map(([k, v]) => (
-                    <span
-                      key={k}
-                      className="inline-flex items-center gap-2 px-3 py-1 rounded-pill border border-line bg-surface-2 text-xs font-mono"
-                    >
-                      {k} → {v}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-line flex items-center justify-between">
-            {!confirmClear ? (
-              <button
-                type="button"
-                onClick={() => setConfirmClear(true)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-danger hover:underline"
-              >
-                <Trash2 className="w-4 h-4" /> Clear all memory
-              </button>
-            ) : (
-              <div className="flex items-center gap-3">
-                <span className="text-xs text-danger">Delete all saved preferences?</span>
-                <button
-                  type="button"
-                  onClick={() => clearMut.mutate()}
-                  className="px-3 py-1.5 rounded-pill bg-danger text-white text-xs font-medium"
-                >
-                  Confirm delete
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setConfirmClear(false)}
-                  className="text-xs text-ink-2"
-                >
-                  Cancel
-                </button>
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="px-4 py-2 rounded-pill border border-line text-xs font-mono uppercase tracking-wider text-ink hover:bg-surface-2"
-            >
-              Log out
-            </button>
-          </div>
-        </div>
-      </div>
-    </AppShell>
-  );
+import type { Preferences } from "@/lib/schemas";
+const tabs=[["profile","Profile",User],["preferences","Preferences",SlidersHorizontal],["memory","Memory",Bookmark],["privacy","Privacy",ShieldCheck],["session","Session",LogOut]] as const;
+export default function Settings(){const {user,logout}=useAuth(),navigate=useNavigate(),qc=useQueryClient();const [params,setParams]=useSearchParams();const tab=params.get("tab")||"profile";const [confirm,setConfirm]=useState(false),[saved,setSaved]=useState(false),[error,setError]=useState("");const dialog=useRef<HTMLDivElement>(null);useFocusTrap(dialog,confirm,()=>setConfirm(false));
+  const prefs=useQuery({queryKey:["prefs"],queryFn:()=>api.getPreferences()});
+  const update=useMutation({mutationFn:(patch:Partial<Preferences>)=>api.updatePreferences(patch),onSuccess:p=>{qc.setQueryData(["prefs"],p);setSaved(true);setTimeout(()=>setSaved(false),2200);setError("");},onError:e=>setError(e instanceof Error?e.message:"Your changes weren’t saved. Try again.")});
+  const clear=useMutation({mutationFn:()=>api.clearPreferences(),onSuccess:async()=>{await qc.invalidateQueries({queryKey:["prefs"]});setConfirm(false);setSaved(true);setTimeout(()=>setSaved(false),2200);},onError:()=>setError("Memory wasn’t cleared. Please try again.")});
+  const save=(patch:Partial<Preferences>)=>update.mutate(patch);
+  const remove=(kind:"role_aliases"|"location_aliases",key:string)=>{const next={...(prefs.data?.[kind]||{})};delete next[key];save({[kind]:next});};
+  return <AppShell><header className="app-heading"><div><p className="eyebrow">Make yourself at home</p><h1>Small details.<br/><em className="editorial">Better defaults.</em></h1></div></header><div className="settings-layout"><nav className="settings-nav" aria-label="Settings sections">{tabs.map(([id,label,Icon])=><button key={id} aria-current={tab===id} onClick={()=>setParams({tab:id})}><Icon size={16}/>{label}</button>)}</nav><motion.section key={tab} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} transition={{duration:.2}} className="silk-card settings-panel">{error&&<p className="form-error" role="alert">{error}</p>}
+  {tab==="profile"&&<><div className="avatar-large">{user?.name.split(" ").map(p=>p[0]).slice(0,2).join("")}</div><h2>Your profile</h2><p>The person behind the hiring questions.</p><div className="form-field"><label htmlFor="profile-name">Name</label><input id="profile-name" className="field" value={user?.name||""} readOnly/></div><div className="form-field"><label htmlFor="profile-email">Email address</label><input id="profile-email" className="field" value={user?.email||""} readOnly/></div><p className="eyebrow mt-6">Member since {user?new Date(user.created_at).toLocaleDateString("en-IN",{month:"long",year:"numeric"}):"—"}</p></>}
+  {tab==="preferences"&&<><h2>Your usual starting point</h2><p>Saved instantly. You can change these for any scout.</p>{prefs.isLoading?<div className="skeleton h-60 mt-8"/>:<><div className="form-field"><label htmlFor="pref-currency">Default currency</label><select id="pref-currency" className="field" value={prefs.data?.currency||""} disabled={update.isPending} onChange={e=>save({currency:e.target.value||null})}><option value="">Use the search country’s currency</option>{["INR","USD","GBP","EUR","CAD","AUD","SGD"].map(c=><option key={c}>{c}</option>)}</select></div><div className="form-field"><label htmlFor="pref-country">Default country</label><select id="pref-country" className="field" value={prefs.data?.default_country||""} disabled={update.isPending} onChange={e=>save({default_country:e.target.value||null})}><option value="">No default country</option>{[["in","India"],["us","United States"],["gb","United Kingdom"],["ca","Canada"],["au","Australia"],["sg","Singapore"],["de","Germany"],["fr","France"]].map(([code,name])=><option key={code} value={code}>{name}</option>)}</select></div><div className="form-field"><p className="field-label">Default seniority</p><div className="chip-row" role="group" aria-label="Default seniority">{["any","intern","junior","mid","senior","lead"].map(c=><button disabled={update.isPending} className="choice-chip capitalize" key={c} aria-pressed={(prefs.data?.default_seniority||"any")===c} onClick={()=>save({default_seniority:c as Preferences["default_seniority"]})}>{c}</button>)}</div></div><div className="form-field"><p className="field-label">Default work mode</p><div className="chip-row" role="group" aria-label="Default work mode">{["any","onsite","hybrid","remote"].map(c=><button disabled={update.isPending} className="choice-chip capitalize" key={c} aria-pressed={(prefs.data?.default_work_mode||"any")===c} onClick={()=>save({default_work_mode:c as Preferences["default_work_mode"]})}>{c}</button>)}</div></div></>}</>}
+  {tab==="memory"&&<><h2>What SaVi remembers about you</h2><p>A little context from your past searches. Keep what helps. Remove what doesn’t.</p>{prefs.isLoading?<div className="skeleton h-44 mt-8"/>:<>{([['role_aliases','Role meanings'],['location_aliases','Location meanings']] as const).map(([kind,label])=><div className="memory-group" key={kind}><h3>{label}</h3><div className="chip-row">{Object.entries(prefs.data?.[kind]||{}).map(([from,to])=><span className="memory-chip" key={from}>{from} → {to}<button disabled={update.isPending} aria-label={`Forget ${from}`} onClick={()=>remove(kind,from)}><X size={13}/></button></span>)}{Object.keys(prefs.data?.[kind]||{}).length===0&&<p>No saved meanings yet.</p>}</div></div>)}<p className="eyebrow mb-6">Last updated: {prefs.data?.updated_at?new Date(prefs.data.updated_at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"No saved memory"}</p><button className="btn text-danger" onClick={()=>setConfirm(true)}><Trash2 size={15}/>Clear all memory</button><p className="mt-4 text-xs">This also clears saved currency, country and search defaults.</p></>}</>}
+  {tab==="privacy"&&<><h2>Your data, in plain words</h2><p>We keep your name, email, protected password, searches, briefs and the preferences you choose to save. No candidate profiles are required.</p><h3 className="text-xl mt-7 mb-3">How long it stays</h3><p>Search activity expires after 30 days. Collected posting copies expire after 14 days. Your account, briefs and saved preferences stay until removed; automatic account deletion is not currently available.</p><h3 className="text-xl mt-7 mb-3">What clearing memory does</h3><p>Clear all memory deletes your saved preferences and remembered role and location meanings. It does not delete past briefs or your account. Keep private candidate information out of your search notes.</p></>}
+  {tab==="session"&&<><h2>Until your next hiring question.</h2><p>Log out safely when you’re finished on this device. Your saved briefs will be here when you return.</p><button className="btn mt-8" onClick={async()=>{await logout();navigate("/");}}><LogOut size={16}/>Log out</button></>}
+  </motion.section></div>{saved&&<div className="toast" role="status"><Check size={16} color="var(--verified)"/>Saved</div>}{confirm&&<div className="modal-backdrop" onClick={e=>{if(e.target===e.currentTarget)setConfirm(false);}}><div ref={dialog} className="modal-card" role="dialog" aria-modal="true" aria-labelledby="clear-title"><h2 id="clear-title">Start with a clean memory?</h2><p>This deletes your saved currency, country, search defaults, and role and location meanings. Your account and past briefs stay available.</p><div className="flex gap-3 flex-wrap"><button className="btn btn-primary" disabled={clear.isPending} onClick={()=>clear.mutate()}>Confirm delete</button><button className="btn" disabled={clear.isPending} onClick={()=>setConfirm(false)}>Keep my memory</button></div></div></div>}</AppShell>;
 }

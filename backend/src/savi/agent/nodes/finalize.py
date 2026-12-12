@@ -18,6 +18,7 @@ from savi.agent.state import Fact, SaviState
 from savi.analysis.fx import format_money
 from savi.brief.factslots import render_slots
 from savi.brief.render_markdown import render_brief_markdown
+from savi.brief.schemas import MarketBrief
 from savi.llm.budget import active_budget
 from savi.llm.models import get_model_info
 
@@ -192,7 +193,14 @@ async def finalize_node(
             "duration_ms": max(1, duration_ms),
         },
         "facts": [f.model_dump() for f in facts],
+        "charts": {
+            "salary_histogram": stats.get("salary_histogram") or [],
+            "top_employers": stats.get("top_employers") or [],
+            "recency": (stats.get("recency") or {}).get("buckets") or {},
+        },
     }
+
+    market_brief = MarketBrief.model_validate(market_brief).model_dump()
 
     markdown_text = render_brief_markdown(market_brief)
 

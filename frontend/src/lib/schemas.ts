@@ -174,6 +174,11 @@ export const MarketBriefSchema = z.object({
     duration_ms: z.number(),
   }),
   facts: z.array(FactSchema),
+  charts: z.object({
+    salary_histogram: z.array(z.object({bucket_min:z.number(),bucket_max:z.number(),count:z.number()})),
+    top_employers: z.array(z.object({name:z.string(),n:z.number()})),
+    recency: z.record(z.string(),z.number()),
+  }).optional(),
 });
 export type MarketBrief = z.infer<typeof MarketBriefSchema>;
 

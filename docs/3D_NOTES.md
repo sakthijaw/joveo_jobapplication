@@ -13,3 +13,7 @@ GSAP ScrollTrigger scrubs translate/rotate on the artwork, sample brief and offs
 ## Measurements
 
 Pending final production build and browser performance checks. Do not infer device FPS from synthetic rendering.
+
+## Implemented renderer checkpoint
+
+`SilkRibbon.tsx` uses one segmented plane with physical-material vertex displacement along a Catmull-Rom path, a single GPU Points stream, and a mint physical pearl. A local lightformer environment supplies highlights. Pointer damping is camera-only; visibility and document-hidden state pause the frame loop. Performance decline lowers DPR/particle count and then iridescence. The actual alpha frame is exported to `silk-scene-frame.png/.webp`. Preliminary development RAF cadence was approximately 124 fps, 87 at 4× CPU slowdown, with no recorded post-init long tasks in that run; this is not final production or physical Android certification. Re-run the prepared scene script and visually review the result before release.
