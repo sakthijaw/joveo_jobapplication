@@ -73,6 +73,9 @@ def configure_logging(level: str = "INFO") -> None:
     """Configure structlog JSON output with redaction."""
     numeric_level = getattr(logging, level.upper(), logging.INFO)
     logging.basicConfig(level=numeric_level, format="%(message)s")
+    # Prevent httpx from logging query URLs (which contain app_key) at INFO level
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
 
     structlog.configure(
         processors=[

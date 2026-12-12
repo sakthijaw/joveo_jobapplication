@@ -1,0 +1,1521 @@
+{
+  "_meta": {
+    "country": "in",
+    "what": "Software Engineer",
+    "where": "Bangalore",
+    "page": 2,
+    "max_days_old": 30
+  },
+  "__CLASS__": "Adzuna::API::Response::JobSearchResults",
+  "mean": 1883778.32,
+  "count": 2721,
+  "results": [
+    {
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTkyNTU1NzMyIn0.WQ0hSOb8sWB2L8xjDa0huWgZGdVIMJtmv7OckmklHtM",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-06T22:16:12Z",
+      "contract_time": "full_time",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "id": "5992555732",
+      "redirect_url": "https://www.adzuna.in/details/5992555732?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "description": "Meet the Team CX Engineering – Workflow and Intellectual Capital designs, builds, and operates the platforms, automation, and knowledge capabilities that power Cisco’s global technical-support experience. Our portfolio spans case management, fixing, AI capabilities, automation platforms, intellectual capital, security and compliance, and supporting infrastructure. We partner across product, engineering, operations, security, and service delivery to transform complex support needs into secure, s…",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "latitude": 12.95703,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "longitude": 77.59837
+    },
+    {
+      "latitude": 12.95703,
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837,
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "id": "5967002510",
+      "description": "Meet the Team Our team is engineering a next-generation platform infrastructure to enable agentic, closed-loop network automation and orchestration for service providers and large enterprise networks. You will play a crucial role in driving and building the Kubernetes (K8s) infrastructure that powers our next-generation software solutions. On our team, you will gain hands-on experience building robust, highly scalable, and reliable distributed systems that make modern infrastructure seamless an…",
+      "redirect_url": "https://www.adzuna.in/details/5967002510?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk2NzAwMjUxMCIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.p_yfNFUm1tGOl60354_mxbIsKHTxKWQSGbn0NKH8cWw",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-15T22:12:02Z",
+      "contract_time": "full_time"
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTgwODkxNDMwIn0.KOpe9KANntUKkWo604d1c6HmeGspdInS9_yzHCxyTHs",
+      "contract_time": "full_time",
+      "created": "2026-11-27T22:05:31Z",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "id": "5980891430",
+      "salary_is_predicted": "0",
+      "redirect_url": "https://www.adzuna.in/details/5980891430?utm_medium=api&utm_source=4c2091a4",
+      "description": "Meet the Team: The DSE Platform Independent Common (PI-Common) group develops high-performance, platform-independent system software that runs across Cisco’s flagship routers and switches. We design and deliver core routing protocols and infrastructure components that power Cisco’s Mass Scale Infrastructure, Cloud Networking, and Network Experience portfolios. Our team works on key control-plane technologies including IGP routing protocols such as OSPF, IS-IS, EIGRP and RIP, BGP-LS, First Hop R…",
+      "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "latitude": 12.95703,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "longitude": 77.59837
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4NjQ3NTI4NyIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.On0l1oDmky05KZBdzOc4wem9l47HvWqBIz88ySTxqUY",
+      "contract_time": "full_time",
+      "created": "2026-12-02T22:19:05Z",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "id": "5986475287",
+      "redirect_url": "https://www.adzuna.in/details/5986475287?utm_medium=api&utm_source=4c2091a4",
+      "description": "Who Are We? Postman is the world’s leading API platform, used by more than 45 million developers and 500,000 organizations, including 98% of the Fortune 500. Postman is helping developers and professionals across the globe build the API-first world by simplifying each step of the API lifecycle and streamlining collaboration—enabling users to create better APIs, faster. The company is headquartered in San Francisco and has offices in Boston, New York, Austin, Tokyo, London, and Bangalore - where…",
+      "salary_is_predicted": "0",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "latitude": 12.95703,
+      "company": {
+        "display_name": "Postdot Technologies India Private",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837
+    },
+    {
+      "created": "2026-12-04T22:32:12Z",
+      "contract_time": "full_time",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4OTgxNDA1MSIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.aaxKnsk7Fyv2J810JS20NJQeB2qupczns6O9z6kgDiw",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "id": "5989814051",
+      "description": "Meet the Team Join our diverse and inclusive Supply Chain team and be a part of one of the top Supply Chains in the world! You'll have the incredible opportunity to join us at world’s number one Trade and Logistics organization to play a key role in designing and developing next-generation capabilities. Your role will focus on designing and developing next-generation state-of-the-art AI capabilities to support our architectural transformation and modernization efforts. As a valued member of our…",
+      "redirect_url": "https://www.adzuna.in/details/5989814051?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "longitude": 77.59837,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "latitude": 12.95703
+    },
+    {
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk5MjA4NjI2NyIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0._MDkR2NQjQy1lGRbhTxX_ts_eCz4VFr4d7l2KjzQ1ns",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-06T12:42:19Z",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "redirect_url": "https://www.adzuna.in/details/5992086267?utm_medium=api&utm_source=4c2091a4",
+      "id": "5992086267",
+      "description": "Meet the Team CX Engineering - Workflow and Intellectual Capital designs, builds, and operates the platforms, automation, and knowledge capabilities that power Cisco's global technical-support experience. Our portfolio spans case management, solving, AI capabilities, automation platforms, intellectual capital, security and compliance, and supporting infrastructure. We partner across product, engineering, operations, security, and service delivery to transform complex support needs into secure, …",
+      "salary_is_predicted": "0",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "latitude": 12.95703,
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837
+    },
+    {
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "latitude": 12.95703,
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837,
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTkyMDg2MjYxIn0.WKwTKswkPmrTEarqCMMcZW4PXaVegACFx3WRcWJCz5k",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-06T12:42:19Z",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "id": "5992086261",
+      "description": "Meet the Team CX Engineering - Workflow and Intellectual Capital designs, builds, and operates the platforms, automation, and knowledge capabilities that power Cisco's global technical-support experience. Our portfolio spans case management, fixing, AI capabilities, automation platforms, intellectual capital, security and compliance, and supporting infrastructure. We partner across product, engineering, operations, security, and service delivery to transform complex support needs into secure, s…",
+      "redirect_url": "https://www.adzuna.in/details/5992086261?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0"
+    },
+    {
+      "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "latitude": 12.95703,
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837,
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTgxNDY0MDc5In0.22nHCAY5qSaBNMFbcgogbHtWwIzZvHG8OhjBQxdO1bY",
+      "title": "Software Engineer",
+      "created": "2026-11-28T12:39:10Z",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "salary_is_predicted": "0",
+      "id": "5981464079",
+      "redirect_url": "https://www.adzuna.in/details/5981464079?utm_medium=api&utm_source=4c2091a4",
+      "description": "Meet the Team: The DSE Platform Independent Common (PI-Common) group develops high-performance, platform-independent system software that runs across Cisco's flagship routers and switches. We design and deliver core routing protocols and infrastructure components that power Cisco's Mass Scale Infrastructure, Cloud Networking, and Network Experience portfolios. Our team works on key control-plane technologies including IGP routing protocols such as OSPF, IS-IS, EIGRP and RIP, BGP-LS, First Hop R…"
+    },
+    {
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "latitude": 12.95703,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "longitude": 77.59837,
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk2NjYyMzY5MiIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.W6BcDRvD11vYv9SfogLNGZTrnat3qQZ35cRwvugz7xo",
+      "created": "2026-11-15T12:33:02Z",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "salary_is_predicted": "0",
+      "id": "5966623692",
+      "description": "Meet the Team Our team is engineering a next-generation platform infrastructure to enable agentic, closed-loop network automation and orchestration for service providers and large enterprise networks. You will play a crucial role in driving and building the Kubernetes (K8s) infrastructure that powers our next-generation software solutions. On our team, you will gain hands-on experience building robust, highly scalable, and reliable distributed systems that make modern infrastructure seamless an…",
+      "redirect_url": "https://www.adzuna.in/details/5966623692?utm_medium=api&utm_source=4c2091a4"
+    },
+    {
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "company": {
+        "display_name": "NetApp",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "created": "2026-12-11T12:46:17Z",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTk5MTcyODUxIn0.XX0oSz1zTK2yTVHhfI7vksDx8lC2xbTghdsKyo6o8X4",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "id": "5999172851",
+      "redirect_url": "https://www.adzuna.in/details/5999172851?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "description": "Job Summary NetApp is looking for a motivated and analytical Software Engineer to join our Performance Engineering team. In this role, you will focus on performance characterization, workload analysis, bottleneck identification, and performance troubleshooting of enterprise storage systems. You will work closely with development and engineering teams to understand system behavior, investigate performance issues, and provide data-driven insights to improve product performance. The ideal candidat…",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      }
+    },
+    {
+      "salary_is_predicted": "0",
+      "id": "5998057196",
+      "redirect_url": "https://www.adzuna.in/details/5998057196?utm_medium=api&utm_source=4c2091a4",
+      "description": "Meet the Team The Enterprise Switching team is the heartbeat of Cisco’s campus and data center connectivity, responsible for the development and maintenance of flagship products such as the Catalyst and Cisco 9K series. We are a platform development organization focused on building highly reliable, secure, and scalable networking solutions. We work at the intersection of complex software architecture and hardware performance, stitching together L2/L3 networking protocols and services to empower…",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "created": "2026-12-10T22:08:47Z",
+      "contract_time": "full_time",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk5ODA1NzE5NiIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.OowqEqbqQ7vjnL_IBt1BJNlgykhJqpjpFUL-iNoPh-s",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "longitude": 77.59837,
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "latitude": 12.95703,
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      }
+    },
+    {
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "redirect_url": "https://www.adzuna.in/details/5999171333?utm_medium=api&utm_source=4c2091a4",
+      "id": "5999171333",
+      "description": "Meet the Team The Enterprise Switching team is the heartbeat of Cisco's campus and data center connectivity, responsible for the development and maintenance of flagship products such as the Catalyst and Cisco 9K series. We are a platform development organization focused on building highly reliable, secure, and scalable networking solutions. We work at the intersection of complex software architecture and hardware performance, stitching together L2/L3 networking protocols and services to empower…",
+      "salary_is_predicted": "0",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk5OTE3MTMzMyIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.UDlA5-b5vCGbbCudf7Br-S-duvL_a6KlhPyoApHpLsg",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-11T12:44:36Z",
+      "latitude": 12.95703,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "longitude": 77.59837,
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      }
+    },
+    {
+      "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "longitude": 77.59837,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "latitude": 12.95703,
+      "created": "2026-12-04T12:41:50Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4OTIyMjMxMSIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.0UHhOSm_xrHAShIbdJbLnSPk16fQlm-5F3oWBR4Dw1Y",
+      "title": "Software Engineer",
+      "id": "5989222311",
+      "salary_is_predicted": "0",
+      "redirect_url": "https://www.adzuna.in/details/5989222311?utm_medium=api&utm_source=4c2091a4",
+      "description": "Meet the Team Join our diverse and inclusive Supply Chain team and be a part of one of the top Supply Chains in the world! You'll have the incredible opportunity to join us at world's number one Trade and Logistics organization to play a key role in designing and developing next-generation capabilities. Your role will focus on designing and developing next-generation state-of-the-art AI capabilities to support our architectural transformation and modernization efforts. As a valued member of our…",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      }
+    },
+    {
+      "id": "5980891809",
+      "description": "Software Engineer This role has been designed as 'Hybrid' with a requirement that you will work on average 2 days per week from an HPE office. Who We Are: Hewlett Packard Enterprise is the global edge-to-cloud company advancing the way people live and work. We help companies connect, protect, analyze, and act on their data and applications wherever they live, from edge to cloud, so they can turn insights into outcomes at the speed required to thrive in today’s complex world. Our culture thrives…",
+      "redirect_url": "https://www.adzuna.in/details/5980891809?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "created": "2026-11-27T22:05:55Z",
+      "contract_time": "full_time",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MDg5MTgwOSIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.qHgbCj0p1kTAHJ1wMySVLjLKXoPGl0gNQgIJJUV_cys",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Hewlett Packard Enterprise"
+      },
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      }
+    },
+    {
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "longitude": 77.59837,
+      "latitude": 12.95703,
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "id": "5986480757",
+      "salary_is_predicted": "0",
+      "redirect_url": "https://www.adzuna.in/details/5986480757?utm_medium=api&utm_source=4c2091a4",
+      "description": "Meet the Team Join Cisco’s IOS-XE Secured Platform team, a platform-independent group building shared security infrastructure across Routing, Switching, Wireless, and IoT products. The team works closely with product engineers to integrate and secure open-source foundations, including the Yocto Project and Linux kernel, so capabilities can serve multiple platforms. You’ll collaborate with engineers and design partners to solve real customer challenges and take ideas from technical design into p…",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "created": "2026-12-02T22:28:23Z",
+      "contract_time": "full_time",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTg2NDgwNzU3In0.PZ-mRlxO5ItrMvOkFJHHwRAOCwhtZUBvpAnsTRSn-a4",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job"
+    },
+    {
+      "contract_time": "full_time",
+      "created": "2026-11-27T18:17:46Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTgwNjg4MTA1In0._ZzJBIlGbvQQMybtUOHhzYJ8EaXYvRXpf9LGiaK9LCA",
+      "id": "5980688105",
+      "redirect_url": "https://www.adzuna.in/details/5980688105?utm_medium=api&utm_source=4c2091a4",
+      "description": "We are seeking a talented Software Engineer to join our team and help ensure the reliability, scalability, and efficiency of our Engineering team. THE OPPORTUNITY Build and extend event-sourced .NET services on .NET 10 / ASP.NET Core, deployed to AWS EKS behind an Istio service mesh Implement aggregates, commands, events and read-model projections using Marten (PostgreSQL event store) and Wolverine (command handling and messaging) Implement vertical slices from the event model through to a work…",
+      "salary_is_predicted": "0",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "contract_type": "contract",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Vendavo"
+      }
+    },
+    {
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Hewlett Packard Enterprise"
+      },
+      "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "description": "Software Engineer This role has been designed as 'Hybrid' with a requirement that you will work on average 2 days per week from an HPE office. Who We Are: Hewlett Packard Enterprise is the global edge-to-cloud company advancing the way people live and work. We help companies connect, protect, analyze, and act on their data and applications wherever they live, from edge to cloud, so they can turn insights into outcomes at the speed required to thrive in today’s complex world. Our culture thrives…",
+      "id": "5970528850",
+      "redirect_url": "https://www.adzuna.in/details/5970528850?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "created": "2026-11-18T22:10:20Z",
+      "contract_time": "full_time",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTcwNTI4ODUwIn0.Lk5Si2jXSMEb4apeqlsqA8I32LekLmAYY4mygAPiDEg",
+      "__CLASS__": "Adzuna::API::Response::Job"
+    },
+    {
+      "longitude": 77.59837,
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "latitude": 12.95703,
+      "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "redirect_url": "https://www.adzuna.in/details/5987459225?utm_medium=api&utm_source=4c2091a4",
+      "id": "5987459225",
+      "salary_is_predicted": "0",
+      "description": "Meet the Team Join Cisco's IOS-XE Secured Platform team, a platform-independent group building shared security infrastructure across Routing, Switching, Wireless, and IoT products. The team works closely with product engineers to integrate and secure open-source foundations, including the Yocto Project and Linux kernel, so capabilities can serve multiple platforms. You'll collaborate with engineers and design partners to solve real customer challenges and take ideas from technical design into p…",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "created": "2026-12-03T12:41:08Z",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4NzQ1OTIyNSIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.k1btCGV-aRZ3KT1vz3gb5QIjF_9q-0FCpS-bgzycHtg",
+      "__CLASS__": "Adzuna::API::Response::Job"
+    },
+    {
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4OTgwODYwNiIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.zYVJsm03WeQ9cuUaRNBMp47h4b8-VhWT5zOlzLTqny0",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-04T22:26:07Z",
+      "contract_time": "full_time",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "id": "5989808606",
+      "description": "What You’ll Do Join our diverse and inclusive Asset and Entitlement Engineering team under Supply Chain IT Organization and be a part of one of the best AI Native Engineering Organization in the world! You'll have the incredible opportunity to join us at Asset and Entitlement Engineering team and play a key role in designing and developing next-generation capabilities. Your role will focus on designing and developing next-generation software to transform Cisco’s Products Lifecycle and Post Sale…",
+      "salary_is_predicted": "0",
+      "redirect_url": "https://www.adzuna.in/details/5989808606?utm_medium=api&utm_source=4c2091a4",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "latitude": 12.95703,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "longitude": 77.59837
+    },
+    {
+      "latitude": 12.95703,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "longitude": 77.59837,
+      "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "contract_type": "contract",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "id": "5998130487",
+      "redirect_url": "https://www.adzuna.in/details/5998130487?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "description": "Meet the Team Cisco Intersight is a cloud-native operations platform that provides unified management, automation, visibility, and lifecycle operations for Infrastructure across data center, cloud, and edge environments. Its SaaS, on-premises, and mobile offerings depend on secure, reliable Automation that enables engineering teams to build, test, release, and operate software at scale. Role Description As a Software Engineer on the Intersight team, you will design, develop, and deliver robust …",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTk4MTMwNDg3In0.0WptoaZyoStPegqa6MZjs7xtJgB5W1x2Y0dImOllCzM",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-10T22:25:28Z",
+      "contract_time": "full_time"
+    },
+    {
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837,
+      "latitude": 12.95703,
+      "created": "2026-12-04T12:41:50Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4OTIyMjMwNCIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.eSZAT0LF9e6yZogJ49u32z5NYFXg65KZHulwOk4fQjM",
+      "id": "5989222304",
+      "redirect_url": "https://www.adzuna.in/details/5989222304?utm_medium=api&utm_source=4c2091a4",
+      "description": "Meet the Team Join our diverse and inclusive Supply Chain IT team, part of one of the top Supply Chains in the world. We deliver outstanding services, tools, platforms, and data crucial to powering this leading Supply Chain. At Cisco, we prioritize innovation and evolution to provide our team with a competitive advantage through optimized business processes, cloud service utilization, and ground breaking in-house solutions. You will be part of a dynamic, empowered, and collaborative team that v…",
+      "salary_is_predicted": "0",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      }
+    },
+    {
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "longitude": 77.59837,
+      "latitude": 12.95703,
+      "created": "2026-12-03T22:14:40Z",
+      "contract_time": "full_time",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTg4Mjc1NDQ3In0.cgCcp3zGpNZLCwHSXn6FnZ-t3joDztz5oEUThMY21L0",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "redirect_url": "https://www.adzuna.in/details/5988275447?utm_medium=api&utm_source=4c2091a4",
+      "id": "5988275447",
+      "description": "Meet the Team Join our diverse and inclusive Supply Chain IT team, part of one of the top Supply Chains in the world. We deliver outstanding services, tools, platforms, and data crucial to powering this leading Supply Chain. At Cisco, we prioritize innovation and evolution to provide our team with a competitive advantage through optimized business processes, cloud service utilization, and ground breaking in-house solutions. You will be part of a dynamic, empowered, and collaborative team that v…",
+      "salary_is_predicted": "0",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      }
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTk5MTcxMzQ2In0.nxNfkZvvYefBAiexk7DXa-RzFiHihLJunYWVrdru1mI",
+      "title": "Software Engineer",
+      "created": "2026-12-11T12:44:37Z",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "redirect_url": "https://www.adzuna.in/details/5999171346?utm_medium=api&utm_source=4c2091a4",
+      "id": "5999171346",
+      "description": "Meet the Team Cisco Intersight is a cloud-native operations platform that provides unified management, automation, visibility, and lifecycle operations for Infrastructure across data center, cloud, and edge environments. Its SaaS, on-premises, and mobile offerings depend on secure, reliable Automation that enables engineering teams to build, test, release, and operate software at scale. Role Description As a Software Engineer on the Intersight team, you will design, develop, and deliver robust …",
+      "salary_is_predicted": "0",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "latitude": 12.95703,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "longitude": 77.59837
+    },
+    {
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Thomson Reuters"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "redirect_url": "https://www.adzuna.in/details/5978298869?utm_medium=api&utm_source=4c2091a4",
+      "id": "5978298869",
+      "salary_is_predicted": "0",
+      "description": "Job Description We are looking for a Software Development Engineer to build secure, high-performing applications. You will work with event-driven architectures, feature flags, Infrastructure as Code, and modern data storage technologies. You will also mentor junior engineers and support operations and other development teams. You will join project planning, suggest design options and improvements for review by senior developers, and help apply AI solutions responsibly to create business value. …",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "created": "2026-11-25T18:16:01Z",
+      "contract_time": "full_time",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3ODI5ODg2OSIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.L6JT7NFwMhIWh9Xhs7IPxfZ2Fx7gIJeBKCRYklRiVko",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job"
+    },
+    {
+      "company": {
+        "display_name": "Thomson Reuters",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "salary_is_predicted": "0",
+      "id": "5964783325",
+      "redirect_url": "https://www.adzuna.in/details/5964783325?utm_medium=api&utm_source=4c2091a4",
+      "description": "Job Description: The Commercial Engineering Integrations team within Thomson Reuters' CIO organization builds and supports integration solutions that power critical business capabilities across platforms such as Salesforce, SAP, and Adobe Experience Manager. We are seeking an Apigee Software Development Engineer to design, develop, and support scalable API solutions on the Apigee platform, enabling secure and reliable integrations across enterprise applications. Key Responsibilities Design, dev…",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTY0NzgzMzI1In0.IN4JttWQgovdXBXJkiDpoq6_4h7ZH8WhBd9cBlbOCEU",
+      "title": "Software Engineer",
+      "contract_time": "full_time",
+      "created": "2026-11-13T22:29:45Z"
+    },
+    {
+      "id": "5998147975",
+      "description": "Meet the Team At Cisco, we build the software that powers the global internet. Join our engineering team to develop the infrastructure that connects billions of people, businesses, and governments. You will work alongside industry experts to solve complex technical challenges. Your Impact We value engineers who prioritize quality and continuous improvement. You will be expected to influence technical decisions, optimize system designs, and use AI-assisted workflows to streamline development. Yo…",
+      "redirect_url": "https://www.adzuna.in/details/5998147975?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "created": "2026-12-10T22:31:45Z",
+      "contract_time": "full_time",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTk4MTQ3OTc1In0.CCBIAh2flDGslG6_CTSzS_YCxPIgzG-LePD6CoGJiUQ",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837,
+      "latitude": 12.95703,
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "Engineering Jobs",
+        "tag": "engineering-jobs"
+      }
+    },
+    {
+      "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "latitude": 12.95703,
+      "longitude": 77.59837,
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTg5MjIyMzEyIn0._F-UjB81j40xH_95jQfd6P0P2zVRt5jeaguykNGvIMg",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-04T12:41:50Z",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "salary_is_predicted": "0",
+      "id": "5989222312",
+      "description": "Meet the Team Join our diverse and inclusive Supply Chain team and be a part of one of the top Supply Chains in the world! You'll have the incredible opportunity to join us at Trade and Logistics component and play a key role in designing and developing next-generation capabilities. As a valued member of our team, you will be responsible for developing and delivering new capabilities using the latest technologies and processes. This includes actively coding, as well as debugging and reviewing w…",
+      "redirect_url": "https://www.adzuna.in/details/5989222312?utm_medium=api&utm_source=4c2091a4"
+    },
+    {
+      "longitude": 77.59837,
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "latitude": 12.95703,
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "id": "5988285079",
+      "redirect_url": "https://www.adzuna.in/details/5988285079?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "description": "Meet the Team Join our diverse and inclusive Supply Chain team and be a part of one of the top Supply Chains in the world! You'll have the incredible opportunity to join us at Trade and Logistics component and play a key role in designing and developing next-generation capabilities. As a valued member of our team, you will be responsible for developing and delivering new capabilities using the latest technologies and processes. This includes actively coding, as well as debugging and reviewing w…",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "created": "2026-12-03T22:20:57Z",
+      "contract_time": "full_time",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTg4Mjg1MDc5In0.9CGr2m_3-3ZUdoF2meIh_1enDTniYM_2j7rTgKdxLIg",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job"
+    },
+    {
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "WorkIndia"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "id": "5967713245",
+      "redirect_url": "https://www.adzuna.in/details/5967713245?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "description": "About WorkIndia WorkIndia started with one and only one purpose — to provide jobs to the underprivileged sections of India who lack access to basic necessities and resources. Our Vision: To provide meaningful livelihoods to 25.8 crore blue-collar individuals in India and eventually 120 crore blue-collar individuals across the planet. Far too many individuals are deprived of meaningful job opportunities due to untrustworthy, opaque, and inefficient hiring systems. WorkIndia aims to change this t…",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTY3NzEzMjQ1In0.N-_E_68uy68H8pm5BLzJ9iDXT7XoFC6SPU-A5vhpu9s",
+      "title": "Software Engineer",
+      "contract_time": "full_time",
+      "created": "2026-11-16T18:13:33Z"
+    },
+    {
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837,
+      "latitude": 12.95703,
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "id": "5971872808",
+      "description": "Meet the Team Join a team developing forwarding software for Cisco IOS XR service provider platforms. You’ll work on software that moves packets through high-capacity routers, contributing to Layer 2 and Layer 3 features across the forwarding path. This role suits an engineer with solid networking fundamentals, hands-on C or C++ experience, and an interest in embedded systems. You’ll work with experienced engineers to implement features, investigate defects, and improve code and test coverage. …",
+      "salary_is_predicted": "0",
+      "redirect_url": "https://www.adzuna.in/details/5971872808?utm_medium=api&utm_source=4c2091a4",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "contract_time": "full_time",
+      "created": "2026-11-19T22:28:08Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTcxODcyODA4In0.kpW5BHxeGLkthzaTvgmckpZm0Wz6BGyQ4cuVgG5Boz0"
+    },
+    {
+      "latitude": 12.95703,
+      "longitude": 77.59837,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "id": "5971860182",
+      "redirect_url": "https://www.adzuna.in/details/5971860182?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "description": "You will be responsible for designing, automating, and qualifying customer use cases on the Cisco 8000 Platform (IOS-XR). Your work will involve generating test plans, dynamically prioritizing based on customer requirements, and leveraging the right technical expertise to drive results. This role goes beyond traditional testing—you will: Design and develop advanced test frameworks and automation tools to support large-scale test execution. Execute test cases through automation, verifying defect…",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3MTg2MDE4MiIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.2tzovDtOjlH_BCQIECTUv-y8C7tPAaq-rqhkWT0Qnmo",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-19T22:19:10Z",
+      "contract_time": "full_time"
+    },
+    {
+      "id": "5974335594",
+      "salary_is_predicted": "0",
+      "redirect_url": "https://www.adzuna.in/details/5974335594?utm_medium=api&utm_source=4c2091a4",
+      "description": "Meet the Team The Data Center Networking Group at Cisco provides next generation data center and cloud management solutions with its Application Centric Infrastructure products. Be part of a team transforming next gen data center architecture to build products which are uniquely positioned to transform the datacenter and cloud deployment landscape by adopting an application centric policy driven approach whereby the compute, storage and networking needs of applications drive the underlying infr…",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "contract_time": "full_time",
+      "created": "2026-11-21T22:14:38Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3NDMzNTU5NCIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.jUGgQPJc2RtESjJOT-TviCTDUPc5N7EkCesBD0rAqKc",
+      "title": "Software Engineer",
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837,
+      "latitude": 12.95703,
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      }
+    },
+    {
+      "created": "2026-11-24T22:13:38Z",
+      "contract_time": "full_time",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTc3MzIyODkzIn0.hit6cVjaT26LAq7HVo-00_ciK417-yvGYpoHaVFqas0",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "id": "5977322893",
+      "description": "Meet the Team The Cisco Distributed System Engineering (DSE) group is at the forefront of developing products that power the largest networks in the world. As the networking industry undergoes a massive transformation to build next-generation infrastructure for AI/ML workloads, this team is uniquely positioned to capture that market transition. You will work among a team of passionate engineers building large-scale distributed systems. Your Impact You will be part of a team of engineers involve…",
+      "salary_is_predicted": "0",
+      "redirect_url": "https://www.adzuna.in/details/5977322893?utm_medium=api&utm_source=4c2091a4",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "category": {
+        "label": "Engineering Jobs",
+        "tag": "engineering-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837,
+      "latitude": 12.95703
+    },
+    {
+      "created": "2026-11-23T18:16:43Z",
+      "contract_time": "full_time",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTc2MDg5NzM5In0.fsmndKtx0GWRXnrlaPQ4h-x_7c4ew4MkciHcvnQBgio",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "id": "5976089739",
+      "salary_is_predicted": "0",
+      "redirect_url": "https://www.adzuna.in/details/5976089739?utm_medium=api&utm_source=4c2091a4",
+      "description": "Role:- Backend Developer (L2/L3/L4) Location:- Bangalore (WFO) Company overview :- We aim to build a hyperlocal, crowdsourced platform that empowers communities to leverage technology meaningfully in solving socio-economic challenges. Our platform does this by gathering actionable data, creating unique workflows and building customisable mobile and web applications, all while requiring no engineering or coding experience. Requirements:- ● Strong CS fundamentals in algorithms, data structures, a…",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "company": {
+        "display_name": "HiroJet",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      }
+    },
+    {
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTc4NjQ3NTgxIn0.nX8uBz3UKtWhjcpk4B-ynFvZTB_yUSKlE1iaUq8FV_4",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-25T22:34:57Z",
+      "contract_time": "full_time",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "redirect_url": "https://www.adzuna.in/details/5978647581?utm_medium=api&utm_source=4c2091a4",
+      "id": "5978647581",
+      "description": "Job Description Summary Responsible for designing, building, delivering and maintaining software applications & services. Working in the areas of machine, cloud, platform and/or application. Responsible for software lifecycle including activities such as requirement analysis, documentation/procedures and implementation. Job Description Roles and Responsibilities In this role, you will: Identify the scope of the work, provide initial estimate and justify the estimate with facts. Demonstrate the …",
+      "salary_is_predicted": "0",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "display_name": "GE Vernova",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      }
+    },
+    {
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "latitude": 12.95703,
+      "longitude": 77.59837,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "42Gears"
+      },
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk2MzQ2NTg1MiIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.K3HvEWEyW-ut-Nes7o4se7pBil0HoXLGFfG-y0TKK8Q",
+      "created": "2026-11-12T22:22:16Z",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "redirect_url": "https://www.adzuna.in/details/5963465852?utm_medium=api&utm_source=4c2091a4",
+      "id": "5963465852",
+      "description": "1-2 years of experience in software development using .NET, C#, and ASP.NET Familiarity with .NET Core and modern web development frameworks Experience working with SQL Server or other relational databases Understanding of object-oriented programming (OOP) principles Knowledge of RESTful APIs and integrating third-party services Familiarity with version control systems such as Git Basic experience with unit testing frameworks (e.g., MSTest, NUnit, xUnit) Basic knowledge of HTML, CSS and JavaScr…",
+      "salary_is_predicted": "0"
+    },
+    {
+      "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "longitude": 77.59837,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "latitude": 12.95703,
+      "contract_time": "full_time",
+      "created": "2026-11-30T22:38:48Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MzQ1OTE3OCIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.7DGksTD-N3YdcFWpLSbGwNlbm7FXr7VFC1KzJEAW8hc",
+      "redirect_url": "https://www.adzuna.in/details/5983459178?utm_medium=api&utm_source=4c2091a4",
+      "id": "5983459178",
+      "salary_is_predicted": "0",
+      "description": "Meet the Team The Cisco Optical Network Controller (CONC) team leads the industry in optical SDN controller solutions, powering mission-critical tier-1 service provider networks globally. We develop cloud-native, distributed microservices capable of high-throughput network control and state synchronization. Operating without a separate test organization, our Senior Engineers drive both architectural excellence in Java microservices and automated validation frameworks in Python. Your Impact • Te…",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      }
+    },
+    {
+      "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "latitude": 12.95703,
+      "longitude": 77.59837,
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTg0OTAwODY3In0.gbMurFbDuTMeCDjHBj6MDyHWlbLN9zbmL3I9_ZGdHIc",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-01T22:17:10Z",
+      "contract_time": "full_time",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "id": "5984900867",
+      "redirect_url": "https://www.adzuna.in/details/5984900867?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "description": "Meet the Team Join our diverse and inclusive Supply Chain Fast Fulfillment IT team and be a part of one of the best AI Native engineering organizations in the world! Our team is dedicated to delivering exceptional services, tools, platforms, and data that are crucial for powering one of the top Supply Chains in the world. We prioritize innovation and evolution to provide our Supply Chain team with a competitive advantage in achieving rapid fulfillment of products to our customers. This includes…"
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4ODI4MTU3MiIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.ALCVsXBkKwkC5Do8FpLqU-ZR603S6h28cn8jgXpyisk",
+      "title": "Software Engineer",
+      "contract_time": "full_time",
+      "created": "2026-12-03T22:18:13Z",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "id": "5988281572",
+      "redirect_url": "https://www.adzuna.in/details/5988281572?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "description": "Meet the Team CX Engineering – Workflow and Intellectual Capital designs, builds, and operates the platforms, automation, and knowledge capabilities that power Cisco’s global technical-support experience. Our portfolio spans case management, troubleshooting, AI capabilities, automation platforms, intellectual capital, security and compliance, and supporting infrastructure. We partner across product, engineering, operations, security, and service delivery to transform complex support needs into …",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "latitude": 12.95703,
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837
+    },
+    {
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "id": "5974797724",
+      "redirect_url": "https://www.adzuna.in/details/5974797724?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "description": "Meet the Team The Data Center Networking Group at Cisco provides next generation data center and cloud management solutions with its Application Centric Infrastructure products. Be part of a team transforming next gen data center architecture to build products which are uniquely positioned to transform the datacenter and cloud deployment landscape by adopting an application centric policy driven approach whereby the compute, storage and networking needs of applications drive the underlying infr…",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3NDc5NzcyNCIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.rUelWp-afdludmwUNYw7DEJgfM1oDHc_vz6VI30qr9I",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-22T12:36:10Z",
+      "latitude": 12.95703,
+      "longitude": 77.59837,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      }
+    },
+    {
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3MjU5NjU4MCIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.ASQYt3RDZMJyMLAwJtHpIygjWhP1M4QU52Y-J4H-aoY",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-20T12:36:14Z",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "id": "5972596580",
+      "salary_is_predicted": "0",
+      "redirect_url": "https://www.adzuna.in/details/5972596580?utm_medium=api&utm_source=4c2091a4",
+      "description": "You will be responsible for designing, automating, and qualifying customer use cases on the Cisco 8000 Platform (IOS-XR). Your work will involve generating test plans, dynamically prioritizing based on customer requirements, and leveraging the right technical expertise to drive results. This role goes beyond traditional testing-you will: Design and develop advanced test frameworks and automation tools to support large-scale test execution. Execute test cases through automation, verifying defect…",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "latitude": 12.95703,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "longitude": 77.59837
+    },
+    {
+      "latitude": 12.95703,
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837,
+      "category": {
+        "tag": "engineering-jobs",
+        "label": "Engineering Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "redirect_url": "https://www.adzuna.in/details/5989222320?utm_medium=api&utm_source=4c2091a4",
+      "id": "5989222320",
+      "salary_is_predicted": "0",
+      "description": "Meet the Team The CX Engineering - Workflow and Intellectual Capital team is the engine driving the future of Cisco's support operations through intelligence, scale, and modern engineering. We design, build, and deploy advanced automation and AI-driven troubleshooting tools that empower global support engineers to resolve complex customer challenges faster and more effectively. Operating at the heart of the support ecosystem, we transform how Cisco delivers value by turning manual, high-frictio…",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4OTIyMjMyMCIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.o0782G18eyW3J_UeX_xGtIWw7_4iu0jJQUJeAjY66tg",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-04T12:41:50Z"
+    },
+    {
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837,
+      "latitude": 12.95703,
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "id": "5984085359",
+      "salary_is_predicted": "0",
+      "redirect_url": "https://www.adzuna.in/details/5984085359?utm_medium=api&utm_source=4c2091a4",
+      "description": "Meet the Team Join our diverse and inclusive Supply Chain Fast Fulfillment IT team and be a part of one of the best AI Native engineering organizations in the world! Our team is dedicated to delivering exceptional services, tools, platforms, and data that are crucial for powering one of the top Supply Chains in the world. We prioritize innovation and evolution to provide our Supply Chain team with a competitive advantage in achieving rapid fulfillment of products to our customers. This includes…",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "created": "2026-12-01T12:41:01Z",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4NDA4NTM1OSIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.4hHd5mEUGCacGDu-w9q2VyRWN5OwgyZPeKbhJnOupcc",
+      "__CLASS__": "Adzuna::API::Response::Job"
+    },
+    {
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTc4MDEwNTkzIn0.TonBMoul1olqTaKyWAMcxsvUmsYVX4GIHigSpIpiDPs",
+      "title": "Software Engineer",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-25T12:37:24Z",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "redirect_url": "https://www.adzuna.in/details/5978010593?utm_medium=api&utm_source=4c2091a4",
+      "id": "5978010593",
+      "salary_is_predicted": "0",
+      "description": "Meet the Team The Cisco Distributed System Engineering (DSE) group is at the forefront of developing products that power the largest networks in the world. As the networking industry undergoes a massive transformation to build next-generation infrastructure for AI/ML workloads, this team is uniquely positioned to capture that market transition. You will work among a team of passionate engineers building large-scale distributed systems. Your Impact You will be part of a team of engineers involve…",
+      "category": {
+        "tag": "engineering-jobs",
+        "label": "Engineering Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "latitude": 12.95703,
+      "longitude": 77.59837,
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      }
+    },
+    {
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3ODAxMjQ3OCIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.lQm9Ch8xvlFt4_qZDPT9u6-GdAFb_j-oc_3T-64Vd34",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-25T12:38:16Z",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "redirect_url": "https://www.adzuna.in/details/5978012478?utm_medium=api&utm_source=4c2091a4",
+      "id": "5978012478",
+      "salary_is_predicted": "0",
+      "description": "Job Description Summary Responsible for designing, building, delivering and maintaining software applications & services. Working in the areas of machine, cloud, platform and/or application. Responsible for software lifecycle including activities such as requirement analysis, documentation/procedures and implementation. Job Description Roles and Responsibilities In this role, you will: Identify the scope of the work, provide initial estimate and justify the estimate with facts. Demonstrate the …",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "GE Vernova"
+      }
+    },
+    {
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "redirect_url": "https://www.adzuna.in/details/5973689624?utm_medium=api&utm_source=4c2091a4",
+      "id": "5973689624",
+      "salary_is_predicted": "0",
+      "description": "Job Description Summary Responsible for designing, building, delivering and maintaining software applications & services. Working in the areas of machine, cloud, platform and/or application. Responsible for software lifecycle including activities such as requirement analysis, documentation/procedures and implementation. GE Healthcare is a leading global medical technology and digital solutions innovator. Our mission is to improve lives in the moments that matter. Unlock your ambition, turn idea…",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTczNjg5NjI0In0.xQqWlN_yTzR8HoewRGoQZhppO69ncvt0KUQ09lwGkbA",
+      "created": "2026-11-21T12:35:33Z",
+      "company": {
+        "display_name": "GE HealthCare",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      }
+    },
+    {
+      "created": "2026-11-20T12:36:14Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTcyNTk2NTY5In0.VrjxYs73KxktWGlE00Nu3DOcGXQn7DiLnCdagbPGLB4",
+      "id": "5972596569",
+      "salary_is_predicted": "0",
+      "redirect_url": "https://www.adzuna.in/details/5972596569?utm_medium=api&utm_source=4c2091a4",
+      "description": "Meet the Team Join a team developing forwarding software for Cisco IOS XR service provider platforms. You'll work on software that moves packets through high-capacity routers, contributing to Layer 2 and Layer 3 features across the forwarding path. This role suits an engineer with solid networking fundamentals, hands-on C or C++ experience, and an interest in embedded systems. You'll work with experienced engineers to implement features, investigate defects, and improve code and test coverage. …",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "longitude": 77.59837,
+      "latitude": 12.95703
+    },
+    {
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "id": "5989222310",
+      "redirect_url": "https://www.adzuna.in/details/5989222310?utm_medium=api&utm_source=4c2091a4",
+      "description": "Meet the Team CX Engineering - Workflow and Intellectual Capital designs, builds, and operates the platforms, automation, and knowledge capabilities that power Cisco's global technical-support experience. Our portfolio spans case management, troubleshooting, AI capabilities, automation platforms, intellectual capital, security and compliance, and supporting infrastructure. We partner across product, engineering, operations, security, and service delivery to transform complex support needs into …",
+      "salary_is_predicted": "0",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4OTIyMjMxMCIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.2WKOVttP6TAXTIkrSLddLbc16daO_kBTpwBS7YQSPlw",
+      "created": "2026-12-04T12:41:50Z",
+      "latitude": 12.95703,
+      "longitude": 77.59837,
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cisco"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      }
+    },
+    {
+      "created": "2026-11-28T12:39:08Z",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiaklhbm9SVDI4UkdhWTRfVVJnVE1pQSIsImkiOiI1OTgxNDY0MDM2In0.kbdXdMDA9TfAKh_kL3cYbhYzOmmgpw0z7Qdr09-LXG0",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "id": "5981464036",
+      "redirect_url": "https://www.adzuna.in/details/5981464036?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "description": "Meet the Team The Cisco Optical Network Controller (CONC) team leads the industry in optical SDN controller solutions, powering mission-critical tier-1 service provider networks globally. We develop cloud-native, distributed microservices capable of high-throughput network control and state synchronization. Operating without a separate test organization, our Senior Engineers drive both architectural excellence in Java microservices and automated validation frameworks in Python. Your Impact - Te…",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "company": {
+        "display_name": "Cisco",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "longitude": 77.59837,
+      "latitude": 12.95703
+    },
+    {
+      "contract_type": "permanent",
+      "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "company": {
+        "display_name": "Sense",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "contract_time": "full_time",
+      "created": "2026-12-04T01:33:34Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4ODUzMDg4NCIsInMiOiJqSWFub1JUMjhSR2FZNF9VUmdUTWlBIn0.q2vAXm0Qy7YmBrz9CB33X7NLZsZA7XoByEyD0w5Hqcs",
+      "id": "5988530884",
+      "redirect_url": "https://www.adzuna.in/details/5988530884?utm_medium=api&utm_source=4c2091a4",
+      "salary_is_predicted": "0",
+      "description": "What You Will Do ? Design, develop, and maintain software applications using Spring Boot framework. Collaborate with cross-functional teams to gather and analyze requirements. Develop efficient and scalable database solutions using MySQL. Write clean, maintainable, and well-documented code. Troubleshoot and debug issues to ensure optimal performance and reliability. Stay up-to-date with emerging technologies and best practices in software development. Participate in agile development processes …",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      }
+    }
+  ]
+}

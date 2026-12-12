@@ -1,0 +1,12 @@
+{
+  "_meta": {
+    "country": "in",
+    "what": "Marine Scientist",
+    "where": "Coimbatore",
+    "page": 1,
+    "max_days_old": 60
+  },
+  "results": [],
+  "__CLASS__": "Adzuna::API::Response::JobSearchResults",
+  "count": 0
+}

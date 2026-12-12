@@ -1,0 +1,1480 @@
+{
+  "_meta": {
+    "country": "in",
+    "what": "Software Engineer",
+    "where": "Bangalore",
+    "page": 4,
+    "max_days_old": 30
+  },
+  "mean": 1883778.32,
+  "count": 2721,
+  "__CLASS__": "Adzuna::API::Response::JobSearchResults",
+  "results": [
+    {
+      "contract_time": "full_time",
+      "description": "Candidate note: The best way to get in contact about this position is to apply! Our team reviews every application submitted through this posting. Applicants who reach out directly won't be prioritized The team: Our Software Engineering team is central to Jobber’s success - focused on creating software that delivers value to tens of thousands of users around the world. The Jobber India Team is pivotal in making every interaction a customer has with Jobber feel instant, informed, and personal, p…",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk5MjU1ODYwMyIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.mSwf1fReOD8nF-BzY5aHXl4iJ7F0ZhqikrlXpGNxreA",
+      "redirect_url": "https://www.adzuna.in/details/5992558603?utm_medium=api&utm_source=4c2091a4",
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "company": {
+        "display_name": "Jobber",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "title": "Principal Software Engineer",
+      "salary_is_predicted": "0",
+      "id": "5992558603",
+      "created": "2026-12-06T22:19:24Z",
+      "__CLASS__": "Adzuna::API::Response::Job"
+    },
+    {
+      "description": "Candidate note: The best way to get in contact about this position is to apply! Our team reviews every application submitted through this posting. Applicants who reach out directly won't be prioritized Are you an experienced software developer with a passion for finding creative solutions to real-world problems? T he team: Our Software Engineering team is central to Jobber’s success - focused on creating software that delivers value to tens of thousands of users around the world. The Jobber Ind…",
+      "contract_time": "full_time",
+      "redirect_url": "https://www.adzuna.in/details/5992566676?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTkyNTY2Njc2In0.qNgj8SxyIEObAW6zZ7PUmojBSsbIelwubSrCrgL3AaE",
+      "company": {
+        "display_name": "Jobber",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "id": "5992566676",
+      "title": "Senior Software Engineer",
+      "salary_is_predicted": "0",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-06T22:29:19Z"
+    },
+    {
+      "contract_time": "full_time",
+      "description": "About Team We are team of highly skilled engineers owning Data Foundations and Avoid pillar in Customer Care Tech from Bengaluru, India. Team is rightly balanced delivering critical business initiatives at the same time very focused on innovation, engineering and operational excellence. This team is responsible for building an enterprise-scale, AI-powered platform that transforms customer and operational signals into actionable insights to identify defects and improve customer experience. This …",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MjYwNTg4OSIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.juQbI4psjWsi3BNNccEPUu73qwg7mFUfdwkLpg_ftwg",
+      "redirect_url": "https://www.adzuna.in/details/5982605889?utm_medium=api&utm_source=4c2091a4",
+      "category": {
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Walmart Global Tech India"
+      },
+      "created": "2026-11-29T18:26:56Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "salary_is_predicted": "0",
+      "title": "DISTINGUISHED, SOFTWARE ENGINEER",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "id": "5982605889"
+    },
+    {
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "ABB"
+      },
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "id": "5971843688",
+      "title": "Principal Software Engineer",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "salary_is_predicted": "0",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-19T22:06:44Z",
+      "longitude": 77.59837,
+      "description": "At ABB, we help industries run leaner and cleaner—and every person here makes that happen. You’ll be empowered to lead, supported to grow, and proud of the impact we create together. Join us and help run what runs the world. This Position reports to: Digital Solution Engineering Manager What we believe in ABB’s Process Automation business area enables customers to operate some of the world’s largest and most complex industrial infrastructures, helping them outrun – leaner and cleaner. We offer …",
+      "contract_time": "full_time",
+      "latitude": 12.95703,
+      "redirect_url": "https://www.adzuna.in/details/5971843688?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTcxODQzNjg4In0.vM3iBGE_MmPtDaBYkZT76SA3C3TOiNHtDoCgm192GDg"
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-25T22:07:03Z",
+      "id": "5978622038",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "title": "Software Engineer II",
+      "salary_is_predicted": "0",
+      "company": {
+        "display_name": "ConnectWise",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "redirect_url": "https://www.adzuna.in/details/5978622038?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3ODYyMjAzOCIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.gR-6Rv3x-Y81SAWSrHCC8wJTET79plml0LbzgDjK-9w",
+      "latitude": 12.95703,
+      "description": "ConnectWise is an industry and Global leading software company with over 3,000 colleagues in North America, EMEA and APAC. As a community-driven software company dedicated to the success of technology solution providers, our suite helps over 45,000 of our partners manage their businesses better, sell more efficiently, automate service delivery, and remotely control technology so they can consistently deliver amazing customer experiences. Our company is powered by our connections, our colleagues…",
+      "longitude": 77.59837
+    },
+    {
+      "salary_is_predicted": "0",
+      "title": "System Software Engineer",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "id": "5979883536",
+      "created": "2026-11-26T22:42:49Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "category": {
+        "tag": "engineering-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "Engineering Jobs"
+      },
+      "company": {
+        "display_name": "NVIDIA",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTc5ODgzNTM2In0.iDaVYoIwbt469wjUOHVqXOl_1KMpxu3HzBDAHgbeHZk",
+      "redirect_url": "https://www.adzuna.in/details/5979883536?utm_medium=api&utm_source=4c2091a4",
+      "contract_time": "full_time",
+      "description": "We are seeking software engineers to work on next-generation graphics and computing products. Our charter is to build the most stressful set of applications a GPU or high performance computing server would see in its life cycle. The best candidates will have strong C/C++ programming skills, a solid foundation of systems software with emphasis on OS fundamentals, and a deep understanding of current generation PC/hardware architecture. Excellent communication skills and a dedication to meticulous…"
+    },
+    {
+      "redirect_url": "https://www.adzuna.in/details/5978651504?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTc4NjUxNTA0In0.jP0wOou6kK2kIj1BOMKWxQENps1rgK4jtcyrZDcNZUE",
+      "latitude": 12.95703,
+      "description": "About Ethos Ethos (Nasdaq: $LIFE) is a leading life insurance technology company on a mission to protect families by democratizing access to life insurance and empowering agents at scale. With its robust three-sided technology platform, Ethos is transforming the life insurance experience for consumers, agents, and carriers alike. Ethos offers instant, accessible products and a seamless online process that requires no medical exams and just a few health questions; it eliminates traditional barri…",
+      "longitude": 77.59837,
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-25T22:38:00Z",
+      "id": "5978651504",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "title": "Principal Software Engineer",
+      "salary_is_predicted": "0",
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Ethos Life"
+      },
+      "category": {
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs"
+      }
+    },
+    {
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Get Well Network"
+      },
+      "title": "Principal Software Engineer",
+      "salary_is_predicted": "0",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "id": "5996245841",
+      "created": "2026-12-09T22:08:42Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "description": "Title: Principal Software Engineer Location: Bengaluru (Whitefield) Opportunity: Get Well is seeking a visionary and technically adept Principal Software Engineer to architect, design, develop and optimize our cloud-native applications supporting AI, data platform and analytics. This role is pivotal in architecting scalable, secure, and high-performance applications within a regulated care environment. The ideal candidate brings deep technical expertise in software architecture and engineering,…",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk5NjI0NTg0MSIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0._Rx8C4vDsRvtUf7CNUCkayZu1tTY5npMDeII5EaZRLY",
+      "redirect_url": "https://www.adzuna.in/details/5996245841?utm_medium=api&utm_source=4c2091a4"
+    },
+    {
+      "longitude": 77.59837,
+      "description": "(Client Group - Sage X3) Role purpose Lead substantial engineering work within a X3 squad, delivering maintainable modern capabilities while protecting X3 behaviour, upgradeability and operational continuity. X3 context Sage X3 is the SaaS-readiness programme for X3: a progressive transformation from tightly coupled legacy runtime patterns towards portable, cloud-operable and upgradeable capabilities. The programme protects customer behaviour, partner IP and rollback while it modernises journey…",
+      "latitude": 12.95703,
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3NTg2NDQxNCIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.ATmnObeyd7qASS_lDwlEpDFYAk3zZX6mX2AWlPNeX6Q",
+      "redirect_url": "https://www.adzuna.in/details/5975864414?utm_medium=api&utm_source=4c2091a4",
+      "category": {
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs"
+      },
+      "company": {
+        "display_name": "Sage",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "title": "Senior Software Engineer",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "salary_is_predicted": "0",
+      "id": "5975864414",
+      "created": "2026-11-23T12:39:13Z",
+      "__CLASS__": "Adzuna::API::Response::Job"
+    },
+    {
+      "created": "2026-11-13T12:33:02Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "title": "Software Engineer Specialist",
+      "salary_is_predicted": "0",
+      "id": "5964199323",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Veralto"
+      },
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk2NDE5OTMyMyIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.oSfrqKse9NwTSNT5E3W9teOxcPEao9Nux_1GcLBMh2E",
+      "redirect_url": "https://www.adzuna.in/details/5964199323?utm_medium=api&utm_source=4c2091a4",
+      "latitude": 12.95703,
+      "description": "Are you Interested in working for an international and diverse company? Interested in developing your career in a leading packaging and printing industry? Looking for a friendly and supporting team? If so, read on! Esko (https://www.esko.com/en/company/about-esko) , a Veralto company, is a global provider of integrated software and hardware solutions that accelerate the go-to-market process of packaged goods. Our products empower teams to support and manage the packaging design and print proces…",
+      "longitude": 77.59837
+    },
+    {
+      "longitude": 77.59837,
+      "description": "Are you Interested in working for an international and diverse company? Interested in developing your career in a leading packaging and printing industry? Looking for a friendly and supporting team? If so, read on! Esko, a Veralto company, is a global provider of integrated software and hardware solutions that accelerate the go-to-market process of packaged goods. Our products empower teams to support and manage the packaging design and print processes for brand owners, retailers, pre-media and…",
+      "latitude": 12.95703,
+      "redirect_url": "https://www.adzuna.in/details/5964199326?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk2NDE5OTMyNiIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.ndojrSGaNkU9ogIogJhT-BSPTrejNCdFkyKX7oMJoU0",
+      "company": {
+        "display_name": "Veralto",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "id": "5964199326",
+      "title": "Software Engineer Specialist",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "salary_is_predicted": "0",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-13T12:33:02Z"
+    },
+    {
+      "created": "2026-11-28T22:43:51Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "title": "Manager of Software Engineering'",
+      "salary_is_predicted": "0",
+      "id": "5981959411",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "display_name": "JPMorganChase",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTgxOTU5NDExIn0.odrKCIDw_08Re8W76AC4eP8tq2rySll7PHYuX0U1ybc",
+      "redirect_url": "https://www.adzuna.in/details/5981959411?utm_medium=api&utm_source=4c2091a4",
+      "contract_time": "full_time",
+      "description": "Description We have an exciting and rewarding opportunity for you to take your software engineering career to the next level. As a Full Stack Lead Software Engineer at JPMorgan Chase within Consumer and Community banking , you serve as a seasoned member of an agile team to design and deliver trusted, secure, stable, and scalable full stack solutions spanning backend microservices and frontend applications. You are responsible for developing, testing, and maintaining critical applications and se…"
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-04T22:07:49Z",
+      "id": "5989783487",
+      "salary_is_predicted": "0",
+      "title": "Senior Software Engineer",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Okta"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "Engineering Jobs",
+        "tag": "engineering-jobs"
+      },
+      "redirect_url": "https://www.adzuna.in/details/5989783487?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTg5NzgzNDg3In0.YfDH8llJSCPrgynXPNweC5uJUGx0qov8N0wL3CPZ7sQ",
+      "description": "Senior Software Engineer, Platform Migration Services About the Team The Platform Migration Services team builds core platform capabilities that Auth0 customers rely on every day. Tenant Migration : Enterprise customers choose how their Auth0 tenants are deployed, from shared multi-tenant public cloud to dedicated private cloud, and their needs change over time. We build the systems that move large, complex tenants between environments safely and with almost no disruption, and give customers ta…"
+    },
+    {
+      "description": "FERGUSON ENTERPRISES LEAD SOFTWARE ENGINEER (FULL STACK), ECOMMERCE About Ferguson: Since 1953, Ferguson has been a source of quality supplies for a variety of industries. Together We Build Better infrastructure, better homes and better businesses. We exist to make our customers' complex projects simple, successful, and sustainable. We proactively solve problems, adapt and grow to continuously serve our customers, communities, and each other. Ferguson is proud to provide best-in-class products,…",
+      "redirect_url": "https://www.adzuna.in/details/5985829594?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTg1ODI5NTk0In0.5KupsnFQbgaaNwIxfP38EKFvnmJRjp0n1m4YwKD9K0I",
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Ferguson"
+      },
+      "category": {
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs"
+      },
+      "id": "5985829594",
+      "title": "Lead Software Engineer",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "salary_is_predicted": "0",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-02T12:41:32Z"
+    },
+    {
+      "description": "Dir-Software Engineering Bengaluru, KA, India(Hybrid) Job Description We're looking for a Director - Software Engineering to lead mobile engineering team, and to drive the delivery of new mobile features (iOS and Android) via innovative mobile tools, technology and practices for the American Express Global Mobile App. You'll be part of the Mobile Engineering team whose mission is to be essential in our customers' digital lives by providing value, convenience, and delight wherever they are. You …",
+      "redirect_url": "https://www.adzuna.in/details/6000813660?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNjAwMDgxMzY2MCIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.Se6tjdL1IMiRcglklo3ZVMiyfWJnk9tSM0TIpxy5OF8",
+      "company": {
+        "display_name": "American Express",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "id": "6000813660",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "title": "Dir-Software Engineering",
+      "salary_is_predicted": "0",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-12T12:47:28Z"
+    },
+    {
+      "redirect_url": "https://www.adzuna.in/details/5986471334?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTg2NDcxMzM0In0.4VzNsbTYlGYaQ0fBzfOOVOeFpTnyPTAZRn76jtSbB-I",
+      "description": "Senior Software Engineer This role has been designed as 'Hybrid' with a requirement that you will work on average 2 days per week from an HPE office. Who We Are: Hewlett Packard Enterprise is the global edge-to-cloud company advancing the way people live and work. We help companies connect, protect, analyze, and act on their data and applications wherever they live, from edge to cloud, so they can turn insights into outcomes at the speed required to thrive in today’s complex world. Our culture …",
+      "contract_time": "full_time",
+      "id": "5986471334",
+      "salary_is_predicted": "0",
+      "title": "Senior Software Engineer",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-02T22:15:15Z",
+      "company": {
+        "display_name": "Hewlett Packard Enterprise",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      }
+    },
+    {
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "Engineering Jobs",
+        "tag": "engineering-jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Cadence"
+      },
+      "salary_is_predicted": "0",
+      "title": "Lead Software Engineer",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "id": "5971589660",
+      "created": "2026-11-19T18:21:46Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "contract_time": "full_time",
+      "description": "At Cadence, we hire and develop leaders and innovators who want to make an impact on the world of technology. Position: Lead Software Engineer Grade: T3 Location: Bangalore Job Description Responsible for the development of Pegasus, our next-generation massively parallel physical verification product. Performs as individual contributor on case analysis, problem solving, bug fixes, new feature development, and validation under the mentorship from senior developers. Requirements BE/BTech/ME/MTech…",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3MTU4OTY2MCIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.W3EL57kjCclUZLaOnTh3KNcavcljPm0sC6omXD4rqeg",
+      "redirect_url": "https://www.adzuna.in/details/5971589660?utm_medium=api&utm_source=4c2091a4"
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-14T12:33:16Z",
+      "id": "5965396511",
+      "title": "Software Engineer Specialist",
+      "salary_is_predicted": "0",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Veralto"
+      },
+      "category": {
+        "tag": "engineering-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "Engineering Jobs"
+      },
+      "redirect_url": "https://www.adzuna.in/details/5965396511?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk2NTM5NjUxMSIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.9WkNX5u9vJ8w5Z253Jgerhz18rb27eIvaP6Vv5kJPfY",
+      "latitude": 12.95703,
+      "description": "Location: India Function: Engineering Reports To: Engineering Manager Are you  Interested in building scalable, reliable cloud platform services that power multiple products?  Passionate about hands-on software engineering, distributed systems, and solving complex technical problems?  Excited to take broader technical ownership and raise the engineering bar across the team? If so, we'd love to meet you. Why Esko? Esko, part of Veralto (NYSE: VLTO), is the global leader in packaging and product …",
+      "longitude": 77.59837
+    },
+    {
+      "redirect_url": "https://www.adzuna.in/details/5981934652?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTgxOTM0NjUyIn0.jbsdHPV0kE-X5pBe4Dw2NhZly1YucFsjiNKnbDJReGc",
+      "latitude": 12.95703,
+      "description": "About Ethos Ethos (Nasdaq: $LIFE) is a leading life insurance technology company on a mission to protect families by democratizing access to life insurance and empowering agents at scale. With its robust three-sided technology platform, Ethos is transforming the life insurance experience for consumers, agents, and carriers alike. Ethos offers instant, accessible products and a seamless online process that requires no medical exams and just a few health questions; it eliminates traditional barri…",
+      "longitude": 77.59837,
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-28T22:24:56Z",
+      "id": "5981934652",
+      "salary_is_predicted": "0",
+      "title": "Senior Software Engineer",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "company": {
+        "display_name": "Ethos Life",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs"
+      }
+    },
+    {
+      "description": "About Starburst Starburst delivers enterprise intelligence at scale by giving organizations secure, governed access to all their data, wherever it lives. Built for distributed data environments, Starburst helps enterprises power AI and analytics without the cost and complexity of traditional data consolidation. With open standards including Trino and Apache Iceberg, Starburst enables trusted access to complete enterprise context while helping organizations avoid vendor lock-in. Leading global e…",
+      "longitude": 77.59837,
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk5ODE0OTA0MiIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.45prImBnoZ2wLeRWCXCzGcXpvhklAXBWVerVui2f3as",
+      "redirect_url": "https://www.adzuna.in/details/5998149042?utm_medium=api&utm_source=4c2091a4",
+      "latitude": 12.95703,
+      "category": {
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs"
+      },
+      "company": {
+        "display_name": "Starburst",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "created": "2026-12-10T22:32:07Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "title": "Senior Software Engineer",
+      "salary_is_predicted": "0",
+      "id": "5998149042"
+    },
+    {
+      "redirect_url": "https://www.adzuna.in/details/5975007084?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTc1MDA3MDg0In0.KIzSyaeszyUXRgv8YsbNZu_kDCUmwECvVVFwR4OLlws",
+      "description": "About Team Traffic Foundation builds the platforms that direct, protect and accelerate digital traffic for Walmart customers and associates. Our systems operate globally across content delivery networks, edge computing, traffic management and application delivery. The CDN Platforms and Static Asset Optimization teams move digital experiences closer to customers through multi CDN delivery, edge computing and content optimization. Their work improves how web experiences, images, video and other s…",
+      "contract_time": "full_time",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-22T18:19:06Z",
+      "id": "5975007084",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "title": "Director, Software Engineering",
+      "salary_is_predicted": "0",
+      "company": {
+        "display_name": "Walmart Global Tech India",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      }
+    },
+    {
+      "redirect_url": "https://www.adzuna.in/details/5970535736?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3MDUzNTczNiIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.VMMfCwYotuJ2h_262yYRxjcu6CiBWZ0sbvr1P04EnwA",
+      "description": "Strength in Trust OneTrust’s mission is to enable innovation through the responsible use of data and AI. We believe that ensuring data is trusted shouldn’t slow teams down—it should accelerate what’s possible. This led us to develop the first technology platform for responsible data use in 2016. Today, with AI representing the latest and most impactful expansion of data yet, OneTrust is once again redefining what responsible innovation looks like. OneTrust, the AI‑Ready Governance Platform™, un…",
+      "contract_time": "full_time",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-18T22:15:43Z",
+      "id": "5970535736",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "title": "Staff Software Engineer",
+      "salary_is_predicted": "0",
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "OneTrust"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      }
+    },
+    {
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "SCIENTIFIC GAMES"
+      },
+      "category": {
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs"
+      },
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-11T18:22:48Z",
+      "id": "5999661920",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "title": "Lead Software Engineer",
+      "salary_is_predicted": "0",
+      "description": "Scientific Games Scientific Games is the global leader in lottery games, sports betting and technology, and the partner of choice for government lotteries. From cutting-edge backend systems to exciting entertainment experiences and trailblazing retail and digital solutions, we elevate play every day. We push game designs to the next level and are pioneers in data analytics and iLottery. Built on a foundation of trusted partnerships, Scientific Games combines relentless innovation, legendary per…",
+      "contract_time": "full_time",
+      "redirect_url": "https://www.adzuna.in/details/5999661920?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTk5NjYxOTIwIn0.lBqUdDc_4gkJND2BqQ8d7twa6iMp9JRzd3574d0kpjk"
+    },
+    {
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Experity India"
+      },
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-13T22:25:11Z",
+      "id": "5964779481",
+      "title": "Software Engineer II",
+      "salary_is_predicted": "0",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "description": "Position Overview We are looking for a Software Engineer, Revenue Cycle Management AI Automation & Platform to help build the next generation of Experity’s RCM technology. In this role, you will design, develop, deploy, and operate production-grade software that supports critical healthcare revenue cycle workflows. You will work primarily across backend services, APIs, integrations, event-driven and long-running workflows, configurable business rules, and data, supporting areas such as charge e…",
+      "contract_time": "full_time",
+      "redirect_url": "https://www.adzuna.in/details/5964779481?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk2NDc3OTQ4MSIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.g4wQoJZvbEkKkbTwd_nQDztDlfgZRnyiUpyNoPH0ako"
+    },
+    {
+      "latitude": 12.95703,
+      "redirect_url": "https://www.adzuna.in/details/5969222509?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTY5MjIyNTA5In0.8-d1UCoZviztQGwFyKGz_ECBLfr5dv6NZsxGijHs6lY",
+      "longitude": 77.59837,
+      "description": "Description Staff Software Engineer – Pearson As a Staff Software Engineer at Pearson, you will provide technical leadership for our industry-leading digital credentialing platform, Credly. You will remain hands-on in designing and building software while guiding architecture, solving complex engineering challenges, and improving engineering practices across teams. You will partner with Engineering Managers, Product Managers, and other stakeholders to deliver secure, scalable, and reliable solu…",
+      "contract_time": "full_time",
+      "id": "5969222509",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "title": "Staff Software Engineer",
+      "salary_is_predicted": "0",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-17T22:02:41Z",
+      "company": {
+        "display_name": "Pearson",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs"
+      }
+    },
+    {
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTc3MzQxMDE3In0.BN2PYOgphKXaHo5cGpWoUIvBhxl0Ci8oVOYCyeUezN0",
+      "redirect_url": "https://www.adzuna.in/details/5977341017?utm_medium=api&utm_source=4c2091a4",
+      "contract_time": "full_time",
+      "description": "Our Mission: 6sense's mission is to multiply what matters: growth, retention, and efficiency. We envision a future where companies, teams and people reach their full potential. Our People: People are the heart and soul of 6sense. We serve with passion and purpose. We live by our Being 6sense values of Win as One Team, Stay Curious, Do The Right Thing, Own the Outcome, and Create Belonging. Every 6sensor plays a part in deﬁning the future of our industry-leading technology. 6sense is a place whe…",
+      "created": "2026-11-24T22:33:43Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "title": "Sr. Software Engineer",
+      "salary_is_predicted": "0",
+      "id": "5977341017",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "display_name": "6sense",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      }
+    },
+    {
+      "contract_time": "full_time",
+      "description": "At eBay, we're more than a global ecommerce leader — we’re changing the way the world shops and sells. Our platform empowers millions of buyers and sellers in more than 190 markets around the world. We’re committed to pushing boundaries and leaving our mark as we reinvent the future of ecommerce for enthusiasts. Our customers are our compass, authenticity thrives, bold ideas are welcome, and everyone can bring their unique selves to work — every day. We're in this together, sustaining the futur…",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3NzM0NzA2NSIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.zb7x8oSE-Vdn2KlY_JZ8Oag1_Mq9EOT5t63eJb4rJa8",
+      "redirect_url": "https://www.adzuna.in/details/5977347065?utm_medium=api&utm_source=4c2091a4",
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "eBay"
+      },
+      "created": "2026-11-24T22:44:08Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer 3",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "salary_is_predicted": "0",
+      "id": "5977347065"
+    },
+    {
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "company": {
+        "display_name": "TE Connectivity",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "created": "2026-12-12T12:47:36Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "salary_is_predicted": "0",
+      "title": "SOFTWARE ENGINEER II",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "id": "6000814842",
+      "description": "SOFTWARE ENGINEER II Posting Start Date: 12/11/26 At TE, you will unleash your potential working with people from diverse backgrounds and industries to create a safer, sustainable and more connected world. Job Description: Job Overview Solves complex problems and help stakeholders make data- driven decisions by leveraging quantitative methods, such as machine learning. It often involves synthesizing large volume of information and extracting signals from data in a programmatic way. What your ba…",
+      "longitude": 77.59837,
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNjAwMDgxNDg0MiIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.4pS53Y5Ffil2_1CGLcmt0aNG4PDxSfCLqaMJXIXCb88",
+      "redirect_url": "https://www.adzuna.in/details/6000814842?utm_medium=api&utm_source=4c2091a4",
+      "latitude": 12.95703
+    },
+    {
+      "redirect_url": "https://www.adzuna.in/details/5975250614?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTc1MjUwNjE0In0.WXcCZ5Ep_DteGb9EsJ_qvAEQ0mc51pfJJuuRyeOzeLQ",
+      "description": "Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. This work requires a relentless drive to solve complex challenges with real-world stakes. We are looking for builders and owners who operate with speed and urgency and execute with excellence. This is an opportunity to do career-defining work. We're all in on this mission. If you a…",
+      "contract_time": "full_time",
+      "id": "5975250614",
+      "title": "Staff Software Engineer",
+      "salary_is_predicted": "0",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-22T22:20:03Z",
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Okta"
+      },
+      "category": {
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs"
+      }
+    },
+    {
+      "title": "Staff Software Engineer",
+      "salary_is_predicted": "0",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "id": "5992570372",
+      "created": "2026-12-06T22:33:57Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Jobber"
+      },
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTkyNTcwMzcyIn0._Q_It8m05yYCe9RTtFcdeyTaxdzTJiXc4WHZqW-jqSc",
+      "redirect_url": "https://www.adzuna.in/details/5992570372?utm_medium=api&utm_source=4c2091a4",
+      "contract_time": "full_time",
+      "description": "Candidate note: The best way to get in contact about this position is to apply! Our team reviews every application submitted through this posting. Applicants who reach out directly won't be prioritized The team: Our Software Engineering team is central to Jobber’s success - focused on creating software that delivers value to tens of thousands of users around the world. The Jobber India Team is pivotal in making every interaction a customer has with Jobber feel instant, informed, and personal, p…"
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-12T22:07:35Z",
+      "id": "5963438208",
+      "salary_is_predicted": "0",
+      "title": "Senior Software Engineer",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "company": {
+        "display_name": "Okta",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs"
+      },
+      "redirect_url": "https://www.adzuna.in/details/5963438208?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk2MzQzODIwOCIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.N1gaokGFVwDr2tUFQy7KUnt-fIZKmht3vCpODJ_WdC4",
+      "description": "Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. This work requires a relentless drive to solve complex challenges with real-world stakes. We are looking for builders and owners who operate with speed and urgency and execute with excellence. This is an opportunity to do career-defining work. We're all in on this mission. If you a…"
+    },
+    {
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "YouTrip"
+      },
+      "title": "Software Engineering Manager",
+      "salary_is_predicted": "0",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "id": "5970271058",
+      "created": "2026-11-18T18:14:02Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "contract_time": "full_time",
+      "description": "We Are YouTrip is the leading and fastest-growing multi-currency payment platform in Asia Pacific. In 2018, we pioneered the region's first multi-currency digital wallet. Now, YouTrip is the 1 multi-currency digital wallet trusted by millions across the region, processing over US$15 billion in total payment value annually. Our consumer and business propositions – YouTrip and YouBiz – empower individuals and businesses with inclusive, accessible, and affordable financial solutions. YouTrip has r…",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3MDI3MTA1OCIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.LNxt6tJByFh5_PM0GY8ea5py1RqWrkWb1Ax_pb2dGF0",
+      "redirect_url": "https://www.adzuna.in/details/5970271058?utm_medium=api&utm_source=4c2091a4"
+    },
+    {
+      "created": "2026-12-07T18:20:58Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Manager - Software Engineering",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "salary_is_predicted": "0",
+      "id": "5993356952",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Nasdaq"
+      },
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTkzMzU2OTUyIn0.XpRmvxGhZoPTHhpEWXW2rzRm9bipnjFp6HTerwGG3xk",
+      "redirect_url": "https://www.adzuna.in/details/5993356952?utm_medium=api&utm_source=4c2091a4",
+      "contract_time": "full_time",
+      "description": "Nasdaq eVestment is looking for an Engineering Manager to Lead a high-performing engineering team responsible for enterprise-wide platform integrations, platform enablement capabilities, and Feature/functionality development. This role combines people leadership, technical architecture, and delivery ownership to ensure scalable, secure, and reliable integration solutions across products, platforms, and cloud environments. The ideal candidate brings strong expertise in .NET, AWS, CI/CD, SQL Serv…"
+    },
+    {
+      "redirect_url": "https://www.adzuna.in/details/5984617465?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTg0NjE3NDY1In0.iCDbeTzuSep8iX62iCHfdmvfyUjFrjjm8vMrUqX4q-c",
+      "description": "Company Qualcomm India Private Limited Job Area Engineering Group, Engineering Group > Software Engineering General Summary Qualcomm Data Center Business Unit is seeking a passionate and highly motivated Software Engineer to join our AI Software team and help build the next generation of AI infrastructure for large-scale inference and fine-tuning workloads. In this role, you will contribute to core platform technologies spanning host software, scalability infrastructure, and high-performance da…",
+      "contract_time": "full_time",
+      "id": "5984617465",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "title": "Linux Software Engineer",
+      "salary_is_predicted": "0",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-01T18:25:17Z",
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Qualcomm"
+      },
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      }
+    },
+    {
+      "company": {
+        "display_name": "OneTrust",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-28T22:13:50Z",
+      "id": "5981923926",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "title": "Staff Software Engineer",
+      "salary_is_predicted": "0",
+      "description": "Strength in Trust OneTrust’s mission is to enable innovation through the responsible use of data and AI. We believe that ensuring data is trusted shouldn’t slow teams down—it should accelerate what’s possible. This led us to develop the first technology platform for responsible data use in 2016. Today, with AI representing the latest and most impactful expansion of data yet, OneTrust is once again redefining what responsible innovation looks like. OneTrust, the AI‑Ready Governance Platform™, un…",
+      "contract_time": "full_time",
+      "redirect_url": "https://www.adzuna.in/details/5981923926?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MTkyMzkyNiIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.iXuyMh5PhHVC175pWB3K8HHNp81-d8KkLSJ3IDWA2O0"
+    },
+    {
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTYzNDM2OTU5In0.AU_AbgcH79QwMVxjWbFd8rTw1471MA4r3wIc_IPwHUc",
+      "redirect_url": "https://www.adzuna.in/details/5963436959?utm_medium=api&utm_source=4c2091a4",
+      "contract_time": "full_time",
+      "description": "Secure Every Identity, from AI to Human Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. This work requires a relentless drive to solve complex challenges with real-world stakes. We are looking for builders and owners who operate with speed and urgency and execute with excellence. This is an opportunity to do career-defining work. We're all in on this mission. If you a…",
+      "salary_is_predicted": "0",
+      "title": "Staff Software Engineer",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "id": "5963436959",
+      "created": "2026-11-12T22:06:49Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "company": {
+        "display_name": "Okta",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      }
+    },
+    {
+      "redirect_url": "https://www.adzuna.in/details/5964196198?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTY0MTk2MTk4In0.PvKCUAUXWROTljoh01Yc62KmcJ2NZgsMxStLl8jWEwc",
+      "description": "Job Description Summary As a Full Stack Software Engineer, you will be responsible for implementation of one or more modules, subsystems, or services for Ultrasound Digital. In addition, you will focus on activities to improve software quality and development methodologies. In this role, you will be part of a digital group focusing on cloud application development that derives value from machine and clinical data coming from our medical devices. AIS Digital is an exciting group that works on cu…",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-13T12:30:29Z",
+      "id": "5964196198",
+      "title": "Senior Software Engineer",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "salary_is_predicted": "0",
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "GE HealthCare"
+      },
+      "category": {
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs"
+      }
+    },
+    {
+      "description": "Software Engineer I - Mulesoft Team: Business Applications Location: Bangalore, India Schedule: Late shift (about 3:00 pm to midnight IST) to help cover US time zone gaps About the role We are hiring a Software Engineer I - Mulesoft to learn our integration platform alongside a senior developer while taking ownership of integration testing and quality. You will shadow the senior developers, help test and support the integrations that connect our business applications, and take on more developme…",
+      "contract_time": "full_time",
+      "contract_type": "contract",
+      "longitude": 77.67971,
+      "redirect_url": "https://www.adzuna.in/details/5988288019?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTg4Mjg4MDE5In0.BxMPLDVyy3JbhKJ0AG3j2hh2MjgPjQWye6AQhfrnOqo",
+      "latitude": 12.98005,
+      "company": {
+        "display_name": "Jeppesen ForeFlight Careers",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-03T22:23:46Z",
+      "id": "5988288019",
+      "title": "Software Engineer I",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore",
+          "C.V.Raman Nagar"
+        ],
+        "display_name": "C.V.Raman Nagar, Bangalore",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "salary_is_predicted": "0"
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-11-27T12:36:56Z",
+      "id": "5980457100",
+      "title": "Senior Software Engineer",
+      "salary_is_predicted": "0",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "company": {
+        "display_name": "lululemon India Tech Hub",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "redirect_url": "https://www.adzuna.in/details/5980457100?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MDQ1NzEwMCIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.ofMW84qQXc8KSax9vpH0eHS9zbtQ-8HiE7DDQyjznUM",
+      "description": "Senior Software Engineer Who we are: Founded in 1998 at Vancouver, lululemon is a performance and lifestyle product company that create transformational products and experiences that build meaningful connections, unlocking greater possibility and wellbeing for all. We are driven by our brand purpose to elevate human potential by making individuals feel their best which helps us design our products with high filter and high style. We use a unique product creation methodology called Science of Fe…"
+    },
+    {
+      "description": "Job Title: Lead Software Engineer Reports to: Delivery Manager Location: Bangalore (Hybrid) Direct Reports: No Department: C&I Experience Range: 8 - 12 Years About Resillion Resillion is a global provider of digital assurance, cybersecurity, and testing services. We help organisations strengthen their security posture, protect critical assets, and deliver high-quality digital solutions. Our teams operate across multiple specialist disciplines, including Digital Forensics, Incident Response, SOC…",
+      "contract_time": "full_time",
+      "redirect_url": "https://www.adzuna.in/details/5999661905?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk5OTY2MTkwNSIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.SoNaz871KSB5VqN5T3oxRwKN15GhB0JLcri4dP_kp_4",
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Resillion"
+      },
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-11T18:22:47Z",
+      "id": "5999661905",
+      "title": "Senior Software Engineer",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "salary_is_predicted": "0"
+    },
+    {
+      "latitude": 12.95703,
+      "redirect_url": "https://www.adzuna.in/details/5989224061?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTg5MjI0MDYxIn0.P91fpJ3wjnnfaMYNG6FvJ-Hkd79fS4Nhrumm3ZlggDc",
+      "longitude": 77.59837,
+      "description": "Overview Microsoft is a company where passionate innovators come to collaborate, envision what can be, and take their careers further. This is a world of more possibilities, more innovation, more openness, and the sky is the limit thinking in a cloud-enabled world. The CoreAI organization at Microsoft builds the end-to-end AI stack and is core to Azure AI innovation and differentiation, as well as all of Microsoft's flagship products, from GitHub, to Office, Teams, and Xbox. The coreAI team bui…",
+      "id": "5989224061",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "title": "Senior Software Engineer",
+      "salary_is_predicted": "0",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-04T12:43:27Z",
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Microsoft Corporation"
+      },
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      }
+    },
+    {
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk5ODA3OTU3OCIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.oIRqGcrE5ScAhu9BuxMWTHeHwoKnh7HU9pca6yDMd9Q",
+      "redirect_url": "https://www.adzuna.in/details/5998079578?utm_medium=api&utm_source=4c2091a4",
+      "latitude": 12.95703,
+      "contract_time": "full_time",
+      "description": "Every career journey is personal. That's why we empower you with the tools and support to create your own success story. Be challenged. Be heard. Be valued. Be you  be here. Job Summary The Principal Software Engineer is a pivotal leader in the organization, responsible for shaping the strategic direction of the software development lifecycle (SDLC) across full stack, front-end and backend. This role involves making strategic decisions to enhance system scalability, security, and performance, w…",
+      "longitude": 77.59837,
+      "created": "2026-12-10T22:12:39Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Principal - Software Engineer",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "salary_is_predicted": "0",
+      "id": "5998079578",
+      "category": {
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs"
+      },
+      "company": {
+        "display_name": "Bread Financial",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      }
+    },
+    {
+      "id": "5989536327",
+      "salary_is_predicted": "0",
+      "title": "Sr. Software Engineer",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-04T18:09:30Z",
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "ADCI - Karnataka"
+      },
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "redirect_url": "https://www.adzuna.in/details/5989536327?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4OTUzNjMyNyIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.gCk53OXSKjKo3Sx1pA0fzjYvfqWF7uelKMdNUeRFlL8",
+      "description": "Amazon Music Imagine being a part of an agile team where your ideas have the potential to reach millions. Picture working on consumer-facing products, where every single team member is a critical voice in the decision-making process. Envision being able to leverage the resources of a Fortune-500 company within the atmosphere of a start-up. Welcome to Amazon Music, where ideas are born and come to life as Amazon Music Unlimited, Prime Music, and so much more. Everyone on our team has a meaningfu…",
+      "contract_time": "full_time"
+    },
+    {
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "company": {
+        "display_name": "SolarWinds",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "created": "2026-11-12T22:00:49Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "salary_is_predicted": "0",
+      "title": "Senior Software Engineer",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "id": "5963427645",
+      "description": "At SolarWinds, we’re a people-first company. Our purpose is to enrich the lives of the people we serve—including our employees, customers, shareholders, partners, and communities. Join us in our mission to help customers accelerate business transformation with simple, powerful, and secure solutions. The ideal candidate thrives in an innovative, fast-paced environment and is collaborative, accountable, ready, and empathetic. We’re looking for individuals who believe they can accomplish more as a…",
+      "longitude": 77.59837,
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk2MzQyNzY0NSIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.JZAnMcJqvf8JxeFtN3t2dD85jG0hQc6J2Q6gCWa1-PI",
+      "redirect_url": "https://www.adzuna.in/details/5963427645?utm_medium=api&utm_source=4c2091a4",
+      "latitude": 12.95703
+    },
+    {
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Planview"
+      },
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "title": "Manager, Software Engineering",
+      "salary_is_predicted": "0",
+      "id": "5970285552",
+      "created": "2026-11-18T18:34:56Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "contract_time": "full_time",
+      "description": "Engineering Manager, Bangalore Location: Bangalore, India Organization: Product Development Reports to: Global Product Development leader based in Israel Role scope: Lead two software development teams About the role We are looking for an Engineering Manager to lead two development teams in Bangalore as part of a globally distributed Product Development organization. Reporting to a global leader based in Israel, you will connect the Bangalore teams to shared product and engineering priorities, …",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3MDI4NTU1MiIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.ll2huLqPHrqqOm0SShCkOgcHQ6x8zEfpIVagfNqZPZg",
+      "redirect_url": "https://www.adzuna.in/details/5970285552?utm_medium=api&utm_source=4c2091a4"
+    },
+    {
+      "category": {
+        "tag": "it-jobs",
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category"
+      },
+      "company": {
+        "display_name": "Multiplier",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "title": "Lead Software Engineer",
+      "salary_is_predicted": "0",
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "id": "5976089704",
+      "created": "2026-11-23T18:16:42Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "contract_time": "full_time",
+      "description": "Company: Multiplier Website: Visit Website LinkedIn: Visit LinkedIn Business Type: Small/Medium Business Company Type: Product Business Model: B2B Funding Stage: Series B Industry: FinTech Job Description About us: The global hiring revolution is shaping a future where talent can thrive everywhere, driving innovation and progress on a global scale. Multiplier is at the forefront of this change. By removing barriers and simplifying global hiring, we’re creating a level playing field where busine…",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3NjA4OTcwNCIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.SYGvZgGObZW0pvCh3YS_uBTv0j-QJkWDn04z_rkUV34",
+      "redirect_url": "https://www.adzuna.in/details/5976089704?utm_medium=api&utm_source=4c2091a4"
+    },
+    {
+      "redirect_url": "https://www.adzuna.in/details/5990729017?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTkwNzI5MDE3In0.Wgq_NBgIHb-TfPwqMwEtma25WcAtvWFvlMADAGhn7Kg",
+      "latitude": 12.95703,
+      "description": "Hybrid Vadodara 73 East Ave Bangalore Full time R51676 Xylem is a Fortune 500 global water solutions company dedicated to advancing sustainable impact and empowering the people who make water work every day. As a leading water technology company with 23,000 employees operating in over 150 countries, Xylem is at the forefront of addressing the world's most critical water challenges. We invite passionate individuals to join our team, dedicated to exceeding customer expectations through innovative…",
+      "longitude": 77.59837,
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-05T12:45:15Z",
+      "id": "5990729017",
+      "salary_is_predicted": "0",
+      "title": "Sr. Software Engineer",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Xylem"
+      },
+      "category": {
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs"
+      }
+    },
+    {
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk2NjEwNTMwNSIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.gjfby2dWw7V2wN9HDJGRkwnFgHOiHWmMkV-7hruYWtw",
+      "redirect_url": "https://www.adzuna.in/details/5966105305?utm_medium=api&utm_source=4c2091a4",
+      "latitude": 12.95703,
+      "contract_time": "full_time",
+      "description": "About the team The App Components Team is a forward-thinking, platform-focused product engineering team dedicated to crafting the cohesive, high-performing building blocks that define Rippling’s \"Enterprise Studio\" experience. About the Role As a Software Engineer II on this team you will be responsible to build and scale the systems that power these components. While your primary focus will be on the backend, this is a truly full-stack role. You will help design the distributed systems that po…",
+      "longitude": 77.59837,
+      "created": "2026-11-14T22:32:53Z",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "title": "Software Engineer II",
+      "salary_is_predicted": "0",
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka",
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ]
+      },
+      "id": "5966105305",
+      "category": {
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "display_name": "Rippling",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      }
+    },
+    {
+      "redirect_url": "https://www.adzuna.in/details/5996269168?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk5NjI2OTE2OCIsInMiOiJlZ2h3cFJUMjhSR3RYN3llY2lFaXB3In0.hD3RCINBz7DQheS1ndHzbpy7Of9HJ1zg854SlaU3Igo",
+      "description": "Description We have an exciting and rewarding opportunity for you to take your software engineering career to the next level. As a Full Stack Engineer III at JPMorgan Chase within JPM - US Wealth Management Tech, you serve as a seasoned member of an agile team to design and deliver trusted, secure, stable, and scalable full stack solutions spanning backend microservices and frontend applications. You are responsible for developing, testing, and maintaining critical applications and services acr…",
+      "contract_time": "full_time",
+      "id": "5996269168",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "display_name": "Bangalore, Karnataka",
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "title": "Software Engineer III",
+      "salary_is_predicted": "0",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-09T22:29:46Z",
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "JPMorganChase"
+      },
+      "category": {
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs"
+      }
+    },
+    {
+      "redirect_url": "https://www.adzuna.in/details/5989225441?utm_medium=api&utm_source=4c2091a4",
+      "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiZWdod3BSVDI4Ukd0WDd5ZWNpRWlwdyIsImkiOiI1OTg5MjI1NDQxIn0.MQcHVnrTYgN8SrT6p5SSMLuZuwNPNs-SQLGP2M3eSlc",
+      "description": "Our Company: At Teradata, we believe that people thrive when empowered with better information. Teradata Autonomous Knowledge Platform activates enterprise intelligence by unifying data, knowledge and business context to achieve tangible outcomes. With Teradata, organizations can provide agents with full context for impact when it matters. Our solution lets businesses connect and scale on premises, in the cloud, or through a hybrid approach. Teradata delivers real business value with AI. What Y…",
+      "id": "5989225441",
+      "location": {
+        "area": [
+          "India",
+          "Karnataka",
+          "Bangalore"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Bangalore, Karnataka"
+      },
+      "title": "Senior Software Engineer",
+      "salary_is_predicted": "0",
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-04T12:44:49Z",
+      "company": {
+        "display_name": "Teradata",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "category": {
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs"
+      }
+    }
+  ]
+}
