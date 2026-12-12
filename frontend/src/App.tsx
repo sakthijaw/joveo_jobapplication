@@ -14,7 +14,7 @@ import Security from "@/pages/Security";
 import Settings from "@/pages/Settings";
 import Signup from "@/pages/Signup";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 
@@ -38,31 +38,28 @@ function ScrollToTop() {
 function AnimatedRoutes() {
   const location = useLocation();
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location.pathname}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Routes location={location}>
-          <Route path="/" element={<Landing />} />
-          <Route path="/how-it-works" element={<HowItWorks />} />
-          <Route path="/security" element={<Security />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/app" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-          <Route path="/app/new" element={<ProtectedRoute><NewScout /></ProtectedRoute>} />
-          <Route path="/app/runs/:runId" element={<ProtectedRoute><Mission /></ProtectedRoute>} />
-          <Route path="/app/briefs/:runId" element={<ProtectedRoute><Brief /></ProtectedRoute>} />
-          <Route path="/app/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
-          <Route path="/app/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      key={location.pathname}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <Routes location={location}>
+        <Route path="/" element={<Landing />} />
+        <Route path="/how-it-works" element={<HowItWorks />} />
+        <Route path="/security" element={<Security />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/app" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/app/new" element={<ProtectedRoute><NewScout /></ProtectedRoute>} />
+        <Route path="/app/runs/:runId" element={<ProtectedRoute><Mission /></ProtectedRoute>} />
+        <Route path="/app/briefs/:runId" element={<ProtectedRoute><Brief /></ProtectedRoute>} />
+        <Route path="/app/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
+        <Route path="/app/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </motion.div>
   );
 }
 

@@ -60,7 +60,8 @@ async def test_clear_request_only_plan_interrupt(fake_llm_overrides: dict[str, A
 
 @pytest.mark.asyncio
 async def test_ambiguous_request_clarify_then_plan(fake_llm_overrides: dict[str, Any]) -> None:
-    graph = build_graph(checkpointer=InMemorySaver(), store=InMemoryStore())
+    store = InMemoryStore()
+    graph = build_graph(checkpointer=InMemorySaver(), store=store)
     config = {"configurable": {"thread_id": "u1:r_amb", "user_id": "u1", "llm_overrides": fake_llm_overrides}}
 
     _, intrs1 = await _drive_to_interrupt_or_end(
@@ -103,6 +104,12 @@ async def test_ambiguous_request_clarify_then_plan(fake_llm_overrides: dict[str,
     state = (await graph.aget_state(config)).values
     assert len(state["brief"]["run_notes"]["questions_asked"]) == 2
     assert state["brief"]["meta"]["country"] == "us"
+
+    # Verify Store long-term memory persisted role & location aliases
+    mem_item = await store.aget(("users", "u1", "preferences"), "profile")
+    assert mem_item is not None
+    assert mem_item.value["role_aliases"].get("engineer") == "Software Engineer"
+    assert mem_item.value["location_aliases"].get("texas") == "Austin"
 
 
 @pytest.mark.asyncio

@@ -8,6 +8,7 @@ from typing import Any
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.runnables import RunnableConfig
+from langgraph.config import get_store
 from langgraph.store.base import BaseStore
 from pydantic import BaseModel, Field
 
@@ -72,6 +73,11 @@ async def intake_node(
 
     user_id = state.get("user_id", "cli")
     req_in = state.get("request_input") or {}
+    if store is None:
+        try:
+            store = get_store()
+        except Exception:
+            store = None
     role_raw = str(req_in.get("role") or "").strip()
     loc_raw = str(req_in.get("location") or "").strip()
     prefs = await load_preferences(store, user_id)

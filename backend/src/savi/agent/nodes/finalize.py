@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from langchain_core.runnables import RunnableConfig
+from langgraph.config import get_store
 from langgraph.store.base import BaseStore
 
 from savi import __version__
@@ -200,6 +201,11 @@ async def finalize_node(
     emit("brief_section", "finalize", {"section": "hiring_outlook", "content": market_brief["hiring_outlook"]})
 
     # Update long-term user preferences in MongoDBStore
+    if store is None:
+        try:
+            store = get_store()
+        except Exception:
+            store = None
     pref_updates: dict[str, Any] = {
         "currency": currency,
         "default_country": plan.country,
