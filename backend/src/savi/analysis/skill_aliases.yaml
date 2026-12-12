@@ -1,0 +1,131 @@
+aliases:
+  postgres: PostgreSQL
+  postgresql: PostgreSQL
+  psql: PostgreSQL
+  mysql: MySQL
+  mssql: SQL Server
+  sql server: SQL Server
+  t-sql: SQL Server
+  nosql: NoSQL
+  mongo: MongoDB
+  mongodb: MongoDB
+  redis: Redis
+  sqlite: SQLite
+  snowflake: Snowflake
+  bigquery: BigQuery
+  redshift: Amazon Redshift
+  ms excel: Excel
+  microsoft excel: Excel
+  excel: Excel
+  powerbi: Power BI
+  power bi: Power BI
+  ms power bi: Power BI
+  tableau: Tableau
+  looker: Looker
+  qlik: QlikView
+  superset: Apache Superset
+  js: JavaScript
+  javascript: JavaScript
+  ecmascript: JavaScript
+  ts: TypeScript
+  typescript: TypeScript
+  py: Python
+  python: Python
+  python3: Python
+  golang: Go
+  go: Go
+  c#: C#
+  csharp: C#
+  cpp: C++
+  c++: C++
+  k8s: Kubernetes
+  kubernetes: Kubernetes
+  docker: Docker
+  gcp: Google Cloud
+  google cloud: Google Cloud
+  google cloud platform: Google Cloud
+  aws: AWS
+  amazon web services: AWS
+  azure: Azure
+  microsoft azure: Azure
+  sklearn: scikit-learn
+  scikit learn: scikit-learn
+  scikit-learn: scikit-learn
+  tf: TensorFlow
+  tensorflow: TensorFlow
+  pytorch: PyTorch
+  torch: PyTorch
+  node: Node.js
+  nodejs: Node.js
+  node.js: Node.js
+  react.js: React
+  reactjs: React
+  react: React
+  nextjs: Next.js
+  next.js: Next.js
+  vue.js: Vue.js
+  vuejs: Vue.js
+  angular: Angular
+  fastapi: FastAPI
+  django: Django
+  flask: Flask
+  spring boot: Spring Boot
+  springboot: Spring Boot
+  ml: Machine Learning
+  machine learning: Machine Learning
+  dl: Deep Learning
+  deep learning: Deep Learning
+  nlp: NLP
+  natural language processing: NLP
+  llm: LLMs
+  llms: LLMs
+  generative ai: Generative AI
+  genai: Generative AI
+  rag: RAG
+  langchain: LangChain
+  langgraph: LangGraph
+  ci/cd: CI/CD
+  cicd: CI/CD
+  git: Git
+  github: GitHub
+  gitlab: GitLab
+  terraform: Terraform
+  ansible: Ansible
+  linux: Linux
+  bash: Bash
+  spark: Apache Spark
+  pyspark: PySpark
+  kafka: Apache Kafka
+  airflow: Apache Airflow
+  dbt: dbt
+  etl: ETL
+  elt: ELT
+  sql: SQL
+  r: R
+  sas: SAS
+  spss: SPSS
+  jira: Jira
+  figma: Figma
+  graphql: GraphQL
+  rest: REST APIs
+  rest api: REST APIs
+  restful: REST APIs
+  microservices: Microservices
+  agile: Agile
+  scrum: Scrum
+  statistics: Statistics
+  a/b testing: A/B Testing
+  ab testing: A/B Testing
+  data visualization: Data Visualization
+  data visualisation: Data Visualization
+  data modeling: Data Modeling
+  data modelling: Data Modeling
+  pandas: pandas
+  numpy: NumPy
+  scipy: SciPy
+  matplotlib: Matplotlib
+  seaborn: Seaborn
+  plotly: Plotly
+  vba: VBA
+  google sheets: Google Sheets
+  databricks: Databricks

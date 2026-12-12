@@ -1,4 +1,4 @@
-"""FastAPI application factory, lifespan management, and health endpoint."""
+"""FastAPI application factory, security middleware, lifespan, and router registration."""
 
 from __future__ import annotations
 
@@ -7,12 +7,19 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from slowapi.middleware import SlowAPIMiddleware
 
 from savi import __version__
 from savi.api.errors import register_exception_handlers
+from savi.api.routes_auth import router as auth_router
+from savi.api.routes_briefs import router as briefs_router
+from savi.api.routes_prefs import router as prefs_router
+from savi.api.routes_runs import router as runs_router
+from savi.api.routes_system import router as system_router
+from savi.api.security import SecurityHeadersMiddleware, limiter
 from savi.config import REPO_ROOT, get_settings
 from savi.db.indexes import ensure_indexes
-from savi.db.mongo import close_mongo, get_async_db, ping_mongo
+from savi.db.mongo import close_mongo, get_async_db
 from savi.llm.check_models import verify_models
 from savi.logging import configure_logging, get_logger
 
@@ -21,7 +28,7 @@ log = get_logger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Initialize logging, MongoDB indexes, and NIM model verification on startup."""
+    """Initialize logging, MongoDB indexes, graph, and NIM model verification on startup."""
     settings = get_settings()
     configure_logging(settings.LOG_LEVEL)
 
@@ -52,7 +59,10 @@ def create_app() -> FastAPI:
         redoc_url=None,
     )
 
+    app.state.limiter = limiter
     register_exception_handlers(app)
+    app.add_middleware(SlowAPIMiddleware)
+    app.add_middleware(SecurityHeadersMiddleware)
 
     if settings.cors_origin_list:
         app.add_middleware(
@@ -63,14 +73,11 @@ def create_app() -> FastAPI:
             allow_headers=["Content-Type", "X-CSRF-Token"],
         )
 
-    @app.get("/api/health")
-    async def health() -> dict[str, str]:
-        db_ok = await ping_mongo()
-        return {
-            "status": "ok" if db_ok else "degraded",
-            "db": "ok" if db_ok else "error",
-            "version": __version__,
-        }
+    app.include_router(system_router)
+    app.include_router(auth_router)
+    app.include_router(runs_router)
+    app.include_router(briefs_router)
+    app.include_router(prefs_router)
 
     # Serve built frontend SPA in production when present
     dist_dir = REPO_ROOT / "frontend" / "dist"
