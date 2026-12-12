@@ -14,8 +14,8 @@ from pydantic import BaseModel, Field
 from savi.agent.events import emit, emit_node_completed, emit_node_started
 from savi.agent.memory import load_preferences
 from savi.agent.nodes.helpers import (
-    REGION_LOCATIONS,
     COUNTRY_NAMES,
+    REGION_LOCATIONS,
     infer_country,
     load_prompt,
     resolve_currency,

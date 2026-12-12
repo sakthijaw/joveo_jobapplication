@@ -99,10 +99,11 @@ def generate_mock_adzuna_response(
 
         chosen_skills = rng.sample(_SKILLS_POOL, k=4)
         work_mode = rng.choice(["hybrid", "onsite", "remote"])
+        spec = rng.choice(["Platform", "Core", "Cloud", "API", "Enterprise", "Product", "Growth", "Infra"])
         results.append(
             {
                 "id": posting_id,
-                "title": f"{what.title()} - {rng.choice(['Mid', 'Senior', 'Core'])}",
+                "title": f"{what.title()} - {spec} ({global_idx})",
                 "company": {"display_name": company},
                 "location": {"display_name": loc_label, "area": [country.upper(), loc_label]},
                 "description": (
