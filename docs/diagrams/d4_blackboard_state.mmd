@@ -1,0 +1,27 @@
+flowchart LR
+  subgraph bb["SaviState - Evidence Blackboard"]
+    direction TB
+    g1["Request and memory: request_input, request, preferences"]
+    g2["Clarification: clarity, clarify_rounds, qa_log add, assumptions add"]
+    g3["Planning: plan, plan_approved"]
+    g4["Fetching: messages add_messages, raw_postings add, api_calls add, tool_calls_used, circuit_open"]
+    g5["Cleaning: postings, cleaning_stats, retry_count, retries add"]
+    g6["Parallel extraction: extractions add"]
+    g7["Facts: facts, stats"]
+    g8["Writing: draft, verification, write_attempts, use_fallback_model"]
+    g9["Output: brief, brief_markdown, warnings add, errors add, llm_calls"]
+  end
+  intake --> g1
+  clarity_gate --> g2
+  clarify --> g2
+  plan --> g3
+  approve_plan --> g3
+  fetch_agent --> g4
+  tools --> g4
+  clean --> g5
+  broaden --> g5
+  extract_batch ==>|"parallel writers, reducer merges"| g6
+  compute_facts --> g7
+  write_brief --> g8
+  verify_brief --> g8
+  finalize --> g9

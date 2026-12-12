@@ -1,0 +1,27 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant B as Browser
+  participant A as FastAPI
+  participant G as Graph
+  participant M as MongoDB
+  U->>B: Role and location
+  B->>A: POST /api/runs
+  A->>G: astream with thread_id user_id:run_id
+  G->>G: intake then clarity_gate flags the request as ambiguous
+  G->>M: clarify calls interrupt, checkpoint saved
+  A->>M: run status paused, interrupt event stored
+  A-->>B: SSE interrupt event with questions
+  U->>B: Answers questions
+  B->>A: POST /api/runs/id/resume
+  A->>A: verify run ownership
+  A->>G: astream with Command resume on the same thread_id
+  G->>M: load checkpoint
+  G->>G: clarity_gate again, plan, approve_plan calls interrupt
+  A-->>B: SSE interrupt event with the plan
+  U->>B: Approve or edit plan
+  B->>A: POST /api/runs/id/resume
+  A->>G: Command resume with approval or edits
+  G-->>A: fetch, analyse, write, verify, finalize
+  A-->>B: SSE run_completed
+  Note over G,M: If the server restarts while paused, the checkpoint survives. The next resume rebuilds the graph and continues from the saved state.

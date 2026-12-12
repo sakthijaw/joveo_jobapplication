@@ -1,0 +1,19 @@
+flowchart TD
+  A["clean: count relevant postings"] --> Q{"relevant at least 30?"}
+  Q -->|"yes"| D["dispatch to extraction"]
+  Q -->|"no, retries 2 or more"| L["Proceed with thin data: THIN_DATA warning, Low confidence, recorded in run notes"]
+  Q -->|"no, retries below 2"| R{"which attempt?"}
+  R -->|"attempt 1"| S1["Add title synonyms and widen window to 60 days"]
+  R -->|"attempt 2"| S2["Widen location to region or country and window to 90 days"]
+  S1 --> FA["fetch_agent searches again"]
+  S2 --> FA
+  FA --> A
+  L --> D
+  subgraph guard["Inside every search_jobs call"]
+    direction TB
+    c1{"cache hit?"} -->|"yes"| c2["Return cached page, no live call"]
+    c1 -->|"no"| c3{"ledger reserve below 25?"}
+    c3 -->|"no"| c4["Cache or fixture mode with banner"]
+    c3 -->|"yes"| c5["Live Adzuna call, record result"]
+    c5 -->|"repeated failures"| c6["Circuit breaker opens, fall back to cache"]
+  end

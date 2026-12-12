@@ -1,0 +1,15 @@
+flowchart LR
+  P["Adzuna postings with IDs"] --> C["clean - dedupe and relevance gate"]
+  C --> X["extract_batch - LLM reads snippets: skills, seniority, mode, pay period"]
+  X --> F["compute_facts - Python: F1 to Fn with posting_ids"]
+  F --> W["write_brief - LLM: main model twice, then fallback model"]
+  W --> V{"verify_brief - 8 checks"}
+  V -->|"fail"| W
+  W -->|"after 4 failed attempts"| T["Template brief with zero digits"]
+  T --> N
+  V -->|"pass"| N["finalize - code renders slot values"]
+  N --> B["Brief JSON and Markdown with evidence links"]
+  classDef llm fill:#e0e7ff,stroke:#4338ca,color:#1e1b4b
+  classDef py fill:#ccfbf1,stroke:#0f766e,color:#042f2e
+  class X,W llm
+  class C,F,V,T,N py

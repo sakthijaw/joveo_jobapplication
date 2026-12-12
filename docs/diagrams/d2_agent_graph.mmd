@@ -1,0 +1,28 @@
+flowchart TD
+  S(["START"]) --> intake["intake - LLM"]
+  intake --> clarity_gate["clarity_gate - Python rules"]
+  clarity_gate -->|"ambiguous and rounds below 2"| clarify{{"clarify - PAUSE 1 interrupt"}}
+  clarify --> clarity_gate
+  clarity_gate -->|"clear or rounds exhausted"| plan["plan - LLM"]
+  plan --> approve_plan{{"approve_plan - PAUSE 2 interrupt"}}
+  approve_plan --> fetch_agent["fetch_agent - LLM with search_jobs tool"]
+  fetch_agent -->|"tool_calls and budget left"| tools["tools - search_jobs"]
+  tools --> fetch_agent
+  fetch_agent -->|"no tool calls"| clean["clean - Python"]
+  clean -->|"relevant below 30 and retries below 2"| broaden["broaden - ladder"]
+  broaden --> fetch_agent
+  clean -->|"enough postings or retries used"| dispatch["dispatch - Python"]
+  dispatch ==>|"Send per batch of 40"| extract_batch["extract_batch xN - LLM workers"]
+  dispatch -->|"no postings"| compute_facts
+  extract_batch ==>|"fan-in via operator.add"| compute_facts["compute_facts - Python"]
+  compute_facts --> write_brief["write_brief - LLM"]
+  write_brief --> verify_brief["verify_brief - Python"]
+  verify_brief -->|"verification failed"| write_brief
+  verify_brief -->|"passed"| finalize["finalize - Python"]
+  finalize --> E(["END"])
+  classDef llm fill:#e0e7ff,stroke:#4338ca,color:#1e1b4b
+  classDef py fill:#ccfbf1,stroke:#0f766e,color:#042f2e
+  classDef human fill:#fef3c7,stroke:#b45309,color:#451a03
+  class intake,plan,fetch_agent,extract_batch,write_brief llm
+  class clarity_gate,tools,clean,broaden,dispatch,compute_facts,verify_brief,finalize py
+  class clarify,approve_plan human

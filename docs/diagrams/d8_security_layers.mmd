@@ -1,0 +1,8 @@
+flowchart TD
+  e["Edge: HTTPS, HSTS, CSP, X-Frame-Options, CORS allowlist, slowapi rate limits"] --> a["Auth: Argon2id, JWT in HttpOnly SameSite cookie, double-submit CSRF, lockout after 5 failures"]
+  a --> v["Input validation: Pydantic models, supported country list, bounded plan fields"]
+  v --> o["Ownership: every run, resume, brief and download checks user_id"]
+  o --> g["Agent guards: tool-call cap, LLM-call cap, run timeout, Adzuna ledger and circuit breaker"]
+  g --> f["Untrusted data fencing: posting text wrapped in posting tags, injection phrases neutralised"]
+  f --> r["Output checks: fact-slot verifier, fairness filter, sanitised Markdown rendering"]
+  r --> s["Storage and ops: TTL indexes, audit log, log redaction, secret scan in CI"]

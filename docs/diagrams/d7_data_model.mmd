@@ -1,0 +1,61 @@
+erDiagram
+  users ||--o{ runs : owns
+  runs ||--o{ run_events : emits
+  runs ||--o| briefs : produces
+  users ||--o{ audit_log : acts
+  users ||--o{ login_attempts : attempts
+  runs ||--o{ checkpoints : "thread user_id:run_id"
+  users ||--o{ langgraph_store : "namespace users/user_id/preferences"
+  users {
+    string email UK
+    string password_hash
+    datetime created_at
+  }
+  runs {
+    string run_id UK
+    string user_id
+    string status
+    object request
+    datetime created_at
+  }
+  run_events {
+    string run_id
+    int seq
+    string type
+    object data
+    datetime ts_dt "TTL 30 days"
+  }
+  briefs {
+    string brief_id UK
+    string run_id UK
+    object brief_json
+    string brief_markdown
+  }
+  postings_cache {
+    string key UK
+    object response
+    datetime expires "TTL by ADZUNA_CACHE_TTL_DAYS"
+  }
+  api_ledger {
+    string provider
+    datetime ts
+    int status_code
+  }
+  audit_log {
+    string user_id
+    string action
+    datetime ts
+  }
+  login_attempts {
+    string email
+    datetime ts "TTL 1 day"
+  }
+  checkpoints {
+    string thread_id
+    object state
+  }
+  langgraph_store {
+    array namespace
+    string key
+    object value
+  }

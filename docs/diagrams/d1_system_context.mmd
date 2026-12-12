@@ -1,0 +1,25 @@
+flowchart LR
+  user(["Recruiter or hiring manager"])
+  subgraph render["Render web service - one origin"]
+    spa["React SPA - frontend/dist"]
+    api["FastAPI - savi.api.main"]
+    runner["RunManager - agent/runner.py"]
+    agent["SAVI agent - LangGraph StateGraph"]
+  end
+  nim[("NVIDIA NIM - ChatNVIDIA")]
+  adz[("Adzuna Jobs API")]
+  mongo[("MongoDB Atlas")]
+  user -->|"HTTPS"| spa
+  spa -->|"REST and SSE under /api"| api
+  api --> runner
+  runner --> agent
+  agent -->|"structured output and tool calls"| nim
+  agent -->|"search_jobs tool - cache first, 25-call ledger"| adz
+  agent -->|"checkpoints, Store memory"| mongo
+  api -->|"users, runs, run_events, briefs, ledger, audit"| mongo
+  classDef svc fill:#eef2ff,stroke:#4f46e5,color:#1e1b4b
+  classDef ext fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef store fill:#fafafa,stroke:#737373,color:#171717
+  class spa,api,runner,agent svc
+  class nim,adz ext
+  class mongo store
