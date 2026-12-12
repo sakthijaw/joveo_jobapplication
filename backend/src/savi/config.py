@@ -98,6 +98,9 @@ class Settings(BaseSettings):
     # ---------- Adzuna ----------
     ADZUNA_APP_ID: str = ""
     ADZUNA_APP_KEY: SecretStr = SecretStr("")
+    # Fallback credentials, tried in order when the primary is rejected or rate-limited.
+    # Format: "app_id:app_key,app_id:app_key". Keep in .env only.
+    ADZUNA_FALLBACK_CREDENTIALS: SecretStr = SecretStr("")
     ADZUNA_MODE: Literal["live", "fixtures", "mock", "cache_only"] = "fixtures"
     ADZUNA_CALL_BUDGET: int = Field(default=25, ge=0, le=100000)
     ADZUNA_RESULTS_PER_PAGE: int = Field(default=50, ge=1, le=50)
@@ -122,6 +125,18 @@ class Settings(BaseSettings):
             if not self.ADZUNA_APP_ID or not self.ADZUNA_APP_KEY.get_secret_value():
                 raise ValueError("ADZUNA_APP_ID and ADZUNA_APP_KEY are required when ADZUNA_MODE=live")
         return self
+
+    @property
+    def adzuna_credentials(self) -> list[tuple[str, str]]:
+        """Primary credential first, then fallbacks (empty entries skipped, duplicates removed)."""
+        pairs: list[tuple[str, str]] = []
+        if self.ADZUNA_APP_ID and self.ADZUNA_APP_KEY.get_secret_value():
+            pairs.append((self.ADZUNA_APP_ID, self.ADZUNA_APP_KEY.get_secret_value()))
+        for item in self.ADZUNA_FALLBACK_CREDENTIALS.get_secret_value().split(","):
+            app_id, _, app_key = item.strip().partition(":")
+            if app_id and app_key and (app_id, app_key) not in pairs:
+                pairs.append((app_id, app_key))
+        return pairs
 
     @property
     def cors_origin_list(self) -> list[str]:

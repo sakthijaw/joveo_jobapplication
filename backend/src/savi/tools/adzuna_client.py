@@ -119,10 +119,28 @@ async def fetch_adzuna_page(
     url = f"https://api.adzuna.com/v1/api/jobs/{country.lower()}/search/{page}"
     effective_rpp = results_per_page
 
+    credentials = settings.adzuna_credentials or [("", "")]
+    cred_idx = 0
+
     async def _single_request(rpp: int) -> tuple[dict[str, Any], int]:
+        nonlocal cred_idx
+        try:
+            return await _request_with(rpp, credentials[cred_idx])
+        except (AdzunaClientError, AdzunaRetryableHTTPError) as exc:
+            # Rotate on auth failure or exhausted quota, never on bad queries. The rotation is
+            # surfaced as a retryable error so the retry path reserves and records budget per attempt.
+            if exc.status_code in (401, 403, 429) and cred_idx + 1 < len(credentials):
+                cred_idx += 1
+                log.warning("adzuna_credential_fallback", status=exc.status_code, index=cred_idx)
+                if isinstance(exc, AdzunaRetryableHTTPError):
+                    raise
+                raise AdzunaRetryableHTTPError(exc.status_code, "Switching credential") from exc
+            raise
+
+    async def _request_with(rpp: int, cred: tuple[str, str]) -> tuple[dict[str, Any], int]:
         params: dict[str, Any] = {
-            "app_id": settings.ADZUNA_APP_ID,
-            "app_key": settings.ADZUNA_APP_KEY.get_secret_value(),
+            "app_id": cred[0],
+            "app_key": cred[1],
             "what": what,
             "results_per_page": rpp,
             "max_days_old": max_days_old,
