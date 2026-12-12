@@ -1,42 +1,42 @@
-# SaVi Scout: Engineering Write-Up
+# SaVi Scout: Write-Up
 
-**SaVi Scout** (*Every hiring insight, source-audited*) turns a natural-language hiring request such as `"Engineer, Texas"` or `"Data Analyst, Bangalore"` into a verifiable talent-market brief backed by real Adzuna job postings.
+*Every hiring insight, source-audited.* A human-in-the-loop LangGraph agent that turns a request such as "Engineer, Texas" into a talent-market brief where every number traces to real Adzuna postings.
 
-## 1. Graph Architecture & Why "LLM Words, Python Numbers"
+## Architecture
 
-The **SAVI** agent is implemented as a single `langgraph.graph.StateGraph` operating over a typed **Evidence Blackboard** (`SaviState`). Rather than letting an LLM summarize raw job descriptions directly into statistics—which causes hallucinated medians, miscounted skills, and unverifiable percentages—SaVi Scout enforces a strict separation of responsibilities:
+One `StateGraph` of fifteen nodes runs over one typed state, the evidence blackboard (`SaviState`). I chose a single agent with specialist nodes over several cooperating agents because one checkpointed state is easier to replay, verify and explain, and routing stays visible as five small functions.
 
-1. **LLMs handle ambiguity, search planning, snippet extraction, and prose.**
-   - `intake` parses free-text role/location inputs into `HiringRequest`.
-   - `plan` proposes title variants and exclusions (`SearchPlan`).
-   - `fetch_agent` drives the `@tool search_jobs` loop.
-   - `dispatch` fans out postings in batches of 40 via LangGraph's `Send()` API to parallel `extract_batch` workers that extract canonical skills, seniority, work mode, and pay-period hints from `<posting>`-fenced snippets.
-   - `write_brief` authors a `BriefDraft` containing **only `{F#}` fact-slot placeholders** and **zero raw digits**.
-2. **Deterministic Python computes every number and enforces every invariant.**
-   - `clean` deduplicates by `posting_id` and `sha1(title|company|location)` fingerprint (counting reposts) and runs a RapidFuzz relevance gate.
-   - `compute_facts` normalizes pay periods, excludes Adzuna-predicted salaries (`salary_is_predicted`), computes NumPy linear percentiles/IQR, merges skill aliases + `rapidfuzz >= 92` near-duplicates once per posting, scores the 4-signal demand-side Hiring Outlook (`0–100`), assigns `High`/`Medium`/`Low` confidence tags, and emits ordered `Fact` records (`F1..Fn`) with full `posting_ids`.
-   - `verify_brief` runs 8 deterministic checks (schema, zero stray digits, valid `{F#}` IDs, insight-fact alignment, dimension coverage, low-confidence caveats, fair-hiring scrubbing, length). Repeated failures escalate to a fallback NIM model (`use_fallback_model=True`) and ultimately a zero-digit deterministic template safety net (`BRIEF_TEMPLATE_FALLBACK`).
+```
+intake > clarity_gate > [clarify: PAUSE] > plan > [approve_plan: PAUSE] > fetch_agent <> tools
+  > clean > [broaden, at most 2x, back to fetch_agent] > dispatch > Send x N extract_batch
+  > compute_facts > write_brief <> verify_brief > finalize
+```
 
-## 2. Human-in-the-Loop & Thread Persistence
+The core decision is a division of labour: the LLM handles language (intake, plan, tool calling, reading snippets, writing prose) and Python computes every number. The writer only emits fact slots such as `{F7}`; `compute_facts` produces each value with the posting IDs behind it, `verify_brief` rejects raw digits, unknown slots and unfair phrasing, and `finalize` substitutes the computed values. `Send` fans postings out in batches of 40 to parallel workers whose results merge through an `operator.add` reducer. MongoDB holds both the checkpointer and the Store, so pauses survive a restart and user memory shares one database. Full diagrams: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-SaVi Scout pauses twice using LangGraph `interrupt()` and `MongoDBSaver`:
-- **Pause 1 (`clarify`):** Triggered by `clarity_gate` when a role is generic (e.g., `"Engineer"`), a location is statewide/country-wide (`"Texas"`), or the country is unknown. `MongoDBStore` recalls prior role/location aliases so returning users see `"(same as last time)"` first. Vague answers loop back to `clarity_gate` up to `MAX_CLARIFY_ROUNDS=2` before recording an explicit assumption.
-- **Pause 2 (`approve_plan`):** Presents the `SearchPlan` before querying Adzuna, letting the recruiter approve or edit title variants, exclusions, location, window, or page caps.
+## Human-in-the-loop
 
-Each run binds `thread_id = "{user_id}:{run_id}"`. Resuming via `POST /api/runs/{run_id}/resume` verifies run ownership (`403` otherwise) and invokes `graph.astream(Command(resume=payload), config)` on the persisted MongoDB checkpoint, surviving server restarts seamlessly. All SSE events are persisted in `run_events` with monotonic `seq` IDs for full `Last-Event-ID` replay on browser refresh.
+The agent pauses twice, both before any Adzuna call is spent, because the trial key allows only 25. Pause 1 (`clarify`) fires when deterministic rules flag a generic role, a state-wide location or an unknown country; the questions are templated and recalled preferences are offered first. A vague answer does not count as resolved, and after two rounds the agent proceeds with a stated assumption. Pause 2 (`approve_plan`) shows the search plan so the user can edit titles, exclusions, location and window.
 
-## 3. Honest Failure Modes & Limitations
+Each pause calls `interrupt()`. The checkpoint is written by `MongoDBSaver`, and the API publishes the `interrupt` event only after the paused status is durable. Resume is `Command(resume=...)` on the same `thread_id` (`user_id:run_id`) after an ownership check. Events are persisted with sequence numbers, so a browser refresh replays the stream and shows the same card.
 
-1. **Truncated Adzuna Descriptions:** Adzuna search snippets truncate full job descriptions, meaning skill frequencies represent lower-bound coverage of what appears in snippets rather than complete JD text.
-2. **Demand-Side Outlook Proxy:** The Hiring Outlook score reflects employer posting volume, freshness, employer spread, and repost rate—not candidate supply, application rates, or interview conversion.
-3. **Salary Period Inference:** Many postings omit explicit pay cadence (`per annum` vs `per month`). Magnitude-based heuristics can misclassify edge-case salaries near currency thresholds, though every inferred count is disclosed in `run_notes.assumptions`.
-4. **25-Call Trial Budget:** Adzuna's pending-activation tier caps live calls at 25 total. Once exhausted, the persistent Mongo ledger switches runs cleanly to cached/fixture data with a user-visible warning banner.
-5. **NIM Model Availability & Latency:** Hosted NIM endpoints occasionally deprecate models (`nemotron-3-super-120b-a12b` returned `410 Gone`, resolved by startup verification + fallback to `nemotron-3.5-super-vl-120b-a12b`) or experience transient timeouts under parallel `Send` fan-out.
-6. **Thin Niche Markets:** Highly specialized roles in smaller cities can return fewer than 30 postings even after the 2-step `broaden` ladder; these are flagged `THIN_DATA` and `Low` confidence rather than padded.
+## Failure modes
 
-## 4. What's Next
+1. **Truncated snippets.** Adzuna returns partial descriptions, so skill counts are lower bounds. Mitigation: skills are counted once per posting and the brief says what the data covers.
+2. **Relevance errors.** Look-alike titles can slip through or good ones be dropped. Mitigation: fuzzy gate plus a worker second opinion; removed counts are reported.
+3. **Salary period guesses.** Pay without a stated period is inferred by magnitude and can be wrong near thresholds. Mitigation: explicit text first, then the worker hint; every inference is listed in the run notes; predicted salaries are excluded.
+4. **Thin markets.** Niche roles in small cities may stay below 30 postings after two widenings. Mitigation: a `THIN_DATA` warning and Low confidence, never padding.
+5. **Demand-only outlook.** Postings measure demand, not talent supply. Mitigation: the score is labelled a demand-side proxy.
+6. **Misleading nuance.** The verifier checks numbers and banned phrases, not tone, so an insight can be technically correct and still read oddly. Mitigation: fixed insight structure and short statements; no mitigation for subtle framing.
+7. **Clarity rules.** Rules may over-ask or under-ask for unusual roles. Mitigation: a two-round cap and an editable plan.
+8. **Trial budget.** Live data is limited to 25 calls. Mitigation: cache first, fixtures mode, an atomic ledger and a circuit breaker.
 
-- Full job-description ingestion via a licensed partner feed or ATS webhook for complete skill extraction.
-- Supply-side labor signals (applicant-to-posting ratios) to complement demand-side competition scoring.
-- Time-series salary & demand snapshots in MongoDB to track month-over-month market shifts.
-- Multi-location side-by-side comparison briefs and an automated LLM evaluation harness across 25+ benchmark roles.
+## What's next
+
+- A licensed full-description source for complete skill extraction.
+- Supply-side signals such as applicants per posting.
+- Salary and demand snapshots over time.
+- An evaluation harness with labelled briefs across many roles.
+- Side-by-side comparison of several locations.
+- Per-client brief templates.
+- Tracing and observability for every node and model call.
